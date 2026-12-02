@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "projectRegistry": "auto-video-engine",
+  "currentActiveProject": "chai-meritz-2611",
+  "currentPhase": "AUDIO_GATEKEEPER_AND_TREE_GOVERNANCE",
+  "status": "IN_PROGRESS",
+  "activeWorker": "An",
+  "lastCompletedAction": "Fixed Chai Meritz audio mix and established pre-commit gatekeeper",
+  "pendingApprovals": [
+    "Verify video voice playback directly on landing page",
+    "Confirm pre-commit hook rejection test"
+  ],
+  "lastModified": "2026-12-02T10:45:00Z"
+}

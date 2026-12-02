@@ -1,0 +1,496 @@
+auto-video-engine/
+├── .github
+│   └── workflows
+│       └── render.yml
+├── docs
+│   ├── DO & DO NOT WITH 3D.md
+│   ├── RUNBOOK_HOTFIXES.md
+│   └── SỔ TAY CHẨN ĐOÁN, XỬ LÝ LỖI VÀ QUY TRÌNH.md
+├── public
+│   ├── assets
+│   │   ├── chai
+│   │   │   ├── audio
+│   │   │   │   ├── voice_01.mp3
+│   │   │   │   ├── voice_01.wav
+│   │   │   │   ├── voice_02.mp3
+│   │   │   │   ├── voice_02.wav
+│   │   │   │   ├── voice_03.mp3
+│   │   │   │   ├── voice_03.wav
+│   │   │   │   ├── voice_04.mp3
+│   │   │   │   ├── voice_04.wav
+│   │   │   │   ├── voice_05.mp3
+│   │   │   │   └── voice_05.wav
+│   │   │   ├── logo
+│   │   │   │   ├── Logo
+│   │   │   │   ├── 1200x1200.jpg
+│   │   │   │   ├── 1200x1200_2.jpg
+│   │   │   │   ├── 500x500.jpg
+│   │   │   │   ├── 500x500_2 - 복사본.jpg
+│   │   │   │   ├── 500x500_2.jpg
+│   │   │   │   ├── logo.png
+│   │   │   │   ├── logo.psd
+│   │   │   │   ├── logo_2.png
+│   │   │   │   ├── logo_2_bk.png
+│   │   │   │   ├── logo_2_wh.png
+│   │   │   │   ├── logo_bk.png
+│   │   │   │   ├── logo_wh.png
+│   │   │   │   └── logo_메리츠파트너스블로그.ai
+│   │   │   ├── storyboard
+│   │   │   │   ├── plate_01.png
+│   │   │   │   ├── plate_02.png
+│   │   │   │   ├── plate_03.png
+│   │   │   │   ├── plate_04.png
+│   │   │   │   └── plate_05.png
+│   │   │   └── video
+│   │   │       ├── cut_01.mp4
+│   │   │       ├── cut_02.mp4
+│   │   │       ├── cut_03.mp4
+│   │   │       ├── cut_04.mp4
+│   │   │       └── cut_05.mp4
+│   │   └── crabit
+│   │       ├── char_director_master.svg
+│   │       ├── char_student.svg
+│   │       └── mascot_crabit_carat_crystal.svg
+│   ├── audio
+│   │   └── sfx
+│   │       ├── app_swoosh_soft.mp3
+│   │       ├── bubble_pop_ui.mp3
+│   │       ├── card_flip.mp3
+│   │       ├── chalk_writing_loop.mp3
+│   │       ├── crystal_sparkle_chime.mp3
+│   │       ├── drawer_slide.mp3
+│   │       ├── energy_burst.mp3
+│   │       ├── level_up_sparkle.mp3
+│   │       ├── magic_ascending_chime.mp3
+│   │       ├── magic_whoosh_light.mp3
+│   │       ├── pop_click.mp3
+│   │       ├── portal_zoom.mp3
+│   │       ├── success_chime.mp3
+│   │       ├── swapping_chimes.mp3
+│   │       └── whoosh_fast.mp3
+│   ├── characters
+│   │   ├── Chai
+│   │   │   ├── Chai 3 main characters full body.svg
+│   │   │   ├── JOSEON TOWNSWOMAN-in-full-body Joseon.jpg
+│   │   │   ├── JOSEON TOWNSWOMAN-in-full-body Joseon.svg
+│   │   │   ├── JOSEON TRADESMAN-in-full-body Joseon.jpg
+│   │   │   ├── JOSEON TRADESMAN-in-full-body Joseon.svg
+│   │   │   ├── main background.jpg
+│   │   │   ├── Meritz lion mascot (Meri) in-full-body Joseon.jpg
+│   │   │   └── Meritz lion mascot (Meri) in-full-body Joseon.svg
+│   │   └── Crabit
+│   │       ├── char_director_master.svg
+│   │       ├── char_student.svg
+│   │       └── mascot_crabit_carat_crystal.svg
+│   ├── downloads
+│   │   ├── chai
+│   │   │   ├── Chai_Communication_Remotion_Components_Assets.zip
+│   │   │   ├── Chai_Communication_Storyboard_Brief_2611.pdf
+│   │   │   ├── Meritz_Keyframe_Stills_Cuts1_5.zip
+│   │   │   └── Meritz_Partners_5Cut_Timeline_Spec.pdf
+│   │   └── crabit
+│   │       ├── storyboard_previews
+│   │       │   ├── page_1.png
+│   │       │   ├── page_2.png
+│   │       │   ├── page_3.png
+│   │       │   ├── page_4.png
+│   │       │   ├── page_5.png
+│   │       │   ├── page_6.png
+│   │       │   ├── page_7.png
+│   │       │   └── page_7.svg
+│   │       ├── Crabit_Lego_Assets_SVG.zip
+│   │       └── Crabit_Storyboard_Master.pdf
+│   ├── flow_plates
+│   │   └── ready
+│   │       ├── flow_shot01_struggle.mp4
+│   │       ├── flow_shot02_handover.mp4
+│   │       ├── flow_shot03_interaction.mp4
+│   │       ├── flow_shot03_interaction.webm
+│   │       ├── flow_shot03_matte_hand.webm
+│   │       ├── flow_shot04_active_study.mp4
+│   │       └── flow_shot05_gate_takeoff.mp4
+│   ├── props
+│   │   └── Crabit
+│   │       ├── bg_classroom_hagwon.meta.json
+│   │       ├── bg_classroom_hagwon.svg
+│   │       ├── char_director_master.svg
+│   │       ├── char_student.svg
+│   │       ├── mascot_crabit_carat_crystal.meta.json
+│   │       ├── mascot_crabit_carat_crystal.svg
+│   │       ├── prop_backpack_sandwich.meta.json
+│   │       ├── prop_backpack_sandwich.svg
+│   │       ├── prop_chair_classroom.meta.json
+│   │       ├── prop_chair_classroom.svg
+│   │       ├── prop_chalkboard_empty_master.meta.json
+│   │       ├── prop_chalkboard_empty_master.svg
+│   │       ├── prop_chalkboard_math.meta.json
+│   │       ├── prop_chalkboard_math.svg
+│   │       ├── prop_clock_dial_master.meta.json
+│   │       ├── prop_clock_dial_master.svg
+│   │       ├── prop_crabit_phone_hero.svg
+│   │       ├── prop_desk_hagwon.meta.json
+│   │       ├── prop_desk_hagwon.svg
+│   │       ├── prop_phone_frame.meta.json
+│   │       ├── prop_phone_frame.svg
+│   │       ├── prop_teacher_podium.meta.json
+│   │       ├── prop_teacher_podium.svg
+│   │       ├── prop_wall_clock.meta.json
+│   │       ├── prop_wall_clock.svg
+│   │       └── ui_crabit_card_base_master.svg
+│   ├── storyboard
+│   │   ├── Chai
+│   │   │   ├── spec 1.svg
+│   │   │   ├── spec 2.svg
+│   │   │   └── spec 3.svg
+│   │   └── Crabit
+│   │       ├── 1.svg
+│   │       ├── 2.svg
+│   │       ├── 3.svg
+│   │       ├── 4.svg
+│   │       ├── 5.svg
+│   │       ├── 6.svg
+│   │       ├── 7.svg
+│   │       ├── 8.svg
+│   │       ├── 9.svg
+│   │       ├── card_3d.svg
+│   │       └── page_7.svg
+│   ├── storyboard_frames
+│   │   ├── enhanced_frame_1.png
+│   │   ├── enhanced_frame_2.png
+│   │   ├── enhanced_frame_3.png
+│   │   ├── enhanced_frame_4.png
+│   │   ├── enhanced_frame_5.png
+│   │   ├── enhanced_frame_6.png
+│   │   ├── enhanced_frame_7.png
+│   │   ├── enhanced_frame_8.png
+│   │   ├── enhanced_frame_9.png
+│   │   ├── enhanced_frame_page_7.png
+│   │   ├── frame_1.png
+│   │   ├── frame_2.png
+│   │   ├── frame_3.png
+│   │   ├── frame_4.png
+│   │   ├── frame_5.png
+│   │   ├── frame_6.png
+│   │   ├── frame_7.png
+│   │   ├── frame_8.png
+│   │   ├── frame_9.png
+│   │   └── frame_page_7.png
+│   ├── .gitkeep
+│   ├── showcase_contact.png
+│   ├── showcase_preview.png
+│   └── ui_crabit_card_base_master.svg
+├── schemas
+│   ├── component.schema.json
+│   ├── component.schema.ts
+│   ├── crabitSmartphone3DSchema.json
+│   └── crabitSmartphone3DSchema.ts
+├── scripts
+│   ├── audit-3d-bounds.ts
+│   ├── audit-assets.ts
+│   ├── generate-manifest.ts
+│   ├── generate-meritz-pdf.js
+│   ├── generate_director_head_component.py
+│   ├── generate_meritz_pdf.py
+│   ├── generate_repo_tree.py
+│   ├── generate_sfx.py
+│   ├── generate_storyboard_pdf.py
+│   ├── validate-configs.ts
+│   └── verify_audio_gatekeeper.sh
+├── site-configs
+│   ├── chai-communication
+│   │   ├── docs
+│   │   │   ├── [Chai Communication] Content Brief - 2611 (1).svg
+│   │   │   └── [Chai Communication] Content Brief - 2611.svg
+│   │   ├── Kimjungchul_Font
+│   │   │   ├── otf
+│   │   │   │   ├── KimjungchulGothic-Bold.otf
+│   │   │   │   ├── KimjungchulGothic-Light.otf
+│   │   │   │   ├── KimjungchulGothic-Regular.otf
+│   │   │   │   ├── KimjungchulMyungjo-Bold.otf
+│   │   │   │   ├── KimjungchulMyungjo-Light.otf
+│   │   │   │   ├── KimjungchulMyungjo-Regular.otf
+│   │   │   │   ├── KimjungchulScript-Bold.otf
+│   │   │   │   ├── KimjungchulScript-Light.otf
+│   │   │   │   └── KimjungchulScript-Regular.otf
+│   │   │   └── ttf
+│   │   │       ├── KimjungchulGothic-Bold.ttf
+│   │   │       ├── KimjungchulGothic-Light.ttf
+│   │   │       ├── KimjungchulGothic-Regular.ttf
+│   │   │       ├── KimjungchulMyungjo-Bold.ttf
+│   │   │       ├── KimjungchulMyungjo-Light.ttf
+│   │   │       ├── KimjungchulMyungjo-Regular.ttf
+│   │   │       ├── KimjungchulScript-Bold.ttf
+│   │   │       ├── KimjungchulScript-Light.ttf
+│   │   │       └── KimjungchulScript-Regular.ttf
+│   │   ├── Logo
+│   │   │   ├── 1200x1200.jpg
+│   │   │   ├── 1200x1200_2.jpg
+│   │   │   ├── 500x500.jpg
+│   │   │   ├── 500x500_2 - 복사본.jpg
+│   │   │   ├── 500x500_2.jpg
+│   │   │   ├── logo.png
+│   │   │   ├── logo.psd
+│   │   │   ├── logo_2.png
+│   │   │   ├── logo_2_bk.png
+│   │   │   ├── logo_2_wh.png
+│   │   │   ├── logo_bk.png
+│   │   │   ├── logo_wh.png
+│   │   │   └── logo_메리츠파트너스블로그.ai
+│   │   ├── Main character
+│   │   │   ├── **Nữ nhân Joseon (Hành nhân 1 - 행인 1).jpg
+│   │   │   ├── Chai 3 main characters full body.svg
+│   │   │   ├── cut 1.af
+│   │   │   ├── cut 1.jpg
+│   │   │   ├── cut 2.af
+│   │   │   ├── cut 2.jpg
+│   │   │   ├── cut 3.af
+│   │   │   ├── cut 3.jpg
+│   │   │   ├── cut 4.jpg
+│   │   │   ├── cut 5.jpg
+│   │   │   ├── JOSEON TOWNSWOMAN-in-full-body Joseon.jpg
+│   │   │   ├── JOSEON TOWNSWOMAN-in-full-body Joseon.svg
+│   │   │   ├── JOSEON TRADESMAN-in-full-body Joseon .jpg
+│   │   │   ├── JOSEON TRADESMAN-in-full-body Joseon .svg
+│   │   │   └── main background.jpg
+│   │   ├── Meritz_Partners_Timeline_Spec
+│   │   │   ├── spec 1.svg
+│   │   │   ├── spec 2.svg
+│   │   │   └── spec 3.svg
+│   │   ├── video cut
+│   │   │   ├── cut 1.mp4
+│   │   │   ├── cut 2.mp4
+│   │   │   ├── cut 3.mp4
+│   │   │   ├── cut 4.mp4
+│   │   │   └── cut 5.mp4
+│   │   ├── voice cut
+│   │   │   ├── [Cut 1] .wav
+│   │   │   ├── [Cut 2] .wav
+│   │   │   ├── [Cut 3] .wav
+│   │   │   ├── [Cut 4] .wav
+│   │   │   └── [Cut 5] .wav
+│   │   ├── config.json
+│   │   ├── Crabit_Storyboard_Master.pdf
+│   │   └── Crabit_Storyboard_Master.textClipping
+│   ├── crabit-korea
+│   │   ├── assets
+│   │   │   ├── master
+│   │   │   │   ├── rig
+│   │   │   │   │   ├── char_director_head.meta.json
+│   │   │   │   │   ├── char_director_head.png
+│   │   │   │   │   └── char_director_head.svg
+│   │   │   │   └── char_director_master.svg
+│   │   │   ├── props
+│   │   │   │   ├── bg_classroom_hagwon.meta.json
+│   │   │   │   ├── bg_classroom_hagwon.svg
+│   │   │   │   ├── mascot_crabit_carat_crystal.meta.json
+│   │   │   │   ├── mascot_crabit_carat_crystal.svg
+│   │   │   │   ├── prop_backpack_sandwich.meta.json
+│   │   │   │   ├── prop_backpack_sandwich.svg
+│   │   │   │   ├── prop_chair_classroom.meta.json
+│   │   │   │   ├── prop_chair_classroom.svg
+│   │   │   │   ├── prop_chalkboard_empty_master.meta.json
+│   │   │   │   ├── prop_chalkboard_empty_master.svg
+│   │   │   │   ├── prop_chalkboard_math.meta.json
+│   │   │   │   ├── prop_chalkboard_math.svg
+│   │   │   │   ├── prop_clock_dial_master.meta.json
+│   │   │   │   ├── prop_clock_dial_master.svg
+│   │   │   │   ├── prop_desk_hagwon.meta.json
+│   │   │   │   ├── prop_desk_hagwon.svg
+│   │   │   │   ├── prop_phone_frame.meta.json
+│   │   │   │   ├── prop_phone_frame.svg
+│   │   │   │   ├── prop_teacher_podium.meta.json
+│   │   │   │   ├── prop_teacher_podium.svg
+│   │   │   │   ├── prop_wall_clock.meta.json
+│   │   │   │   └── prop_wall_clock.svg
+│   │   │   ├── student-rig-kit
+│   │   │   │   ├── heads
+│   │   │   │   │   ├── head_34_confident.meta.json
+│   │   │   │   │   ├── head_34_confident.svg
+│   │   │   │   │   ├── head_bored_slumped.meta.json
+│   │   │   │   │   ├── head_bored_slumped.svg
+│   │   │   │   │   ├── head_front_alert.meta.json
+│   │   │   │   │   └── head_front_alert.svg
+│   │   │   │   ├── limbs
+│   │   │   │   │   ├── arm_raised_classroom.meta.json
+│   │   │   │   │   ├── arm_raised_classroom.svg
+│   │   │   │   │   ├── hand_holding_phone_left.meta.json
+│   │   │   │   │   ├── hand_holding_phone_left.svg
+│   │   │   │   │   ├── hand_swiping_first_person_pov.meta.json
+│   │   │   │   │   ├── hand_swiping_first_person_pov.svg
+│   │   │   │   │   ├── hand_swiping_profile_right.meta.json
+│   │   │   │   │   ├── hand_swiping_profile_right.svg
+│   │   │   │   │   ├── leg_single_master.meta.json
+│   │   │   │   │   ├── leg_single_master.svg
+│   │   │   │   │   ├── legs_walk_rig.meta.json
+│   │   │   │   │   └── legs_walk_rig.svg
+│   │   │   │   └── torsos
+│   │   │   │       ├── torso_hoodie_34_clean.meta.json
+│   │   │   │       └── torso_hoodie_34_clean.svg
+│   │   │   ├── ui
+│   │   │   │   └── ui_crabit_card_base_master.svg
+│   │   │   ├── .gitkeep
+│   │   │   ├── asset-manifest.json
+│   │   │   ├── char_director_master.svg
+│   │   │   ├── char_student.svg
+│   │   │   ├── char_student_desk_morph.svg
+│   │   │   ├── character_master_model_sheet.svg
+│   │   │   ├── library-manifest.json
+│   │   │   ├── prop_crabit_card_reward.svg
+│   │   │   ├── prop_crabit_phone_hero.svg
+│   │   │   ├── prop_icon_book_sparkle.svg
+│   │   │   ├── prop_icon_handraise.svg
+│   │   │   ├── prop_icon_score100.svg
+│   │   │   ├── prop_icon_walking_student.svg
+│   │   │   ├── scene3_classroom_peer_contrast.svg
+│   │   │   └── scene3a_teacher_chalkboard_challenge.svg
+│   │   └── config.json
+│   └── templates
+│       └── educational-promo.json
+├── src
+│   ├── components
+│   │   ├── background
+│   │   │   └── KoreanAmbientBackground.tsx
+│   │   ├── backgrounds
+│   │   │   └── HyperspeedWarpBackground.tsx
+│   │   ├── chai
+│   │   │   ├── ChaiDynamicSubtitle.tsx
+│   │   │   ├── ChaiMeritzEndingCard.tsx
+│   │   │   └── ChaiTopBanner.tsx
+│   │   ├── characters
+│   │   │   └── CharacterRig.tsx
+│   │   ├── dev
+│   │   │   └── SpatialTunerFrame.tsx
+│   │   ├── devices
+│   │   │   └── PhoneMockup.tsx
+│   │   ├── finance
+│   │   │   ├── CreditCard.tsx
+│   │   │   └── NumberTicker.tsx
+│   │   ├── fx
+│   │   │   ├── FxCrabit_SpawnSparkles.tsx
+│   │   │   ├── FxHandover_PhoneBurst.tsx
+│   │   │   ├── FxMascotRunTrail.tsx
+│   │   │   ├── FxScholarship_CoinExplosion.tsx
+│   │   │   ├── FxStudy_IdeaPop.tsx
+│   │   │   └── index.ts
+│   │   ├── mascot
+│   │   │   ├── CaratCrabMascot.tsx
+│   │   │   ├── index.ts
+│   │   │   ├── mascot_crabit_carat_crystal.meta.json
+│   │   │   └── mascot_crabit_carat_crystal.svg
+│   │   ├── motion
+│   │   │   ├── BottomSheetDrawerReveal.tsx
+│   │   │   ├── index.ts
+│   │   │   ├── KineticStaggerWrapper.tsx
+│   │   │   ├── KineticTrajectoryLaunch.tsx
+│   │   │   ├── MenuSlotSnapBounce.tsx
+│   │   │   ├── OrbitalSwapWrapper.tsx
+│   │   │   ├── registry.ts
+│   │   │   ├── SpatialCameraDolly.tsx
+│   │   │   ├── SpringBurstWrapper.tsx
+│   │   │   ├── VortexSuckWrapper.tsx
+│   │   │   └── ZeroGFloatWrapper.tsx
+│   │   ├── props
+│   │   │   ├── CrabitCard3D.tsx
+│   │   │   ├── CrabitDebitCard.tsx
+│   │   │   ├── CrabitKoreaAppScreen.tsx
+│   │   │   ├── CrabitSmartphone3D.tsx
+│   │   │   ├── index.ts
+│   │   │   ├── PhoneScreen3D.tsx
+│   │   │   ├── PropAnalogClock.tsx
+│   │   │   ├── PropAnimatedHeroPhone.tsx
+│   │   │   ├── PropChalkboardMath.tsx
+│   │   │   ├── PropPhoneScreenUI.tsx
+│   │   │   └── PropScholarshipCounter.tsx
+│   │   ├── rig
+│   │   │   ├── index.ts
+│   │   │   └── LegoPlug.tsx
+│   │   ├── showcase
+│   │   │   ├── BrutalistLogo.tsx
+│   │   │   ├── CharacterCastSection.tsx
+│   │   │   ├── ContactTransmission.tsx
+│   │   │   ├── DeliverablesHub.tsx
+│   │   │   ├── DualTrackPipeline.tsx
+│   │   │   ├── index.ts
+│   │   │   ├── Navbar.tsx
+│   │   │   ├── ProjectTabs.tsx
+│   │   │   ├── RemotionPlayerFrame.tsx
+│   │   │   ├── ShowcaseLandingPage.tsx
+│   │   │   ├── StoryboardBlueprintSection.tsx
+│   │   │   ├── StoryboardFrameModal.tsx
+│   │   │   ├── StrategicPillars.tsx
+│   │   │   └── TelemetrySection.tsx
+│   │   ├── study-gear
+│   │   │   ├── GearCompassGeometry.tsx
+│   │   │   ├── GearExamPaper100.tsx
+│   │   │   ├── GearMagnifyingGlass.tsx
+│   │   │   ├── GearPlanner3D.tsx
+│   │   │   ├── GearSmartCalculator.tsx
+│   │   │   ├── GearStylusPen.tsx
+│   │   │   ├── GearTablet3D.tsx
+│   │   │   ├── GearTextbook3D.tsx
+│   │   │   ├── GearTimer3D.tsx
+│   │   │   ├── GearTriangleRuler.tsx
+│   │   │   └── index.ts
+│   │   ├── text
+│   │   │   └── KineticText.tsx
+│   │   ├── ui
+│   │   │   ├── CouponTicketCard.tsx
+│   │   │   ├── CrabitAppScreenUI.tsx
+│   │   │   └── VectorIcons.tsx
+│   │   └── registry.ts
+│   ├── core
+│   │   ├── physics
+│   │   │   └── springs.ts
+│   │   └── transitions
+│   │       └── Transitions.tsx
+│   ├── data
+│   │   ├── projects
+│   │   │   ├── chai-meritz-2611.ts
+│   │   │   ├── crabit-korea.ts
+│   │   │   └── index.ts
+│   │   ├── projectsConfig.ts
+│   │   └── types.ts
+│   ├── i18n
+│   │   └── showcaseDict.ts
+│   ├── scenes
+│   │   ├── config
+│   │   │   └── themeTokens.ts
+│   │   ├── sequences
+│   │   │   ├── Seq2_ClassroomHandover.tsx
+│   │   │   ├── Seq4_AppInterface.tsx
+│   │   │   ├── Seq5_BlackboardMath.tsx
+│   │   │   └── Seq6_FintechCelebration.tsx
+│   │   ├── ChaiMasterDramaScene.tsx
+│   │   ├── ChaiSquareDramaScene.tsx
+│   │   ├── MasterCompositeScene.tsx
+│   │   ├── Scene1Frustration.tsx
+│   │   ├── Scene2SolutionReveal.tsx
+│   │   ├── Scene3ActiveLoop.tsx
+│   │   ├── Scene4RewardCard.tsx
+│   │   └── StudyGearConvergenceScene.tsx
+│   ├── schemas
+│   │   ├── brand.ts
+│   │   ├── chaiStorySchema.ts
+│   │   ├── ComponentSchema.ts
+│   │   ├── crabitSmartphone3DSchema.ts
+│   │   ├── studyGearConvergenceSchema.ts
+│   │   └── VideoConfigSchema.ts
+│   ├── index.css
+│   ├── index.ts
+│   ├── main.tsx
+│   ├── MasterComposition.tsx
+│   └── Root.tsx
+├── .gitignore
+├── .node-version
+├── .nvmrc
+├── AGENT.md
+├── index.html
+├── package-lock.json
+├── package.json
+├── postcss.config.js
+├── remotion.config.ts
+├── STATE.json
+├── tailwind.config.js
+├── TREE.txt
+├── tsconfig.json
+└── vite.config.ts
