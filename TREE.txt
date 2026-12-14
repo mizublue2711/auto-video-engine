@@ -91,35 +91,6 @@ auto-video-engine/
 │   │   │   │   │   ├── s06c_p000.png
 │   │   │   │   │   └── s06c_p008.png
 │   │   │   │   └── weave_media
-│   │   │   │       ├── s01_clay_mantis.mp4
-│   │   │   │       ├── s02_swing.mp4
-│   │   │   │       ├── s02a_mantis_leaf.mp4
-│   │   │   │       ├── s02b_hands_camera.mp4
-│   │   │   │       ├── s03a_boy_aim.mp4
-│   │   │   │       ├── s03b_mantis_live.mp4
-│   │   │   │       ├── s03c_loam_push.mp4
-│   │   │   │       ├── s04a1_loam_door.mp4
-│   │   │   │       ├── s04a2_loam_dandelion.mp4
-│   │   │   │       ├── s04a_seed_fall.mp4
-│   │   │   │       ├── s04b1_window_plant.mp4
-│   │   │   │       ├── s04b2_water_sprout.mp4
-│   │   │   │       ├── s04c_window_exit.mp4
-│   │   │   │       ├── s05a_cera_screen.mp4
-│   │   │   │       ├── s05a_wire_cyber.mp4
-│   │   │   │       ├── s05b1_a_pickup.mp4
-│   │   │   │       ├── s05b1_b_machine.mp4
-│   │   │   │       ├── s05b1_c_hand_cast.mp4
-│   │   │   │       ├── s05b1_shale_clay.mp4
-│   │   │   │       ├── s05b2_shale_arm.mp4
-│   │   │   │       ├── s05c_slip_glass.mp4
-│   │   │   │       ├── s06a_intro.mp4
-│   │   │   │       ├── s06a_piano_sculpt.mp4
-│   │   │   │       ├── s06b_piano_crash.mp4
-│   │   │   │       ├── s07_aniara_v2v.mp4
-│   │   │   │       ├── s08a_i2v.mp4
-│   │   │   │       ├── s08a_i2v_export.mp4
-│   │   │   │       ├── s09_v2v.mp4
-│   │   │   │       └── s09_v2v_export.mp4
 │   │   │   ├── aniara_pipeline_architecture.svg
 │   │   │   └── camera_live_view_hud.svg
 │   │   ├── chai
@@ -177,13 +148,6 @@ auto-video-engine/
 │   │       │   │   ├── test_dock_runner_OFF.png
 │   │       │   │   └── test_dock_runner_ON_default.png
 │   │       │   └── weave_media
-│   │       │       ├── act01_pipeline.mp4
-│   │       │       ├── act02_shot02_modern_nordic_lux.mp4
-│   │       │       ├── act02_shot08_hero_classic_japandi_royal.mp4
-│   │       │       ├── act03_clip01_core_explosion_bloom.mp4
-│   │       │       ├── act03_clip02_hero_coils_inspection.mp4
-│   │       │       ├── act03_clip03_magnetic_snap_back.mp4
-│   │       │       └── act04_screen_tactile_rebound_demo.mp4
 │   │       ├── badge_ad-best-cooling-2026_vector.svg
 │   │       ├── badge_ad-best-hybrid-2025_vector.svg
 │   │       ├── badge_cnn-best-firm-2025_vector.svg

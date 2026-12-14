@@ -1,12 +1,15 @@
 import React from 'react';
 import { Activity, Compass, Cpu, TrendingUp, Sliders } from 'lucide-react';
 import { ShowcaseDictionary } from '../../i18n/showcaseDict';
+import { ProjectComprehensive } from '../../data/types';
 
 interface TelemetrySectionProps {
   dict: ShowcaseDictionary['telemetrySection'];
+  activeProject: ProjectComprehensive;
 }
 
-export const TelemetrySection: React.FC<TelemetrySectionProps> = ({ dict }) => {
+export const TelemetrySection: React.FC<TelemetrySectionProps> = ({ dict, activeProject }) => {
+  const accent = activeProject.themeColor || '#00E5FF';
   return (
     <section id="telemetry" className="py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto brutalist-strict">
       {/* SECTION HEADER */}
@@ -26,6 +29,34 @@ export const TelemetrySection: React.FC<TelemetrySectionProps> = ({ dict }) => {
 
         <div className="hidden md:flex items-center gap-2 font-mono text-xs text-[#10B981]">
           <span>[ ⏣ ZERO_KEYFRAME_COLLAPSE ]</span>
+        </div>
+      </div>
+
+      {/* LIVE PROJECT TELEMETRY STRIP */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-10 font-mono">
+        <div className="bg-[#0A0C14] border border-[#1F1F2E] p-3">
+          <div className="text-[10px] text-[#8A8FA3]">FPS</div>
+          <div className="text-sm font-bold text-white" style={{ color: accent }}>{activeProject.telemetry.fps}</div>
+        </div>
+        <div className="bg-[#0A0C14] border border-[#1F1F2E] p-3">
+          <div className="text-[10px] text-[#8A8FA3]">TOTAL FRAMES</div>
+          <div className="text-sm font-bold text-white">{activeProject.telemetry.totalFrames}</div>
+        </div>
+        <div className="bg-[#0A0C14] border border-[#1F1F2E] p-3">
+          <div className="text-[10px] text-[#8A8FA3]">RESOLUTION</div>
+          <div className="text-sm font-bold text-white truncate">{activeProject.telemetry.resolution}</div>
+        </div>
+        <div className="bg-[#0A0C14] border border-[#1F1F2E] p-3">
+          <div className="text-[10px] text-[#8A8FA3]">AUDIO SPEC</div>
+          <div className="text-sm font-bold text-white truncate">{activeProject.telemetry.audioSpec}</div>
+        </div>
+        <div className="bg-[#0A0C14] border border-[#1F1F2E] p-3">
+          <div className="text-[10px] text-[#8A8FA3]">RENDER TIME</div>
+          <div className="text-sm font-bold text-white">{activeProject.telemetry.renderTime}</div>
+        </div>
+        <div className="bg-[#0A0C14] border border-[#1F1F2E] p-3">
+          <div className="text-[10px] text-[#8A8FA3]">LINES OF CODE</div>
+          <div className="text-sm font-bold text-white">{activeProject.telemetry.linesOfCode} LOC</div>
         </div>
       </div>
 

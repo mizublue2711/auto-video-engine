@@ -1,12 +1,19 @@
 import React, { useState } from 'react';
 import { Cpu, Film, Volume2, Sparkles, ArrowRight, Check, X, Code, Terminal, Layers } from 'lucide-react';
 import { ShowcaseDictionary } from '../../i18n/showcaseDict';
+import { ProjectComprehensive, SupportedLang } from '../../data/types';
 
 interface DualTrackPipelineProps {
   dict: ShowcaseDictionary['pipeline'];
+  activeProject: ProjectComprehensive;
+  currentLang: SupportedLang;
 }
 
-export const DualTrackPipeline: React.FC<DualTrackPipelineProps> = ({ dict }) => {
+export const DualTrackPipeline: React.FC<DualTrackPipelineProps> = ({
+  dict,
+  activeProject,
+  currentLang,
+}) => {
   const [selectedTrack, setSelectedTrack] = useState<'track1' | 'track2' | 'track3'>('track2');
 
   const codeSnippets = {
@@ -60,6 +67,9 @@ const rotY = interpolate(frame, [0, 48], [0, 360], {
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-sans font-black text-white tracking-tight uppercase">
             {dict.sectionTitle}
           </h2>
+          <p className="text-sm text-[#8A8FA3] mt-2 font-mono">
+            {activeProject.architecture.visualTrack.tool} + {activeProject.architecture.codeTrack.tool} • {activeProject.architecture.visualTrack.role[currentLang]}
+          </p>
           <p className="text-sm md:text-base text-[#8A8FA3] mt-2 max-w-2xl font-sans">
             {dict.sectionDesc}
           </p>

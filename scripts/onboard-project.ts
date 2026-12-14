@@ -63,11 +63,11 @@ function runGate(label: string, cmd: string) {
   }
 }
 
-async function uploadToR2AndVerify(localFilePath: string): Promise<string> {
+async function uploadToR2AndVerify(localFilePath: string, objectKey?: string): Promise<string> {
   const fileName = path.basename(localFilePath);
-  const objectKey = `${PROJECT_ID}/${fileName}`;
-  const r2Target = `${R2_BUCKET}/${objectKey}`;
-  const publicUrl = `${R2_PUBLIC_BASE_URL.replace(/\/$/, '')}/${objectKey}`;
+  const resolvedKey = objectKey || `${PROJECT_ID}/${fileName}`;
+  const r2Target = `${R2_BUCKET}/${resolvedKey}`;
+  const publicUrl = `${R2_PUBLIC_BASE_URL.replace(/\/$/, '')}/${resolvedKey}`;
 
   runGate(
     `Cloudflare R2 Upload (${fileName})`,
@@ -117,11 +117,59 @@ async function main() {
     fs.copyFileSync(srcConfig, path.join(siteConfigDir, 'config.json'));
   }
 
+function collectMatchingFiles(
+  srcDir: string,
+  extensions: string[],
+  baseDir: string = srcDir
+): { absPath: string; relPath: string }[] {
+  const results: { absPath: string; relPath: string }[] = [];
+  if (!fs.existsSync(srcDir)) return results;
+
+  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    const absPath = path.join(srcDir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectMatchingFiles(absPath, extensions, baseDir));
+    } else if (extensions.some((ext) => entry.name.toLowerCase().endsWith(ext))) {
+      const relDir = path.relative(baseDir, srcDir);
+      const cleanName = sanitizeName(entry.name);
+      const relPath = relDir ? path.join(relDir, cleanName) : cleanName;
+      results.push({ absPath, relPath: relPath.split(path.sep).join('/') });
+    }
+  }
+  return results;
+}
+
+function copyMatchingFilesRelative(
+  srcDir: string,
+  destDir: string,
+  extensions: string[]
+): string[] {
+  const copied: string[] = [];
+  for (const { absPath, relPath } of collectMatchingFiles(srcDir, extensions)) {
+    const destPath = path.join(destDir, relPath);
+    fs.mkdirSync(path.dirname(destPath), { recursive: true });
+    fs.copyFileSync(absPath, destPath);
+    copied.push(destPath);
+  }
+  return copied;
+}
+
+  const btsSrcDir = path.join(handoverRoot, 'behind_the_seams');
+  const btsDestDir = path.join(assetsDir, 'behind_the_seams');
+  const btsImages = copyMatchingFilesRelative(btsSrcDir, btsDestDir, [
+    '.png',
+    '.jpg',
+    '.jpeg',
+    '.webp',
+    '.svg',
+  ]);
+  const btsVideos = collectMatchingFiles(btsSrcDir, ['.mp4']);
+
   console.log(
-    `📦 Staged: ${videos.length} MP4, ${docsAndZips.length} PDF/ZIP, ${svgs.length} SVG, ${plates.length} Storyboard plates.`
+    `📦 Staged: ${videos.length} Master MP4, ${btsVideos.length} BTS MP4, ${docsAndZips.length} PDF/ZIP, ${svgs.length} SVG, ${plates.length} Storyboard plates, ${btsImages.length} BTS images.`
   );
 
-  // GATE 1: Audio Gatekeeper & Cloudflare R2 upload
+  // GATE 1: Audio Gatekeeper & Cloudflare R2 upload (Master MP4s)
   const uploadedVideoUrls: string[] = [];
   for (const mp4 of videos) {
     runGate(
@@ -133,14 +181,26 @@ async function main() {
       const cdnUrl = await uploadToR2AndVerify(mp4);
       uploadedVideoUrls.push(cdnUrl);
 
-      // Keep Cloudflare Pages public/ under the 25 MiB per-file limit
-      const stat = fs.statSync(mp4);
-      if (stat.size > PAGES_MAX_BYTES) {
-        fs.unlinkSync(mp4);
-        console.log(
-          `🧹 Removed ${path.basename(mp4)} (${(stat.size / (1024 * 1024)).toFixed(1)} MiB > 25 MiB) from public/ after R2 verification.`
-        );
+      fs.unlinkSync(mp4);
+      console.log(`🧹 Removed local master ${path.basename(mp4)} from public/ after R2 verification.`);
+    }
+  }
+
+  // Upload behind_the_seams/**/*.mp4 directly to R2 (skip Audio Gatekeeper for silent/B-roll clips)
+  for (const { absPath, relPath } of btsVideos) {
+    if (!SKIP_R2) {
+      const objectKey = `${PROJECT_ID}/behind_the_seams/${relPath}`;
+      const cdnUrl = await uploadToR2AndVerify(absPath, objectKey);
+      uploadedVideoUrls.push(cdnUrl);
+
+      const localBtsCopy = path.join(btsDestDir, relPath);
+      if (fs.existsSync(localBtsCopy)) {
+        fs.unlinkSync(localBtsCopy);
       }
+    } else {
+      const destPath = path.join(btsDestDir, relPath);
+      fs.mkdirSync(path.dirname(destPath), { recursive: true });
+      fs.copyFileSync(absPath, destPath);
     }
   }
 

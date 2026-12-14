@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "projectRegistry": "auto-video-engine",
   "currentActiveProject": "puffy",
-  "currentPhase": "SHOWCASE_LANDING_PAGE_NEWEST_FIRST",
+  "currentPhase": "SHOWCASE_LANDING_PAGE_UPDATED",
   "status": "COMPLETED",
   "activeWorker": "An",
   "lastCompletedAction": "Updated showcase landing page for puffy and enforced newest-first createdAt project ordering",

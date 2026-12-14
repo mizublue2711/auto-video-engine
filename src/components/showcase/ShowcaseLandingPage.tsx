@@ -47,6 +47,19 @@ export const ShowcaseLandingPage: React.FC = () => {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  // 2b. Sync theme CSS variables & pause any playing <video> on tab switch
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.style.setProperty('--project-accent', activeProject.themeColor);
+      document.documentElement.style.setProperty('--theme-color', activeProject.themeColor);
+      document.querySelectorAll('video').forEach((video) => {
+        if (!video.paused) {
+          video.pause();
+        }
+      });
+    }
+  }, [activeProject.id, activeProject.themeColor]);
+
   // 3. Hàm xử lý khi người dùng click chọn Tab
   const handleSelectProject = (project: ProjectComprehensive) => {
     setActiveProject(project);
@@ -192,10 +205,17 @@ export const ShowcaseLandingPage: React.FC = () => {
       />
 
       {/* 5. SECTION 3: QUY TRÌNH KÉP (DUAL-TRACK PIPELINE) */}
-      <DualTrackPipeline dict={dict.pipeline} />
+      <DualTrackPipeline
+        dict={dict.pipeline}
+        activeProject={activeProject}
+        currentLang={currentLang}
+      />
 
       {/* 5. TELEMETRY & MOTION PHYSICS SECTION */}
-      <TelemetrySection dict={dict.telemetrySection} />
+      <TelemetrySection
+        dict={dict.telemetrySection}
+        activeProject={activeProject}
+      />
 
       {/* 6. PRODUCTION BLUEPRINT & STORYBOARD SECTION */}
       <StoryboardBlueprintSection
