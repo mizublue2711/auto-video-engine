@@ -6,8 +6,121 @@ auto-video-engine/
 │   ├── DO & DO NOT WITH 3D.md
 │   ├── RUNBOOK_HOTFIXES.md
 │   └── SỔ TAY CHẨN ĐOÁN, XỬ LÝ LỖI VÀ QUY TRÌNH.md
+├── notebooklm_export
+│   ├── docs.txt
+│   ├── public_props.txt
+│   ├── root.txt
+│   ├── schemas.txt
+│   ├── scripts.txt
+│   ├── site-configs_aniara.txt
+│   ├── site-configs_chai-communication.txt
+│   ├── site-configs_crabit-korea.txt
+│   ├── site-configs_templates.txt
+│   ├── src.txt
+│   ├── src_components.txt
+│   ├── src_core.txt
+│   ├── src_data.txt
+│   ├── src_i18n.txt
+│   ├── src_scenes.txt
+│   └── src_schemas.txt
 ├── public
 │   ├── assets
+│   │   ├── aniara
+│   │   │   ├── behind_the_seams
+│   │   │   │   ├── qa_sheets
+│   │   │   │   │   ├── bw_s01.png
+│   │   │   │   │   ├── bw_s04.png
+│   │   │   │   │   ├── bw_s05a.png
+│   │   │   │   │   ├── bw_s05b1c.png
+│   │   │   │   │   ├── bw_s06b.png
+│   │   │   │   │   ├── bw_s08.png
+│   │   │   │   │   ├── cera_frame.png
+│   │   │   │   │   ├── f024_s01.png
+│   │   │   │   │   ├── f1116.png
+│   │   │   │   │   ├── f140_swing.png
+│   │   │   │   │   ├── f140_swing_fixed.png
+│   │   │   │   │   ├── f180_s02a_jump.png
+│   │   │   │   │   ├── f2009.png
+│   │   │   │   │   ├── f2023.png
+│   │   │   │   │   ├── f2100_outro.png
+│   │   │   │   │   ├── f240_s02b.png
+│   │   │   │   │   ├── f264_flash.png
+│   │   │   │   │   ├── f280_s02b_end.png
+│   │   │   │   │   ├── f280_s03a_boy.png
+│   │   │   │   │   ├── f310_hud.png
+│   │   │   │   │   ├── f334_shutter_sync.png
+│   │   │   │   │   ├── f340_s03b_mantis_hud.png
+│   │   │   │   │   ├── f420_s03c_loam_hud.png
+│   │   │   │   │   ├── f959.png
+│   │   │   │   │   ├── f_shutter_synced.png
+│   │   │   │   │   ├── qa_bw_consistency_strip.png
+│   │   │   │   │   ├── qa_s04a1_pickup.png
+│   │   │   │   │   ├── qa_s04a_seed_fall.png
+│   │   │   │   │   ├── qa_s04b1_carton_zoom.png
+│   │   │   │   │   ├── qa_s04c.png
+│   │   │   │   │   ├── qa_s05a_billboard_check.png
+│   │   │   │   │   ├── qa_s05a_composite.png
+│   │   │   │   │   ├── qa_s05b1_abc_grid.png
+│   │   │   │   │   ├── qa_s06b.png
+│   │   │   │   │   ├── qa_s06c_p00_window_lock.png
+│   │   │   │   │   ├── qa_s06c_p25_deck_lights.png
+│   │   │   │   │   ├── qa_s06c_p65_yacht_waves.png
+│   │   │   │   │   ├── qa_s06c_table_clay_ball.png
+│   │   │   │   │   ├── qa_s06c_to_s07_crossfade.png
+│   │   │   │   │   ├── qa_s07_cosmos.png
+│   │   │   │   │   ├── qa_s07_p00_inner_ocean.png
+│   │   │   │   │   ├── qa_s07_p30_dome_emerge.png
+│   │   │   │   │   ├── qa_s07_p65_mid_pullback.png
+│   │   │   │   │   ├── qa_s07_p95_hero_wide.png
+│   │   │   │   │   ├── qa_s07_v2v_grid.png
+│   │   │   │   │   ├── qa_s08_barycenter.png
+│   │   │   │   │   ├── qa_s08_s09_weave_grid.png
+│   │   │   │   │   ├── qa_s09_two_trails.png
+│   │   │   │   │   ├── qa_transitions_and_flip.png
+│   │   │   │   │   ├── s02_swing_mid.png
+│   │   │   │   │   ├── s03_survey_sheet.png
+│   │   │   │   │   ├── s04b1_closeup_end.png
+│   │   │   │   │   ├── s04b1_closeup_start.png
+│   │   │   │   │   ├── s04b1_s02swing_survey.png
+│   │   │   │   │   ├── s05a_a.png
+│   │   │   │   │   ├── s05a_b.png
+│   │   │   │   │   ├── s05a_wire_billboard_grid.png
+│   │   │   │   │   ├── s05b1_abc_survey.png
+│   │   │   │   │   ├── s06a_intro_survey.png
+│   │   │   │   │   ├── s06c_p000.png
+│   │   │   │   │   └── s06c_p008.png
+│   │   │   │   └── weave_media
+│   │   │   │       ├── s01_clay_mantis.mp4
+│   │   │   │       ├── s02_swing.mp4
+│   │   │   │       ├── s02a_mantis_leaf.mp4
+│   │   │   │       ├── s02b_hands_camera.mp4
+│   │   │   │       ├── s03a_boy_aim.mp4
+│   │   │   │       ├── s03b_mantis_live.mp4
+│   │   │   │       ├── s03c_loam_push.mp4
+│   │   │   │       ├── s04a1_loam_door.mp4
+│   │   │   │       ├── s04a2_loam_dandelion.mp4
+│   │   │   │       ├── s04a_seed_fall.mp4
+│   │   │   │       ├── s04b1_window_plant.mp4
+│   │   │   │       ├── s04b2_water_sprout.mp4
+│   │   │   │       ├── s04c_window_exit.mp4
+│   │   │   │       ├── s05a_cera_screen.mp4
+│   │   │   │       ├── s05a_wire_cyber.mp4
+│   │   │   │       ├── s05b1_a_pickup.mp4
+│   │   │   │       ├── s05b1_b_machine.mp4
+│   │   │   │       ├── s05b1_c_hand_cast.mp4
+│   │   │   │       ├── s05b1_shale_clay.mp4
+│   │   │   │       ├── s05b2_shale_arm.mp4
+│   │   │   │       ├── s05c_slip_glass.mp4
+│   │   │   │       ├── s06a_intro.mp4
+│   │   │   │       ├── s06a_piano_sculpt.mp4
+│   │   │   │       ├── s06b_piano_crash.mp4
+│   │   │   │       ├── s07_aniara_v2v.mp4
+│   │   │   │       ├── s08a_i2v.mp4
+│   │   │   │       ├── s08a_i2v_export.mp4
+│   │   │   │       ├── s09_v2v.mp4
+│   │   │   │       └── s09_v2v_export.mp4
+│   │   │   ├── aniara_pipeline_architecture.svg
+│   │   │   └── camera_live_view_hud.svg
 │   │   ├── chai
 │   │   │   ├── audio
 │   │   │   │   ├── voice_01.mp3
@@ -69,6 +182,19 @@ auto-video-engine/
 │   │       ├── swapping_chimes.mp3
 │   │       └── whoosh_fast.mp3
 │   ├── characters
+│   │   ├── Aniara
+│   │   │   ├── argil_boy_camera.png
+│   │   │   ├── basalt_piano_girl.png
+│   │   │   ├── cera_core_android.png
+│   │   │   ├── cera_human_android.png
+│   │   │   ├── grit_clay_mantis.png
+│   │   │   ├── loam_old_worker.png
+│   │   │   ├── shale_mechanic.png
+│   │   │   ├── slip_prosthetic_hand.png
+│   │   │   ├── strata_elite_man.png
+│   │   │   ├── strata_elite_woman.png
+│   │   │   ├── strata_labor_hunched.png
+│   │   │   └── wire_spider_bot.png
 │   │   ├── Chai
 │   │   │   ├── Chai 3 main characters full body.svg
 │   │   │   ├── JOSEON TOWNSWOMAN-in-full-body Joseon.jpg
@@ -83,6 +209,9 @@ auto-video-engine/
 │   │       ├── char_student.svg
 │   │       └── mascot_crabit_carat_crystal.svg
 │   ├── downloads
+│   │   ├── aniara
+│   │   │   ├── aniara_handover_bundle.zip
+│   │   │   └── aniara_production_spec.pdf
 │   │   ├── chai
 │   │   │   ├── Chai_Communication_Remotion_Components_Assets.zip
 │   │   │   ├── Chai_Communication_Storyboard_Brief_2611.pdf
@@ -138,6 +267,20 @@ auto-video-engine/
 │   │       ├── prop_wall_clock.svg
 │   │       └── ui_crabit_card_base_master.svg
 │   ├── storyboard
+│   │   ├── aniara
+│   │   │   ├── qa_bw_consistency_strip.png
+│   │   │   ├── qa_transitions_and_flip.png
+│   │   │   ├── s01_greenhouse_mantis.png
+│   │   │   ├── s02_sculpt_clay_camera.png
+│   │   │   ├── s03a_boy_viewfinder.png
+│   │   │   ├── s03b_mantis_hud.png
+│   │   │   ├── s04a_dandelion_pickup.png
+│   │   │   ├── s04b_milk_carton_zoom.png
+│   │   │   ├── s05a_cera_wire_composite.png
+│   │   │   ├── s06b_shale_interior.png
+│   │   │   ├── s07_cosmos_dome.png
+│   │   │   ├── s08_barycenter_orbit.png
+│   │   │   └── s09_two_trails.png
 │   │   ├── Chai
 │   │   │   ├── spec 1.svg
 │   │   │   ├── spec 2.svg
@@ -194,9 +337,12 @@ auto-video-engine/
 │   ├── generate_repo_tree.py
 │   ├── generate_sfx.py
 │   ├── generate_storyboard_pdf.py
+│   ├── onboard-project.ts
 │   ├── validate-configs.ts
 │   └── verify_audio_gatekeeper.sh
 ├── site-configs
+│   ├── aniara
+│   │   └── config.json
 │   ├── chai-communication
 │   │   ├── docs
 │   │   │   ├── [Chai Communication] Content Brief - 2611 (1).svg
@@ -401,10 +547,21 @@ auto-video-engine/
 │   │   │   ├── PropChalkboardMath.tsx
 │   │   │   ├── PropPhoneScreenUI.tsx
 │   │   │   └── PropScholarshipCounter.tsx
+│   │   ├── props-3d
+│   │   │   └── banner-keepsake-suite
+│   │   │       ├── banner-keepsake-suite.meta.json
+│   │   │       ├── contract-sample.json
+│   │   │       ├── index.d.ts
+│   │   │       ├── index.js
+│   │   │       ├── locales.json
+│   │   │       ├── README.md
+│   │   │       ├── schema.json
+│   │   │       └── style.css
 │   │   ├── rig
 │   │   │   ├── index.ts
 │   │   │   └── LegoPlug.tsx
 │   │   ├── showcase
+│   │   │   ├── BehindTheSeamsSection.tsx
 │   │   │   ├── BrutalistLogo.tsx
 │   │   │   ├── CharacterCastSection.tsx
 │   │   │   ├── ContactTransmission.tsx
@@ -445,6 +602,7 @@ auto-video-engine/
 │   │       └── Transitions.tsx
 │   ├── data
 │   │   ├── projects
+│   │   │   ├── aniara.ts
 │   │   │   ├── chai-meritz-2611.ts
 │   │   │   ├── crabit-korea.ts
 │   │   │   └── index.ts
@@ -469,6 +627,7 @@ auto-video-engine/
 │   │   ├── Scene4RewardCard.tsx
 │   │   └── StudyGearConvergenceScene.tsx
 │   ├── schemas
+│   │   ├── aniaraFilmSchema.ts
 │   │   ├── brand.ts
 │   │   ├── chaiStorySchema.ts
 │   │   ├── ComponentSchema.ts
@@ -480,6 +639,7 @@ auto-video-engine/
 │   ├── main.tsx
 │   ├── MasterComposition.tsx
 │   └── Root.tsx
+├── .capital-lock.json
 ├── .gitignore
 ├── .node-version
 ├── .nvmrc

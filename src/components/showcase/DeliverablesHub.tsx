@@ -18,6 +18,7 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
 }) => {
   const [showManualModal, setShowManualModal] = useState(false);
   const isChaiProject = activeProject.id === 'chai-meritz-2611';
+  const isAniaraProject = activeProject.id === 'aniara';
 
   const aeModalCopy = {
     tag: isChaiProject ? 'CHAI × MERITZ // MANUAL WORKFLOW ALERT' : dict.modal.tag,
@@ -88,7 +89,7 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
                 title="Download Master Blueprint PDF"
               >
                 <Download size={13} />
-                <span>{isChaiProject ? '5-CUT TIMELINE PDF' : 'PDF'}</span>
+                <span>{isChaiProject ? '5-CUT TIMELINE PDF' : isAniaraProject ? 'PRODUCTION SPEC PDF' : 'PDF'}</span>
               </a>
             )}
           </div>
@@ -110,17 +111,23 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
               </div>
             </div>
             <h3 className="text-lg font-sans font-black text-white mb-1 group-hover:text-[#10B981] transition-colors">
-              {isChaiProject ? 'Remotion Components & Brand Assets (.ZIP)' : dict.svgAssets.title}
+              {isChaiProject
+                ? 'Remotion Components & Brand Assets (.ZIP)'
+                : isAniaraProject
+                ? 'Aniara Handover Bundle (.ZIP)'
+                : dict.svgAssets.title}
             </h3>
             <p className="text-xs text-[#8A8FA3] font-sans leading-relaxed mb-6">
               {isChaiProject
                 ? 'ChaiTopBanner, ChaiDynamicSubtitle, ChaiMeritzEndingCard, ChaiSquareDramaScene & Meritz brand logos.'
+                : isAniaraProject
+                ? 'Full handover bundle: Three.js depth passes, SVG HUDs, storyboard plates & production spec.'
                 : dict.svgAssets.desc}
             </p>
           </div>
 
           <div className="pt-3 border-t border-[#1F1F2E] flex items-center justify-between text-xs font-mono font-bold text-[#10B981]">
-            <span>{isChaiProject ? 'DOWNLOAD COMPONENTS ZIP' : dict.svgAssets.action}</span>
+            <span>{isChaiProject || isAniaraProject ? 'DOWNLOAD BUNDLE ZIP' : dict.svgAssets.action}</span>
             <Download size={14} />
           </div>
         </a>
@@ -138,7 +145,7 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
               {dict.masterVideo.title}
             </h3>
             <p className="text-xs text-[#00E5FF]/80 font-sans leading-relaxed mb-6">
-              {isChaiProject
+              {isChaiProject || isAniaraProject
                 ? `${activeProject.telemetry.resolution} • ${activeProject.telemetry.audioSpec}`
                 : dict.masterVideo.desc}
             </p>
@@ -152,7 +159,7 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
               download
               className="flex items-center gap-1.5 hover:text-[#00E5FF] transition-colors"
             >
-              <span>{isChaiProject ? '9:16 VERTICAL' : dict.masterVideo.action}</span>
+              <span>{isChaiProject ? '9:16 VERTICAL' : isAniaraProject ? '16:9 MASTER (R2 CDN)' : dict.masterVideo.action}</span>
               <Download size={14} className="text-[#00E5FF]" />
             </a>
             {activeProject.downloads.mp4Square && (

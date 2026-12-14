@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" fill="none">
+  <rect width="1920" height="1080" fill="#0B0C0E"/>
+  <!-- Outer safe frame -->
+  <rect x="64" y="48" width="1792" height="984" stroke="#E5E7EB" stroke-opacity="0.22" stroke-width="2"/>
+  <!-- Rule of thirds grid -->
+  <line x1="640" y1="48" x2="640" y2="1032" stroke="#E5E7EB" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="1280" y1="48" x2="1280" y2="1032" stroke="#E5E7EB" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="64" y1="376" x2="1856" y2="376" stroke="#E5E7EB" stroke-opacity="0.08" stroke-width="1"/>
+  <line x1="64" y1="704" x2="1856" y2="704" stroke="#E5E7EB" stroke-opacity="0.08" stroke-width="1"/>
+  <!-- Corner brackets -->
+  <path d="M64 128 V48 H144" stroke="#F9FAFB" stroke-width="4"/>
+  <path d="M1776 48 H1856 V128" stroke="#F9FAFB" stroke-width="4"/>
+  <path d="M64 952 V1032 H144" stroke="#F9FAFB" stroke-width="4"/>
+  <path d="M1776 1032 H1856 V952" stroke="#F9FAFB" stroke-width="4"/>
+  <!-- Center reticle -->
+  <circle cx="960" cy="540" r="96" stroke="#F9FAFB" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="8 8"/>
+  <line x1="920" y1="540" x2="1000" y2="540" stroke="#F9FAFB" stroke-width="2"/>
+  <line x1="960" y1="500" x2="960" y2="580" stroke="#F9FAFB" stroke-width="2"/>
+  <!-- Top HUD bar -->
+  <circle cx="116" cy="96" r="10" fill="#EF4444"/>
+  <text x="140" y="104" fill="#F9FAFB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" letter-spacing="3">REC</text>
+  <text x="1630" y="104" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" letter-spacing="2">TC 00:01:30:00</text>
+  <!-- Bottom telemetry bar -->
+  <text x="104" y="992" fill="#F9FAFB" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" letter-spacing="2">ANIARA · 1920x1080 · 24FPS · B&amp;W 1.04</text>
+  <text x="1450" y="992" fill="#9CA3AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" letter-spacing="2">1/48s · ISO 400 · 35MM</text>
+</svg>

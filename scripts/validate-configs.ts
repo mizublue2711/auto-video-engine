@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { VideoConfigSchema } from '../src/schemas/VideoConfigSchema';
 import { ChaiStorySchema } from '../src/schemas/chaiStorySchema';
+import { AniaraFilmSchema } from '../src/schemas/aniaraFilmSchema';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -41,6 +42,20 @@ function runValidation() {
     try {
       const rawContent = fs.readFileSync(filePath, 'utf-8');
       const parsedData = JSON.parse(rawContent);
+
+      if (relativePath.includes('aniara')) {
+        const aniaraResult = AniaraFilmSchema.safeParse(parsedData);
+        if (!aniaraResult.success) {
+          console.error(`\n❌ [Validation Failed - AniaraFilmSchema] ${relativePath}`);
+          console.error(JSON.stringify(aniaraResult.error.format(), null, 2));
+          errorCount++;
+        } else {
+          console.log(
+            `✅ [Valid Aniara Film Config] ${relativePath} (FPS: ${aniaraResult.data.specs.fps}, Shots: ${aniaraResult.data.shots.length}, Groups: ${aniaraResult.data.behind_the_seams.length})`
+          );
+        }
+        continue;
+      }
 
       if (relativePath.includes('chai-communication')) {
         const chaiResult = ChaiStorySchema.safeParse(parsedData);

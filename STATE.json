@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "projectRegistry": "auto-video-engine",
-  "currentActiveProject": "chai-meritz-2611",
-  "currentPhase": "AUDIO_GATEKEEPER_AND_TREE_GOVERNANCE",
-  "status": "IN_PROGRESS",
+  "currentActiveProject": "aniara",
+  "currentPhase": "CHARACTER_CAST_KEEPSAKE_INTEGRATION",
+  "status": "COMPLETED",
   "activeWorker": "An",
-  "lastCompletedAction": "Fixed Chai Meritz audio mix and established pre-commit gatekeeper",
-  "pendingApprovals": [
-    "Verify video voice playback directly on landing page",
-    "Confirm pre-commit hook rejection test"
-  ],
-  "lastModified": "2026-12-02T10:45:00Z"
+  "lastCompletedAction": "Upgraded banner-keepsake-suite 180-degree backface for rigging specs, wired KeepsakeBannerSuite into CharacterCastSection.tsx as a single-stage folder with trilingual Cast/Diagrams filter for Aniara, verified live across all 3 projects and 3 languages, and synced TREE.txt + STATE.json.",
+  "verifiedR2Urls": {
+    "aniara": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/aniara/aniara_film_90s.mp4"
+  },
+  "pendingApprovals": [],
+  "lastModified": "2026-12-14T21:47:00+07:00"
 }

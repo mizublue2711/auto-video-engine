@@ -10,6 +10,7 @@ import { DeliverablesHub } from './DeliverablesHub';
 import { StoryboardFrameModal } from './StoryboardFrameModal';
 import { ContactTransmission } from './ContactTransmission';
 import { ProjectTabs } from './ProjectTabs';
+import { BehindTheSeamsSection } from './BehindTheSeamsSection';
 import { Language, showcaseDict } from '../../i18n/showcaseDict';
 import { SHOWCASE_PROJECTS } from '../../data/projects';
 import { ProjectComprehensive } from '../../data/types';
@@ -53,7 +54,7 @@ export const ShowcaseLandingPage: React.FC = () => {
   };
 
   const dict = showcaseDict[currentLang];
-  const isChaiProject = activeProject.id === 'chai-meritz-2611';
+  const isCrabitProject = activeProject.id === 'crabit-korea';
 
   return (
     <div className="min-h-screen bg-[#05050A] text-white cad-grid-bg relative selection:bg-[#00E5FF] selection:text-[#05050A] brutalist-strict">
@@ -110,25 +111,25 @@ export const ShowcaseLandingPage: React.FC = () => {
             style={{ backgroundColor: activeProject.themeColor }}
           />
           <span>
-            {isChaiProject
-              ? `PROJECT 2611 // ${activeProject.categoryBadge} • ${activeProject.client}`
+            {!isCrabitProject
+              ? `${activeProject.categoryBadge} • ${activeProject.client}`
               : dict.hero.categoryBadge}
           </span>
         </div>
 
         {/* Big Headline */}
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-sans font-black text-white tracking-tight uppercase max-w-5xl mx-auto leading-none">
-          {isChaiProject ? activeProject.title : dict.hero.headline}
+          {!isCrabitProject ? activeProject.title : dict.hero.headline}
         </h1>
 
         {/* Subheadline */}
         <p className="mt-6 text-base sm:text-lg md:text-xl text-[#8A8FA3] max-w-3xl mx-auto leading-relaxed font-sans">
-          {isChaiProject
+          {!isCrabitProject
             ? activeProject.tagline[currentLang]
             : dict.hero.subheadline}
         </p>
 
-        {isChaiProject && (
+        {!isCrabitProject && (
           <p className="mt-3 text-sm text-slate-400 max-w-3xl mx-auto leading-relaxed font-sans">
             {activeProject.heroSummary[currentLang]}
           </p>
@@ -202,6 +203,12 @@ export const ShowcaseLandingPage: React.FC = () => {
         activeProject={activeProject}
         currentLang={currentLang}
         onOpenModal={() => setIsStoryboardOpen(true)}
+      />
+
+      {/* 6.2. BEHIND THE SEAMS (PREPROD DEPTH, WEAVE MOTION & QA ARCHIVE) */}
+      <BehindTheSeamsSection
+        activeProject={activeProject}
+        currentLang={currentLang}
       />
 
       {/* 6.5. DYNAMIC 8-PILLAR PROJECT MATRIX (READS FROM activeProject) */}

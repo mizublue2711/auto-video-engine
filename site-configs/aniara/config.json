@@ -1,0 +1,604 @@
+{
+  "project_id": "aniara",
+  "title": {
+    "en": "ANIARA — 90s Claymation & 3D Orbital Short",
+    "vi": "ANIARA — Phim Ngắn Claymation & 3D Quỹ Đạo 90s"
+  },
+  "subtitle": {
+    "en": "Three.js Preprod → Figma Weave → Remotion Postprod",
+    "vi": "Tiền kỳ Three.js → Figma Weave → Hậu kỳ Remotion"
+  },
+  "specs": {
+    "aspect_ratio": "16:9",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "duration_sec": 102.45,
+    "audio_codec": "aac",
+    "color_grade": "B&W (grayscale 1.0, contrast 1.04)"
+  },
+  "master_video": "aniara_film_90s.mp4",
+  "production_spec_pdf": "aniara_production_spec.pdf",
+  "assets": [
+    "assets/camera_live_view_hud.svg",
+    "assets/aniara_pipeline_architecture.svg"
+  ],
+  "shots": [
+    {
+      "shot_id": "S01_greenhouse_mantis",
+      "label": "S01 Greenhouse Mantis & Static Clay Ball",
+      "start_sec": 0.0,
+      "duration_sec": 4.0,
+      "effective_fps": 12,
+      "notes": "Clay ball static 0-2s; mantis climbs and settles on top curvature."
+    },
+    {
+      "shot_id": "S02_sculpt_clay_camera",
+      "label": "S02 Hands Sculpting Rough Vintage Clay Camera",
+      "start_sec": 4.0,
+      "duration_sec": 9.3,
+      "effective_fps": 12,
+      "notes": ""
+    },
+    {
+      "shot_id": "S03_boy_camera_shutter",
+      "label": "S03 OTS Boy Aims Camera & Live-View POV",
+      "start_sec": 13.3,
+      "duration_sec": 8.0,
+      "effective_fps": 12,
+      "notes": "S03a boy aims & clicks shutter at 15.2085s (no HUD), then Live-View POV on mantis (S03b) and Loam push-in (S03c)."
+    },
+    {
+      "shot_id": "S04_portal_macro_drift",
+      "label": "S04 Portal Macro Drift (Smooth 24fps)",
+      "start_sec": 21.3,
+      "duration_sec": 18.45,
+      "effective_fps": 24,
+      "notes": ""
+    },
+    {
+      "shot_id": "S05_cyberpunk_arm",
+      "label": "S05 Cyberpunk Prosthetic Arm Awakening",
+      "start_sec": 39.75,
+      "duration_sec": 30.1,
+      "effective_fps": 12,
+      "notes": ""
+    },
+    {
+      "shot_id": "S06_piano_crash_hall",
+      "label": "S06 Clay Piano Crash Hall",
+      "start_sec": 69.85,
+      "duration_sec": 14.0,
+      "effective_fps": 12,
+      "notes": ""
+    },
+    {
+      "shot_id": "S06c_yacht_ocean_pullback",
+      "label": "S06c Clay Luxury Yacht Ocean Pullback (Smooth 24fps)",
+      "start_sec": 83.45,
+      "duration_sec": 6.45,
+      "effective_fps": 24,
+      "notes": "0.4s crossfade from S06b glass crash; 24fps yacht-to-black-ocean pullback handing off via 0.8s crossfade into S07 inner ocean."
+    },
+    {
+      "shot_id": "S07_aniara_pullback",
+      "label": "S07 Aniara Pullback (Smooth 24fps Weave V2V)",
+      "start_sec": 89.1,
+      "duration_sec": 5.0,
+      "effective_fps": 24,
+      "notes": "Weave V2V 24fps pullback (121 frames / 5.042s probed, 0 frozen frames); 0.6s crossfade handoff into S08."
+    },
+    {
+      "shot_id": "S08_cosmos_drift_loop",
+      "label": "S08 Barycenter 3D Drift (Weave I2V + 12fps Cadence)",
+      "start_sec": 93.5,
+      "duration_sec": 5.0,
+      "effective_fps": 12,
+      "notes": "Weave I2V 12fps cadence (5.0s clean, 0 frozen frames) + Remotion radial vignette & barycenter glow; 0.8s crossfade into S09."
+    },
+    {
+      "shot_id": "S09_two_trails_outro",
+      "label": "S09 Two Trails of Light Outro (Weave V2V + Screen Trails)",
+      "start_sec": 97.7,
+      "duration_sec": 4.75,
+      "effective_fps": 24,
+      "notes": "Weave V2V trimmed at 4.75s (before frozen tail) with screen-blended S09_TwoTrailsOutro converging at 100.95s and fading to black at 102.45s."
+    }
+  ],
+  "behind_the_seams": [
+    {
+      "folder": "01 · Weave AI Clips & Plates",
+      "title": {
+        "en": "01 · Weave AI Clips & Plates",
+        "vi": "01 · Video & Khung Hình Weave AI"
+      },
+      "items": [
+        {
+          "src": "behind_the_seams/weave_media/s01_clay_mantis.mp4",
+          "label": "S01 CLAY MANTIS",
+          "width": 1924,
+          "height": 1076,
+          "fps": 24.0,
+          "duration": 5.08
+        },
+        {
+          "src": "behind_the_seams/weave_media/s02_swing.mp4",
+          "label": "S02 SWING",
+          "width": 1926,
+          "height": 1074,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s02a_mantis_leaf.mp4",
+          "label": "S02A MANTIS LEAF",
+          "width": 1920,
+          "height": 1080,
+          "fps": 24.0,
+          "duration": 5.08
+        },
+        {
+          "src": "behind_the_seams/weave_media/s02b_hands_camera.mp4",
+          "label": "S02B HANDS CAMERA",
+          "width": 1926,
+          "height": 1074,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s03a_boy_aim.mp4",
+          "label": "S03A BOY AIM",
+          "width": 1280,
+          "height": 720,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s03b_mantis_live.mp4",
+          "label": "S03B MANTIS LIVE",
+          "width": 1280,
+          "height": 720,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s03c_loam_push.mp4",
+          "label": "S03C LOAM PUSH",
+          "width": 1920,
+          "height": 1080,
+          "fps": 24.0,
+          "duration": 5.08
+        },
+        {
+          "src": "behind_the_seams/weave_media/s04a1_loam_door.mp4",
+          "label": "S04A1 LOAM DOOR",
+          "width": 1280,
+          "height": 720,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s04a2_loam_dandelion.mp4",
+          "label": "S04A2 LOAM DANDELION",
+          "width": 1280,
+          "height": 720,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s04a_seed_fall.mp4",
+          "label": "S04A SEED FALL",
+          "width": 1280,
+          "height": 720,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s04b1_window_plant.mp4",
+          "label": "S04B1 WINDOW PLANT",
+          "width": 1280,
+          "height": 720,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s04b2_water_sprout.mp4",
+          "label": "S04B2 WATER SPROUT",
+          "width": 1280,
+          "height": 720,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s04c_window_exit.mp4",
+          "label": "S04C WINDOW EXIT",
+          "width": 1920,
+          "height": 1080,
+          "fps": 24.0,
+          "duration": 5.08
+        },
+        {
+          "src": "behind_the_seams/weave_media/s05a_cera_screen.mp4",
+          "label": "S05A CERA SCREEN",
+          "width": 1920,
+          "height": 1080,
+          "fps": 24.0,
+          "duration": 5.08
+        },
+        {
+          "src": "behind_the_seams/weave_media/s05a_wire_cyber.mp4",
+          "label": "S05A WIRE CYBER",
+          "width": 1280,
+          "height": 720,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s05b1_a_pickup.mp4",
+          "label": "S05B1 A PICKUP",
+          "width": 640,
+          "height": 360,
+          "fps": 24.0,
+          "duration": 10.03
+        },
+        {
+          "src": "behind_the_seams/weave_media/s05b1_b_machine.mp4",
+          "label": "S05B1 B MACHINE",
+          "width": 1920,
+          "height": 1080,
+          "fps": 24.0,
+          "duration": 10.03
+        },
+        {
+          "src": "behind_the_seams/weave_media/s05b1_c_hand_cast.mp4",
+          "label": "S05B1 C HAND CAST",
+          "width": 1920,
+          "height": 1080,
+          "fps": 24.0,
+          "duration": 10.03
+        },
+        {
+          "src": "behind_the_seams/weave_media/s05b1_shale_clay.mp4",
+          "label": "S05B1 SHALE CLAY",
+          "width": 1280,
+          "height": 720,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s05b2_shale_arm.mp4",
+          "label": "S05B2 SHALE ARM",
+          "width": 1280,
+          "height": 720,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s05c_slip_glass.mp4",
+          "label": "S05C SLIP GLASS",
+          "width": 1280,
+          "height": 720,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s06a_intro.mp4",
+          "label": "S06A INTRO",
+          "width": 1920,
+          "height": 1080,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s06a_piano_sculpt.mp4",
+          "label": "S06A PIANO SCULPT",
+          "width": 1280,
+          "height": 716,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s06b_piano_crash.mp4",
+          "label": "S06B PIANO CRASH",
+          "width": 1280,
+          "height": 716,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s07_aniara_v2v.mp4",
+          "label": "S07 ANIARA V2V",
+          "width": 1920,
+          "height": 1080,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s08a_i2v_export.mp4",
+          "label": "S08A I2V EXPORT",
+          "width": 1280,
+          "height": 720,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s08a_i2v.mp4",
+          "label": "S08A I2V",
+          "width": 1280,
+          "height": 720,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s09_v2v_export.mp4",
+          "label": "S09 V2V EXPORT",
+          "width": 1920,
+          "height": 1080,
+          "fps": 24.0,
+          "duration": 5.04
+        },
+        {
+          "src": "behind_the_seams/weave_media/s09_v2v.mp4",
+          "label": "S09 V2V",
+          "width": 1920,
+          "height": 1080,
+          "fps": 24.0,
+          "duration": 5.04
+        }
+      ]
+    },
+    {
+      "folder": "02 · Scene Composites & QA Sheets",
+      "title": {
+        "en": "02 · Scene Composites & QA Sheets",
+        "vi": "02 · Bảng Tổng Hợp Cảnh & Kiểm Định QA"
+      },
+      "items": [
+        {
+          "src": "behind_the_seams/qa_sheets/cera_frame.png",
+          "label": "CERA FRAME"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/s05a_a.png",
+          "label": "S05A A"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/s05a_b.png",
+          "label": "S05A B"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/bw_s01.png",
+          "label": "BW S01"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/bw_s04.png",
+          "label": "BW S04"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/bw_s05a.png",
+          "label": "BW S05A"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/bw_s05b1c.png",
+          "label": "BW S05B1C"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/bw_s06b.png",
+          "label": "BW S06B"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/bw_s08.png",
+          "label": "BW S08"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f024_s01.png",
+          "label": "F024 S01"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f1116.png",
+          "label": "F1116"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f140_swing.png",
+          "label": "F140 SWING"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f140_swing_fixed.png",
+          "label": "F140 SWING FIXED"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f180_s02a_jump.png",
+          "label": "F180 S02A JUMP"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f2009.png",
+          "label": "F2009"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f2023.png",
+          "label": "F2023"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f2100_outro.png",
+          "label": "F2100 OUTRO"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f240_s02b.png",
+          "label": "F240 S02B"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f264_flash.png",
+          "label": "F264 FLASH"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f280_s02b_end.png",
+          "label": "F280 S02B END"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f280_s03a_boy.png",
+          "label": "F280 S03A BOY"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f310_hud.png",
+          "label": "F310 HUD"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f334_shutter_sync.png",
+          "label": "F334 SHUTTER SYNC"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f340_s03b_mantis_hud.png",
+          "label": "F340 S03B MANTIS HUD"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f420_s03c_loam_hud.png",
+          "label": "F420 S03C LOAM HUD"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f959.png",
+          "label": "F959"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/f_shutter_synced.png",
+          "label": "F SHUTTER SYNCED"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_bw_consistency_strip.png",
+          "label": "QA BW CONSISTENCY STRIP"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s04a1_pickup.png",
+          "label": "QA S04A1 PICKUP"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s04a_seed_fall.png",
+          "label": "QA S04A SEED FALL"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s04b1_carton_zoom.png",
+          "label": "QA S04B1 CARTON ZOOM"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s04c.png",
+          "label": "QA S04C"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s05a_billboard_check.png",
+          "label": "QA S05A BILLBOARD CHECK"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s05a_composite.png",
+          "label": "QA S05A COMPOSITE"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s05b1_abc_grid.png",
+          "label": "QA S05B1 ABC GRID"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s06b.png",
+          "label": "QA S06B"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s06c_p00_window_lock.png",
+          "label": "QA S06C P00 WINDOW LOCK"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s06c_p25_deck_lights.png",
+          "label": "QA S06C P25 DECK LIGHTS"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s06c_p65_yacht_waves.png",
+          "label": "QA S06C P65 YACHT WAVES"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s06c_table_clay_ball.png",
+          "label": "QA S06C TABLE CLAY BALL"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s06c_to_s07_crossfade.png",
+          "label": "QA S06C TO S07 CROSSFADE"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s07_cosmos.png",
+          "label": "QA S07 COSMOS"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s07_p00_inner_ocean.png",
+          "label": "QA S07 P00 INNER OCEAN"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s07_p30_dome_emerge.png",
+          "label": "QA S07 P30 DOME EMERGE"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s07_p65_mid_pullback.png",
+          "label": "QA S07 P65 MID PULLBACK"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s07_p95_hero_wide.png",
+          "label": "QA S07 P95 HERO WIDE"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s07_v2v_grid.png",
+          "label": "QA S07 V2V GRID"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s08_barycenter.png",
+          "label": "QA S08 BARYCENTER"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s08_s09_weave_grid.png",
+          "label": "QA S08 S09 WEAVE GRID"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_s09_two_trails.png",
+          "label": "QA S09 TWO TRAILS"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/qa_transitions_and_flip.png",
+          "label": "QA TRANSITIONS AND FLIP"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/s02_swing_mid.png",
+          "label": "S02 SWING MID"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/s03_survey_sheet.png",
+          "label": "S03 SURVEY SHEET"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/s04b1_closeup_end.png",
+          "label": "S04B1 CLOSEUP END"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/s04b1_closeup_start.png",
+          "label": "S04B1 CLOSEUP START"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/s04b1_s02swing_survey.png",
+          "label": "S04B1 S02SWING SURVEY"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/s05a_wire_billboard_grid.png",
+          "label": "S05A WIRE BILLBOARD GRID"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/s05b1_abc_survey.png",
+          "label": "S05B1 ABC SURVEY"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/s06a_intro_survey.png",
+          "label": "S06A INTRO SURVEY"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/s06c_p000.png",
+          "label": "S06C P000"
+        },
+        {
+          "src": "behind_the_seams/qa_sheets/s06c_p008.png",
+          "label": "S06C P008"
+        }
+      ]
+    }
+  ]
+}

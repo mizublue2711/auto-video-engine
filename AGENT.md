@@ -65,3 +65,23 @@ npx tsc --noEmit
 (Must exit with 0 errors).
 Tier 2 - Visual Boundary Still Render:
 npx remotion still src/index.ts ChaiAdShortDramaVertical --frame=45 /tmp/audit_chai_frame.png
+
+TOKEN & CONTEXT OPTIMIZATION PROTOCOL (MANDATORY)
+
+### A. Plan Mode Output Compression
+- **No Prose:** In `/plan` or planning stages, strictly forbid conversational filler, greetings, summaries, or step-by-step rationale. Use telegraphic style, keywords, and arrows (`->`).
+- **No Draft Code:** Never output code blocks, snippets, or pseudocode during planning. Only list target file paths, function/component signatures, and state changes.
+- **Blind-Spot First:** Limit planning output strictly to:
+  1. `[IMPACT]`: Affected files & exports (max 1 line/file).
+  2. `[BLIND_SPOTS]`: Max 3 critical ambiguities requiring user confirmation (format as Yes/No or A/B choices).
+  3. `[MICRO_TASKS]`: Numbered atomic execution steps.
+
+### B. Context & File Reading Discipline
+- **Read `STAGE.json` & `Tree.txt` First:** Always inspect project state/tree files before scanning directories or opening source files.
+- **Targeted Reads Only:** Never read entire large files if only a specific function or block is needed. Do not re-read files already present in the current context window.
+- **Scope Lock:** Only read files directly tied to the active micro-task. Ask permission before scanning unrelated modules.
+
+### C. Execution & Diff Efficiency
+- **Atomic Micro-Tasks:** Execute only ONE approved micro-task per turn unless explicitly instructed to batch.
+- **Diff/Patch Over Full Rewrite:** When modifying existing files, output targeted diffs/edits rather than rewriting the entire file.
+- **Fail-Fast Rule:** If a terminal command or test fails twice with the same error, STOP immediately, report the exact error log in <3 lines, and wait for user input instead of entering a retry loop.

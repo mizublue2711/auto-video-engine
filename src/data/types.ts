@@ -74,6 +74,18 @@ export interface CharacterCastRig {
   specs: Record<SupportedLang, CharacterCastRigSpec>;
 }
 
+export interface BehindTheSeamsItem {
+  src: string;
+  label: string;
+  type?: 'video' | 'image';
+}
+
+export interface BehindTheSeamsGroup {
+  folder: string;
+  title: Record<SupportedLang, string>;
+  items: BehindTheSeamsItem[];
+}
+
 export interface ProjectComprehensive {
   // ─── KHỐI 1: ĐỊNH DANH & HERO IDENTITY ───
   id: string;               // 'chai-meritz-2611' | 'crabit-korea'
@@ -124,6 +136,7 @@ export interface ProjectComprehensive {
 
   // ─── KHỐI 6: STORYBOARD & SCENE MATRIX (MA TRẬN CẢNH) ───
   sceneMatrix: SceneCutDetail[];
+  behindTheSeams?: BehindTheSeamsGroup[];
   productionBlueprint?: {
     sectionTitle: Record<SupportedLang, string>;
     subtitle: Record<SupportedLang, string>;

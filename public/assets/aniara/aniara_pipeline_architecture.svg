@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 420" width="1400" height="420" fill="none">
+  <rect width="1400" height="420" rx="16" fill="#0F1115"/>
+  <text x="48" y="54" fill="#F9FAFB" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="1">ANIARA PRODUCTION PIPELINE</text>
+  <text x="48" y="80" fill="#9CA3AF" font-family="Inter, system-ui, sans-serif" font-size="14">Three.js Preprod  →  Figma Weave  →  Remotion Postprod  →  QA &amp; Handover</text>
+
+  <!-- Stage 1 -->
+  <rect x="48" y="120" width="280" height="230" rx="12" fill="#171A21" stroke="#2D3340" stroke-width="1.5"/>
+  <text x="72" y="158" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="12" font-weight="700">01 · THREE.JS PREPROD</text>
+  <text x="72" y="188" fill="#F9FAFB" font-family="Inter, sans-serif" font-size="18" font-weight="600">3D Motion &amp; Depth</text>
+  <text x="72" y="224" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="13">• Mantis &amp; orbital skeletons</text>
+  <text x="72" y="250" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="13">• Depth &amp; CamRGBA plates</text>
+  <text x="72" y="276" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="13">• 24fps camera blocking</text>
+  <text x="72" y="320" fill="#6B7280" font-family="ui-monospace, monospace" font-size="11">Preprod-S01 .. S09</text>
+
+  <!-- Arrow 1 -->
+  <path d="M338 235 H382" stroke="#4B5563" stroke-width="2"/>
+  <path d="M374 228 L384 235 L374 242" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stage 2 -->
+  <rect x="392" y="120" width="280" height="230" rx="12" fill="#171A21" stroke="#2D3340" stroke-width="1.5"/>
+  <text x="416" y="158" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="12" font-weight="700">02 · FIGMA WEAVE</text>
+  <text x="416" y="188" fill="#F9FAFB" font-family="Inter, sans-serif" font-size="18" font-weight="600">Generative &amp; V2V</text>
+  <text x="416" y="224" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="13">• Claymation character passes</text>
+  <text x="416" y="250" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="13">• Depth-guided video-to-video</text>
+  <text x="416" y="276" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="13">• 12fps / 24fps cadence</text>
+  <text x="416" y="320" fill="#6B7280" font-family="ui-monospace, monospace" font-size="11">public/projects/aniara/</text>
+
+  <!-- Arrow 2 -->
+  <path d="M682 235 H726" stroke="#4B5563" stroke-width="2"/>
+  <path d="M718 228 L728 235 L718 242" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stage 3 -->
+  <rect x="736" y="120" width="280" height="230" rx="12" fill="#171A21" stroke="#2D3340" stroke-width="1.5"/>
+  <text x="760" y="158" fill="#34D399" font-family="ui-monospace, monospace" font-size="12" font-weight="700">03 · REMOTION POSTPROD</text>
+  <text x="760" y="188" fill="#F9FAFB" font-family="Inter, sans-serif" font-size="18" font-weight="600">Master Assembly</text>
+  <text x="760" y="224" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="13">• AniaraFilm90s (1920x1080)</text>
+  <text x="760" y="250" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="13">• B&amp;W grade + film grain</text>
+  <text x="760" y="276" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="13">• SFX + AAC audio mix</text>
+  <text x="760" y="320" fill="#6B7280" font-family="ui-monospace, monospace" font-size="11">aniara_master_manifest.json</text>
+
+  <!-- Arrow 3 -->
+  <path d="M1026 235 H1070" stroke="#4B5563" stroke-width="2"/>
+  <path d="M1062 228 L1072 235 L1062 242" stroke="#4B5563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Stage 4 -->
+  <rect x="1080" y="120" width="272" height="230" rx="12" fill="#171A21" stroke="#2D3340" stroke-width="1.5"/>
+  <text x="1104" y="158" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="12" font-weight="700">04 · QA &amp; HANDOVER</text>
+  <text x="1104" y="188" fill="#F9FAFB" font-family="Inter, sans-serif" font-size="18" font-weight="600">Gatekeeper &amp; Bundle</text>
+  <text x="1104" y="224" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="13">• ffprobe &amp; volumedetect</text>
+  <text x="1104" y="250" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="13">• Storyboard &amp; B&amp;W strips</text>
+  <text x="1104" y="276" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="13">• VI/EN config.json + PDF</text>
+  <text x="1104" y="320" fill="#6B7280" font-family="ui-monospace, monospace" font-size="11">handover/aniara_handover_bundle.zip</text>
+</svg>

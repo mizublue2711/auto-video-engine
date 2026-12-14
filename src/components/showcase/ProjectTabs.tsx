@@ -15,6 +15,9 @@ const getTabLabel = (project: ProjectComprehensive): string => {
   if (project.id === 'crabit-korea') {
     return '📱 Crabit Korea (3D Spatial)';
   }
+  if (project.id === 'aniara') {
+    return '🎬 ANIARA (90s Claymation & 3D Orbital)';
+  }
   return project.title;
 };
 

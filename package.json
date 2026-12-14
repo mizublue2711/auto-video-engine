@@ -15,7 +15,8 @@
     "render:still": "remotion still src/index.ts MasterComposition out/still.png",
     "type-check": "tsc --noEmit",
     "validate:configs": "tsx scripts/validate-configs.ts",
-    "generate:manifest": "tsx scripts/generate-manifest.ts"
+    "generate:manifest": "tsx scripts/generate-manifest.ts",
+    "onboard:project": "tsx scripts/onboard-project.ts"
   },
   "dependencies": {
     "@react-three/fiber": "^8.18.0",
