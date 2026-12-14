@@ -15,6 +15,7 @@ auto-video-engine/
 │   ├── site-configs_aniara.txt
 │   ├── site-configs_chai-communication.txt
 │   ├── site-configs_crabit-korea.txt
+│   ├── site-configs_puffy.txt
 │   ├── site-configs_templates.txt
 │   ├── src.txt
 │   ├── src_components.txt
@@ -160,10 +161,42 @@ auto-video-engine/
 │   │   │       ├── cut_03.mp4
 │   │   │       ├── cut_04.mp4
 │   │   │       └── cut_05.mp4
-│   │   └── crabit
-│   │       ├── char_director_master.svg
-│   │       ├── char_student.svg
-│   │       └── mascot_crabit_carat_crystal.svg
+│   │   ├── crabit
+│   │   │   ├── char_director_master.svg
+│   │   │   ├── char_student.svg
+│   │   │   └── mascot_crabit_carat_crystal.svg
+│   │   └── puffy
+│   │       ├── behind_the_seams
+│   │       │   ├── qa_sheets
+│   │       │   │   ├── audit_frame_first_1920x300.png
+│   │       │   │   ├── audit_frame_last_1920x300.png
+│   │       │   │   ├── test_dock_01_bare_mattress_no_runner.png
+│   │       │   │   ├── test_dock_02_standard_runner_2pillows.png
+│   │       │   │   ├── test_dock_03_luxury_4pillows.png
+│   │       │   │   ├── test_dock_04_ui_hud_expanded.png
+│   │       │   │   ├── test_dock_runner_OFF.png
+│   │       │   │   └── test_dock_runner_ON_default.png
+│   │       │   └── weave_media
+│   │       │       ├── act01_pipeline.mp4
+│   │       │       ├── act02_shot02_modern_nordic_lux.mp4
+│   │       │       ├── act02_shot08_hero_classic_japandi_royal.mp4
+│   │       │       ├── act03_clip01_core_explosion_bloom.mp4
+│   │       │       ├── act03_clip02_hero_coils_inspection.mp4
+│   │       │       ├── act03_clip03_magnetic_snap_back.mp4
+│   │       │       └── act04_screen_tactile_rebound_demo.mp4
+│   │       ├── badge_ad-best-cooling-2026_vector.svg
+│   │       ├── badge_ad-best-hybrid-2025_vector.svg
+│   │       ├── badge_cnn-best-firm-2025_vector.svg
+│   │       ├── badge_cnn-side-sleepers-2025_vector.svg
+│   │       ├── badge_consumer-mattress-cooling-2027_vector.svg
+│   │       ├── badge_consumer-mattress-luxury-2027_vector.svg
+│   │       ├── badge_mattress-rank-back-pain-2027_vector.svg
+│   │       ├── badge_mattress-rank-luxury-2027_vector.svg
+│   │       ├── badge_theroundup-eco-mattress-2026_vector.svg
+│   │       ├── puffy_cloud_logo.svg
+│   │       ├── puffy_cloud_vector.svg
+│   │       ├── Puffy_Logo_0.svg
+│   │       └── Puffy_Logo_3.svg
 │   ├── audio
 │   │   └── sfx
 │   │       ├── app_swoosh_soft.mp3
@@ -204,10 +237,18 @@ auto-video-engine/
 │   │   │   ├── main background.jpg
 │   │   │   ├── Meritz lion mascot (Meri) in-full-body Joseon.jpg
 │   │   │   └── Meritz lion mascot (Meri) in-full-body Joseon.svg
-│   │   └── Crabit
-│   │       ├── char_director_master.svg
-│   │       ├── char_student.svg
-│   │       └── mascot_crabit_carat_crystal.svg
+│   │   ├── Crabit
+│   │   │   ├── char_director_master.svg
+│   │   │   ├── char_student.svg
+│   │   │   └── mascot_crabit_carat_crystal.svg
+│   │   └── Puffy
+│   │       ├── puffy_bedroom_sanctuary.png
+│   │       ├── puffy_cloud_crest.svg
+│   │       ├── puffy_cloud_mattress.png
+│   │       ├── puffy_lux_mattress.png
+│   │       ├── puffy_macbook_outro.png
+│   │       ├── puffy_royal_mattress.png
+│   │       └── puffy_sheep_flock.png
 │   ├── downloads
 │   │   ├── aniara
 │   │   │   ├── aniara_handover_bundle.zip
@@ -217,18 +258,21 @@ auto-video-engine/
 │   │   │   ├── Chai_Communication_Storyboard_Brief_2611.pdf
 │   │   │   ├── Meritz_Keyframe_Stills_Cuts1_5.zip
 │   │   │   └── Meritz_Partners_5Cut_Timeline_Spec.pdf
-│   │   └── crabit
-│   │       ├── storyboard_previews
-│   │       │   ├── page_1.png
-│   │       │   ├── page_2.png
-│   │       │   ├── page_3.png
-│   │       │   ├── page_4.png
-│   │       │   ├── page_5.png
-│   │       │   ├── page_6.png
-│   │       │   ├── page_7.png
-│   │       │   └── page_7.svg
-│   │       ├── Crabit_Lego_Assets_SVG.zip
-│   │       └── Crabit_Storyboard_Master.pdf
+│   │   ├── crabit
+│   │   │   ├── storyboard_previews
+│   │   │   │   ├── page_1.png
+│   │   │   │   ├── page_2.png
+│   │   │   │   ├── page_3.png
+│   │   │   │   ├── page_4.png
+│   │   │   │   ├── page_5.png
+│   │   │   │   ├── page_6.png
+│   │   │   │   ├── page_7.png
+│   │   │   │   └── page_7.svg
+│   │   │   ├── Crabit_Lego_Assets_SVG.zip
+│   │   │   └── Crabit_Storyboard_Master.pdf
+│   │   └── puffy
+│   │       ├── puffy_assets_bundle.zip
+│   │       └── puffy_Storyboard_Master.pdf
 │   ├── flow_plates
 │   │   └── ready
 │   │       ├── flow_shot01_struggle.mp4
@@ -285,18 +329,26 @@ auto-video-engine/
 │   │   │   ├── spec 1.svg
 │   │   │   ├── spec 2.svg
 │   │   │   └── spec 3.svg
-│   │   └── Crabit
-│   │       ├── 1.svg
-│   │       ├── 2.svg
-│   │       ├── 3.svg
-│   │       ├── 4.svg
-│   │       ├── 5.svg
-│   │       ├── 6.svg
-│   │       ├── 7.svg
-│   │       ├── 8.svg
-│   │       ├── 9.svg
-│   │       ├── card_3d.svg
-│   │       └── page_7.svg
+│   │   ├── Crabit
+│   │   │   ├── 1.svg
+│   │   │   ├── 2.svg
+│   │   │   ├── 3.svg
+│   │   │   ├── 4.svg
+│   │   │   ├── 5.svg
+│   │   │   ├── 6.svg
+│   │   │   ├── 7.svg
+│   │   │   ├── 8.svg
+│   │   │   ├── 9.svg
+│   │   │   ├── card_3d.svg
+│   │   │   └── page_7.svg
+│   │   └── puffy
+│   │       ├── plate_01_act01_slam_hook.png
+│   │       ├── plate_02_act01_pipeline_flow.png
+│   │       ├── plate_03_act01_lux_anomaly.png
+│   │       ├── plate_04_act01_wool_meadow.png
+│   │       ├── plate_05_act02_bedroom_sanctuary.png
+│   │       ├── plate_06_act03_mattress_anatomy.png
+│   │       └── plate_07_act04_webapp_outro.png
 │   ├── storyboard_frames
 │   │   ├── enhanced_frame_1.png
 │   │   ├── enhanced_frame_2.png
@@ -337,6 +389,7 @@ auto-video-engine/
 │   ├── generate_repo_tree.py
 │   ├── generate_sfx.py
 │   ├── generate_storyboard_pdf.py
+│   ├── generate_universal_storyboard_pdf.py
 │   ├── onboard-project.ts
 │   ├── validate-configs.ts
 │   └── verify_audio_gatekeeper.sh
@@ -490,6 +543,8 @@ auto-video-engine/
 │   │   │   ├── scene3_classroom_peer_contrast.svg
 │   │   │   └── scene3a_teacher_chalkboard_challenge.svg
 │   │   └── config.json
+│   ├── puffy
+│   │   └── config.json
 │   └── templates
 │       └── educational-promo.json
 ├── src
@@ -605,7 +660,8 @@ auto-video-engine/
 │   │   │   ├── aniara.ts
 │   │   │   ├── chai-meritz-2611.ts
 │   │   │   ├── crabit-korea.ts
-│   │   │   └── index.ts
+│   │   │   ├── index.ts
+│   │   │   └── puffy.ts
 │   │   ├── projectsConfig.ts
 │   │   └── types.ts
 │   ├── i18n

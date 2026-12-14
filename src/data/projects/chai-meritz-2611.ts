@@ -4,6 +4,7 @@ import { ProjectComprehensive } from '../types';
 export const CHAI_PROJECT_DATA: ProjectComprehensive = {
   // ─── 01. ĐỊNH DANH HERO (IDENTITY) ───
   id: 'chai-meritz-2611',
+  createdAt: '2026-11-10',
   title: 'Chai Communication × Meritz Partners: Joseon Short Drama Ad',
   client: 'Chai Communication (Agency of the Year 2026) / Meritz Partners',
   categoryBadge: 'K-DRAMA PERFORMANCE AD (AI VIDEO-AS-CODE)',

@@ -4,6 +4,7 @@ import { ProjectComprehensive } from '../types';
 export const CRABIT_PROJECT_DATA: ProjectComprehensive = {
   // ─── 01. ĐỊNH DANH HERO (IDENTITY) ───
   id: 'crabit-korea',
+  createdAt: '2026-11-11',
   title: 'Crabit Korea Commercial',
   client: 'Crabit Korea',
   categoryBadge: 'K-FINTECH 3D',

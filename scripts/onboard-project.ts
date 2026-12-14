@@ -158,6 +158,7 @@ async function main() {
 // TODO: Populate all 10 ProjectComprehensive blocks for ${PROJECT_ID}
 export const ${varName}: Partial<ProjectComprehensive> = {
   id: '${PROJECT_ID}',
+  createdAt: '${new Date().toISOString()}',
   title: '${PROJECT_ID}',
   video: {
     type: 'mp4-direct',

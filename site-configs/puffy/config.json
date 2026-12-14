@@ -1,0 +1,44 @@
+{
+  "tenantId": "puffy",
+  "tenantName": "Puffy® AI Creative Engine",
+  "palette": {
+    "primary": "#2B2F44",
+    "secondary": "#067A57",
+    "accent": "#067A57",
+    "background": "#E5E3DF",
+    "text": "#333333"
+  },
+  "runtime": {
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  "scenes": {
+    "scene1": {
+      "title": "Sleep Like You're Floating on a Cloud",
+      "subtitle": "Act 01 — Kinetic Pipeline Hook & 4-Tier Wool Meadow Stage",
+      "directorDialogue": "200 OK · Zero Product Drift Verified",
+      "studentEmotion": "neutral",
+      "durationInFrames": 825
+    },
+    "scene2": {
+      "headline": "Modern Bedroom Sanctuary",
+      "subheadline": "Act 02 — Kyoto, Milan & Solace 3D Bedroom Permutations",
+      "appScreenTitle": "Best Cooling Mattress 2026",
+      "durationInFrames": 300
+    },
+    "scene3": {
+      "headline": "10-Layer Royal Craftsmanship",
+      "studyMetricLabel": "Targeted Support · 14\" Profile",
+      "studyMetricValue": "7.0 / 10",
+      "durationInFrames": 300
+    },
+    "scene4": {
+      "headline": "365-Night Sleep Trial · Lifetime Warranty",
+      "cardHolderName": "PUFFY ROYAL HYBRID",
+      "caratBalance": 365,
+      "rechargeAmountKRW": 1890,
+      "durationInFrames": 465
+    }
+  }
+}

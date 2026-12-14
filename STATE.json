@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "projectRegistry": "auto-video-engine",
-  "currentActiveProject": "aniara",
-  "currentPhase": "CHARACTER_CAST_KEEPSAKE_INTEGRATION",
+  "currentActiveProject": "puffy",
+  "currentPhase": "SHOWCASE_LANDING_PAGE_NEWEST_FIRST",
   "status": "COMPLETED",
   "activeWorker": "An",
-  "lastCompletedAction": "Upgraded banner-keepsake-suite 180-degree backface for rigging specs, wired KeepsakeBannerSuite into CharacterCastSection.tsx as a single-stage folder with trilingual Cast/Diagrams filter for Aniara, verified live across all 3 projects and 3 languages, and synced TREE.txt + STATE.json.",
+  "lastCompletedAction": "Updated showcase landing page for puffy and enforced newest-first createdAt project ordering",
   "verifiedR2Urls": {
     "aniara": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/aniara/aniara_film_90s.mp4"
   },
   "pendingApprovals": [],
-  "lastModified": "2026-12-14T21:47:00+07:00"
+  "lastModified": "2026-12-14T17:06:13.810Z"
 }

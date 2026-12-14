@@ -9,6 +9,9 @@ interface ProjectTabsProps {
 }
 
 const getTabLabel = (project: ProjectComprehensive): string => {
+  if (project.id === 'puffy') {
+    return '☁️ PUFFY® (63s Dual-Engine 3D)';
+  }
   if (project.id === 'chai-meritz-2611') {
     return '🔥 Chai Communication (Joseon 2611)';
   }

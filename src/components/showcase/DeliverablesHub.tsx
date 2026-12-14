@@ -18,7 +18,10 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
 }) => {
   const [showManualModal, setShowManualModal] = useState(false);
   const isChaiProject = activeProject.id === 'chai-meritz-2611';
-  const isAniaraProject = activeProject.id === 'aniara';
+  const isCrabitProject = activeProject.id === 'crabit-korea';
+  const hasStoryboard = Boolean(activeProject.productionBlueprint?.scenes?.length);
+  const clientLabel = activeProject.client.split('//')[0].trim();
+  const isR2Master = activeProject.downloads.mp4Master.startsWith('http');
 
   const aeModalCopy = {
     tag: isChaiProject ? 'CHAI × MERITZ // MANUAL WORKFLOW ALERT' : dict.modal.tag,
@@ -73,7 +76,7 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
           </div>
 
           <div className="pt-3 border-t border-[#1F1F2E] flex items-center justify-between gap-2">
-            {!isChaiProject && (
+            {hasStoryboard && (
               <button
                 onClick={onOpenStoryboard}
                 className="px-3 py-1.5 bg-[#031E2B] border border-[#00E5FF]/40 text-[#00E5FF] hover:bg-[#00E5FF] hover:text-[#05050A] font-mono font-bold text-xs transition-all cursor-pointer"
@@ -89,48 +92,50 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
                 title="Download Master Blueprint PDF"
               >
                 <Download size={13} />
-                <span>{isChaiProject ? '5-CUT TIMELINE PDF' : isAniaraProject ? 'PRODUCTION SPEC PDF' : 'PDF'}</span>
+                <span>{isChaiProject ? '5-CUT TIMELINE PDF' : hasStoryboard ? 'PRODUCTION SPEC PDF' : 'PDF'}</span>
               </a>
             )}
           </div>
         </div>
 
-        {/* Nút 2: SVG Assets / Keyframe Stills Zip */}
-        <a
-          href={activeProject.downloads.assetsZip || '/downloads/Crabit_Lego_Assets_SVG.zip'}
-          download
-          className="p-6 bg-[#0A0C14] border border-[#1F1F2E] hover:border-[#00E5FF] transition-all flex flex-col justify-between group shadow-lg relative"
-        >
-          <div>
-            <div className="flex items-center justify-between mb-4">
-              <span className="text-[10px] font-mono text-[#10B981] font-bold">
-                {isChaiProject ? '[ 02 // REMOTION ASSETS ]' : '[ 02 // VECTOR ]'}
-              </span>
-              <div className="p-2 bg-[#05050A] border border-[#1F1F2E] text-[#10B981] group-hover:border-[#10B981] transition-all">
-                <Gem size={20} strokeWidth={1.5} />
+        {/* Nút 2: SVG Assets / Handover Bundle Zip */}
+        {activeProject.downloads.assetsZip && (
+          <a
+            href={activeProject.downloads.assetsZip}
+            download
+            className="p-6 bg-[#0A0C14] border border-[#1F1F2E] hover:border-[#00E5FF] transition-all flex flex-col justify-between group shadow-lg relative"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-[10px] font-mono text-[#10B981] font-bold">
+                  {isChaiProject ? '[ 02 // REMOTION ASSETS ]' : isCrabitProject ? '[ 02 // VECTOR ]' : '[ 02 // BUNDLE ]'}
+                </span>
+                <div className="p-2 bg-[#05050A] border border-[#1F1F2E] text-[#10B981] group-hover:border-[#10B981] transition-all">
+                  <Gem size={20} strokeWidth={1.5} />
+                </div>
               </div>
+              <h3 className="text-lg font-sans font-black text-white mb-1 group-hover:text-[#10B981] transition-colors">
+                {isChaiProject
+                  ? 'Remotion Components & Brand Assets (.ZIP)'
+                  : isCrabitProject
+                  ? dict.svgAssets.title
+                  : `${clientLabel} Handover Bundle (.ZIP)`}
+              </h3>
+              <p className="text-xs text-[#8A8FA3] font-sans leading-relaxed mb-6">
+                {isChaiProject
+                  ? 'ChaiTopBanner, ChaiDynamicSubtitle, ChaiMeritzEndingCard, ChaiSquareDramaScene & Meritz brand logos.'
+                  : isCrabitProject
+                  ? dict.svgAssets.desc
+                  : `Full handover bundle: ${activeProject.characterCastRigs?.length ?? 0} character/entity rigs, ${activeProject.productionBlueprint?.scenes?.length ?? 0} storyboard plates & production spec.`}
+              </p>
             </div>
-            <h3 className="text-lg font-sans font-black text-white mb-1 group-hover:text-[#10B981] transition-colors">
-              {isChaiProject
-                ? 'Remotion Components & Brand Assets (.ZIP)'
-                : isAniaraProject
-                ? 'Aniara Handover Bundle (.ZIP)'
-                : dict.svgAssets.title}
-            </h3>
-            <p className="text-xs text-[#8A8FA3] font-sans leading-relaxed mb-6">
-              {isChaiProject
-                ? 'ChaiTopBanner, ChaiDynamicSubtitle, ChaiMeritzEndingCard, ChaiSquareDramaScene & Meritz brand logos.'
-                : isAniaraProject
-                ? 'Full handover bundle: Three.js depth passes, SVG HUDs, storyboard plates & production spec.'
-                : dict.svgAssets.desc}
-            </p>
-          </div>
 
-          <div className="pt-3 border-t border-[#1F1F2E] flex items-center justify-between text-xs font-mono font-bold text-[#10B981]">
-            <span>{isChaiProject || isAniaraProject ? 'DOWNLOAD BUNDLE ZIP' : dict.svgAssets.action}</span>
-            <Download size={14} />
-          </div>
-        </a>
+            <div className="pt-3 border-t border-[#1F1F2E] flex items-center justify-between text-xs font-mono font-bold text-[#10B981]">
+              <span>{isCrabitProject ? dict.svgAssets.action : 'DOWNLOAD BUNDLE ZIP'}</span>
+              <Download size={14} />
+            </div>
+          </a>
+        )}
 
         {/* Nút 3: MP4 Master Commercial */}
         <div className="p-6 bg-[#0A0C14] border-2 border-[#00E5FF] shadow-cyan-glow hover:scale-[1.02] transition-all flex flex-col justify-between group relative">
@@ -145,9 +150,9 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
               {dict.masterVideo.title}
             </h3>
             <p className="text-xs text-[#00E5FF]/80 font-sans leading-relaxed mb-6">
-              {isChaiProject || isAniaraProject
-                ? `${activeProject.telemetry.resolution} • ${activeProject.telemetry.audioSpec}`
-                : dict.masterVideo.desc}
+              {isCrabitProject
+                ? dict.masterVideo.desc
+                : `${activeProject.telemetry.resolution} • ${activeProject.telemetry.audioSpec}`}
             </p>
           </div>
 
@@ -159,7 +164,13 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
               download
               className="flex items-center gap-1.5 hover:text-[#00E5FF] transition-colors"
             >
-              <span>{isChaiProject ? '9:16 VERTICAL' : isAniaraProject ? '16:9 MASTER (R2 CDN)' : dict.masterVideo.action}</span>
+              <span>
+                {isCrabitProject
+                  ? dict.masterVideo.action
+                  : isChaiProject
+                  ? '9:16 VERTICAL'
+                  : `${activeProject.aspectRatio} MASTER${isR2Master ? ' (R2 CDN)' : ''}`}
+              </span>
               <Download size={14} className="text-[#00E5FF]" />
             </a>
             {activeProject.downloads.mp4Square && (

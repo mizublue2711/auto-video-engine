@@ -89,6 +89,7 @@ export interface BehindTheSeamsGroup {
 export interface ProjectComprehensive {
   // ─── KHỐI 1: ĐỊNH DANH & HERO IDENTITY ───
   id: string;               // 'chai-meritz-2611' | 'crabit-korea'
+  createdAt?: string;       // ISO date (YYYY-MM-DD) or full ISO timestamp for newest-first sorting
   title: string;
   client: string;
   categoryBadge: string;    // 'K-DRAMA PERFORMANCE AD (AI VIDEO-AS-CODE)' | 'K-FINTECH 3D'

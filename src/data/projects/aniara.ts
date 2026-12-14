@@ -7,6 +7,7 @@ const ANIARA_R2_MASTER_URL =
 export const ANIARA_PROJECT_DATA: ProjectComprehensive = {
   // ─── BLOCK 1: HERO IDENTITY ───
   id: 'aniara',
+  createdAt: '2026-12-13',
   title: 'ANIARA — 90s Claymation & 3D Orbital Short',
   client: 'ANIARA // AI FILM & 3D ORBITAL',
   categoryBadge: '90S CLAYMATION & 3D ORBITAL SHORT',
