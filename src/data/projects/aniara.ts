@@ -711,6 +711,66 @@ export const ANIARA_PROJECT_DATA: ProjectComprehensive = {
     ],
   },
 
+  pipelineRunbook: {
+    sectionBadge: 'ANIARA // 24FPS MONOCHROME PIPELINE',
+    snippets: [
+      {
+        id: 'aniara-schema-contract',
+        filePath: 'src/schemas/aniaraFilmSchema.ts',
+        language: 'ts',
+        title: {
+          vi: 'Zod Schema & Hợp Đồng Timeline 10 Shots (24fps / 102.45s)',
+          en: 'Zod Schema & 10-Shot Timeline Contract (24fps / 102.45s)',
+          kr: 'Zod 스키마 및 10샷 타임라인 계약 (24fps / 102.45초)',
+        },
+        code: `// src/schemas/aniaraFilmSchema.ts + site-configs/aniara/config.json
+const ShotSchema = z.object({
+  shot_id: z.string().min(1),
+  label: z.string().min(1),
+  start_sec: z.number().nonnegative(),
+  duration_sec: z.number().positive(),
+  effective_fps: z.number().int().positive(), // 12fps clay | 24fps orbital
+  notes: z.string(),
+});
+
+export const AniaraFilmSchema = z.object({
+  project_id: z.literal('aniara'),
+  specs: z.object({
+    aspect_ratio: z.literal('16:9'),
+    width: z.literal(1920),
+    height: z.literal(1080),
+    fps: z.literal(24),
+    duration_sec: z.literal(102.45),
+    audio_codec: z.literal('aac'),
+    color_grade: z.literal('B&W (grayscale 1.0, contrast 1.04)'),
+  }),
+  shots: z.array(ShotSchema).min(10), // S01_greenhouse_mantis .. S09_two_trails_outro
+});`,
+      },
+      {
+        id: 'aniara-postprod-grade',
+        filePath: 'remotion/postprod/S09_TwoTrailsOutro.tsx',
+        language: 'tsx',
+        title: {
+          vi: 'Hậu Kỳ Remotion: B&W Grade, Crossfade 12/24fps & Screen Outro',
+          en: 'Remotion Postprod: B&W Grade, 12/24fps Crossfades & Screen Outro',
+          kr: 'Remotion 포스트프로덕션: 흑백 그레이딩, 12/24fps 크로스페이드 & 아웃트로',
+        },
+        code: `// Mixed-Cadence (12fps Clay + 24fps Weave V2V) & Monochrome Master Grade
+<AbsoluteFill style={{ filter: 'grayscale(1.0) contrast(1.04)', backgroundColor: '#000' }}>
+  {/* S06c (24fps) -> 0.8s crossfade -> S07 (121f, 0 frozen) -> 0.6s -> S08 (12fps) */}
+  <Sequence from={Math.round(97.7 * 24)} durationInFrames={Math.round(4.75 * 24)}>
+    <OffthreadVideo src={staticFile('weave_media/s09_v2v_trimmed_4.75s.mp4')} />
+    <AbsoluteFill style={{ mixBlendMode: 'screen', opacity: trailConvergenceOpacity }}>
+      {/* Converges at 100.95s, fades to black at 102.45s (2,459f) */}
+      <S09_TwoTrailsOutro convergeAtSec={100.95} fadeEndSec={102.45} />
+    </AbsoluteFill>
+  </Sequence>
+</AbsoluteFill>`,
+      },
+    ],
+  },
+
   // ─── BLOCK 6: SCENE MATRIX (ALL 10 SHOTS) ───
   sceneMatrix: [
     {

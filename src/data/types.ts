@@ -86,6 +86,14 @@ export interface BehindTheSeamsGroup {
   items: BehindTheSeamsItem[];
 }
 
+export interface PipelineCodeSnippet {
+  id: string;
+  filePath: string;
+  language: 'tsx' | 'ts' | 'json' | 'bash';
+  title: Record<SupportedLang, string>;
+  code: string;
+}
+
 export interface ProjectComprehensive {
   // ─── KHỐI 1: ĐỊNH DANH & HERO IDENTITY ───
   id: string;               // 'chai-meritz-2611' | 'crabit-korea'
@@ -133,6 +141,11 @@ export interface ProjectComprehensive {
       role: Record<SupportedLang, string>;
     };
     guardrails: string[];
+  };
+
+  pipelineRunbook?: {
+    sectionBadge?: string;
+    snippets: PipelineCodeSnippet[];
   };
 
   // ─── KHỐI 6: STORYBOARD & SCENE MATRIX (MA TRẬN CẢNH) ───

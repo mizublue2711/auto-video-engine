@@ -258,6 +258,64 @@ export const CHAI_PROJECT_DATA: ProjectComprehensive = {
     ],
   },
 
+  pipelineRunbook: {
+    sectionBadge: 'CHAI × MERITZ // 24FPS DRAMA ENGINE',
+    snippets: [
+      {
+        id: 'chai-master-drama-scene',
+        filePath: 'src/scenes/ChaiMasterDramaScene.tsx',
+        language: 'tsx',
+        title: {
+          vi: 'ChaiMasterDramaScene: Khóa Mute Video AI & Đồng Bộ 5 Cuts',
+          en: 'ChaiMasterDramaScene: Muted AI Plates & 5-Cut Audio/HUD Sync',
+          kr: 'ChaiMasterDramaScene: AI 영상 음소거 & 5컷 오디오/HUD 동기화',
+        },
+        code: `export const ChaiMasterDramaScene: React.FC<ChaiStoryConfig> = (props) => {
+  const config = ChaiStorySchema.parse({ ...defaultChaiConfig, ...(props || {}) });
+  return (
+    <div style={{ position: 'relative', width: config.width, height: config.height }}>
+      <Series>
+        {config.cuts.map((cut) => (
+          <Series.Sequence key={cut.id} durationInFrames={cut.durationInFrames}>
+            <Video src={staticFile(cut.videoPath)} muted volume={0} />
+            <Audio src={staticFile(cut.audioPath)} volume={1.0} />
+            <ChaiDynamicSubtitle text={cut.subtitleText} speaker={cut.speaker} />
+            {cut.id === 'cut_05' && <ChaiEndingCard startFrame={52} />}
+          </Series.Sequence>
+        ))}
+      </Series>
+      <ChaiTopBanner title={config.topBannerText} />
+    </div>
+  );
+};`,
+      },
+      {
+        id: 'chai-story-config',
+        filePath: 'site-configs/chai-communication/config.json',
+        language: 'json',
+        title: {
+          vi: 'Cấu Hình Kịch Bản 24fps (1080×1920, 720 Frames)',
+          en: '24fps Storyboard Config (1080×1920, 720 Frames)',
+          kr: '24fps 스토리보드 설정 (1080×1920, 720 프레임)',
+        },
+        code: `{
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "totalDurationInFrames": 720,
+  "topBannerText": "150만원 소문에 장터가 뒤집혔다",
+  "cuts": [
+    { "id": "cut_01", "durationInFrames": 120, "speaker": "포고" },
+    { "id": "cut_02", "durationInFrames": 72, "speaker": "군중", "badgeText": "150냥" },
+    { "id": "cut_03", "durationInFrames": 192, "speaker": "상인 · 메리" },
+    { "id": "cut_04", "durationInFrames": 144, "speaker": "선비 · 메리" },
+    { "id": "cut_05", "durationInFrames": 192, "speaker": "군중 · 메리" }
+  ]
+}`,
+      },
+    ],
+  },
+
   // ─── 06. MA TRẬN PHÂN CẢNH (SCENE MATRIX) ───
   sceneMatrix: [
     {

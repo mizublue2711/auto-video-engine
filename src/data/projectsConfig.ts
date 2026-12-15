@@ -10,6 +10,7 @@ export type {
   StrategicPillar,
   CharacterCastRigSpec,
   CharacterCastRig,
+  PipelineCodeSnippet,
   ProjectComprehensive,
 } from './types';
 

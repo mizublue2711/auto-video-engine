@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Cpu, Film, Volume2, Sparkles, ArrowRight, Check, X, Code, Terminal, Layers } from 'lucide-react';
+import { Cpu, Film, Volume2, Check, X, Terminal, Copy } from 'lucide-react';
 import { ShowcaseDictionary } from '../../i18n/showcaseDict';
-import { ProjectComprehensive, SupportedLang } from '../../data/types';
+import { PipelineCodeSnippet, ProjectComprehensive, SupportedLang } from '../../data/types';
 
 interface DualTrackPipelineProps {
   dict: ShowcaseDictionary['pipeline'];
@@ -9,12 +9,35 @@ interface DualTrackPipelineProps {
   currentLang: SupportedLang;
 }
 
+const LANGUAGE_BADGE_LABELS: Record<PipelineCodeSnippet['language'], string> = {
+  tsx: '[ TSX // REMOTION ]',
+  ts: '[ TYPESCRIPT // ZOD ]',
+  json: '[ JSON // CONFIG ]',
+  bash: '[ BASH // CLI ]',
+};
+
 export const DualTrackPipeline: React.FC<DualTrackPipelineProps> = ({
   dict,
   activeProject,
   currentLang,
 }) => {
   const [selectedTrack, setSelectedTrack] = useState<'track1' | 'track2' | 'track3'>('track2');
+  const [copiedSnippetId, setCopiedSnippetId] = useState<string | null>(null);
+
+  const runbook = activeProject.pipelineRunbook;
+  const hasCustomRunbook = Boolean(runbook && runbook.snippets.length > 0);
+
+  const handleCopySnippet = async (snippetId: string, code: string) => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedSnippetId(snippetId);
+      setTimeout(() => {
+        setCopiedSnippetId((prev) => (prev === snippetId ? null : prev));
+      }, 1800);
+    } catch {
+      // Clipboard API unavailable in non-secure context
+    }
+  };
 
   const codeSnippets = {
     track1: `// Track A: Google Flow AI Plate Ingestion
@@ -157,9 +180,16 @@ const rotY = interpolate(frame, [0, 48], [0, 360], {
       <div className="bg-[#0A0C14] border border-[#1F1F2E] p-6 sm:p-8">
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-8 border-b border-[#1F1F2E] pb-6">
           <div>
-            <h3 className="text-2xl font-sans font-black text-white">
-              INTERACTIVE PIPELINE RUNBOOK
-            </h3>
+            <div className="flex flex-wrap items-center gap-3">
+              <h3 className="text-2xl font-sans font-black text-white">
+                INTERACTIVE PIPELINE RUNBOOK
+              </h3>
+              {runbook?.sectionBadge && (
+                <span className="text-[10px] font-mono font-bold text-[#00E5FF] px-2 py-0.5 bg-[#031E2B] border border-[#00E5FF]/40">
+                  {runbook.sectionBadge}
+                </span>
+              )}
+            </div>
             <p className="text-xs font-mono text-[#8A8FA3] mt-1">
               Select any pipeline track to inspect the mathematical execution and Remotion logic.
             </p>
@@ -206,48 +236,150 @@ const rotY = interpolate(frame, [0, 48], [0, 360], {
         </div>
 
         {/* Selected Track Details & Code Inspector */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-          <div>
-            <div className="inline-block text-[10px] font-mono text-[#00E5FF] px-2.5 py-1 bg-[#031E2B] border border-[#00E5FF]/30 mb-3">
-              {dict.tracks[selectedTrack].badge}
+        {hasCustomRunbook && runbook ? (
+          <div className="space-y-8">
+            <div className="bg-[#05050A] border border-[#1F1F2E] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <div className="inline-block text-[10px] font-mono text-[#00E5FF] px-2.5 py-1 bg-[#031E2B] border border-[#00E5FF]/30 mb-2">
+                  {dict.tracks[selectedTrack].badge}
+                </div>
+                <h4 className="text-xl font-sans font-bold text-white mb-1">
+                  {dict.tracks[selectedTrack].title}
+                </h4>
+                <div className="text-xs font-mono text-[#10B981] mb-2">
+                  ENGINE: {dict.tracks[selectedTrack].engine}
+                </div>
+                <p className="text-sm text-[#8A8FA3] leading-relaxed font-sans max-w-3xl">
+                  {dict.tracks[selectedTrack].desc}
+                </p>
+              </div>
+              <div className="flex items-center gap-4 text-xs font-mono text-[#8A8FA3] shrink-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 bg-[#10B981]" />
+                  <span>Deterministic Execution</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 bg-[#00E5FF]" />
+                  <span>Zero Render Drift</span>
+                </div>
+              </div>
             </div>
-            <h4 className="text-2xl font-sans font-bold text-white mb-2">
-              {dict.tracks[selectedTrack].title}
-            </h4>
-            <div className="text-xs font-mono text-[#10B981] mb-4">
-              ENGINE: {dict.tracks[selectedTrack].engine}
-            </div>
-            <p className="text-sm text-[#8A8FA3] leading-relaxed mb-6 font-sans">
-              {dict.tracks[selectedTrack].desc}
-            </p>
 
-            <div className="flex items-center gap-4 text-xs font-mono text-[#8A8FA3]">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 bg-[#10B981]" />
-                <span>Deterministic Execution</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 bg-[#00E5FF]" />
-                <span>Zero Render Drift</span>
-              </div>
+            {/* Dynamic 2-Snippet Project Code Grid */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {runbook.snippets.map((snippet) => {
+                const isCopied = copiedSnippetId === snippet.id;
+                return (
+                  <div
+                    key={snippet.id}
+                    className="bg-[#05050A] border border-[#1F1F2E] p-4 font-mono text-xs shadow-2xl flex flex-col"
+                  >
+                    <div className="flex items-center justify-between gap-2 border-b border-[#1F1F2E] pb-2 mb-2 text-[11px] text-[#8A8FA3]">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <Terminal size={14} className="text-[#00E5FF] shrink-0" />
+                        <span className="truncate text-slate-200">{snippet.filePath}</span>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <span className="text-[#10B981] text-[10px]">
+                          {LANGUAGE_BADGE_LABELS[snippet.language]}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleCopySnippet(snippet.id, snippet.code)}
+                          aria-label={`Copy ${snippet.filePath}`}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 border border-[#1F1F2E] bg-[#0A0C14] hover:border-[#00E5FF]/60 text-[10px] text-slate-300 hover:text-white transition-colors"
+                        >
+                          {isCopied ? (
+                            <>
+                              <Check size={12} className="text-[#10B981]" />
+                              <span className="text-[#10B981]">COPIED</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy size={12} />
+                              <span>COPY</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="text-xs font-sans font-semibold text-white mb-2">
+                      {snippet.title[currentLang]}
+                    </div>
+
+                    <pre className="text-slate-300 overflow-x-auto text-[11px] leading-relaxed p-3 bg-[#0A0C14] border border-[#1F1F2E]/60 flex-1">
+                      <code>{snippet.code}</code>
+                    </pre>
+                  </div>
+                );
+              })}
             </div>
           </div>
-
-          {/* Live Code Preview Frame */}
-          <div className="bg-[#05050A] border border-[#1F1F2E] p-4 font-mono text-xs shadow-2xl relative">
-            <div className="flex items-center justify-between border-b border-[#1F1F2E] pb-2 mb-3 text-[11px] text-[#8A8FA3]">
-              <div className="flex items-center gap-2">
-                <Terminal size={14} className="text-[#00E5FF]" />
-                <span>src/scenes/MasterCompositeScene.tsx</span>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div>
+              <div className="inline-block text-[10px] font-mono text-[#00E5FF] px-2.5 py-1 bg-[#031E2B] border border-[#00E5FF]/30 mb-3">
+                {dict.tracks[selectedTrack].badge}
               </div>
-              <span className="text-[#10B981]">[ TYPESCRIPT // COMPILED ]</span>
+              <h4 className="text-2xl font-sans font-bold text-white mb-2">
+                {dict.tracks[selectedTrack].title}
+              </h4>
+              <div className="text-xs font-mono text-[#10B981] mb-4">
+                ENGINE: {dict.tracks[selectedTrack].engine}
+              </div>
+              <p className="text-sm text-[#8A8FA3] leading-relaxed mb-6 font-sans">
+                {dict.tracks[selectedTrack].desc}
+              </p>
+
+              <div className="flex items-center gap-4 text-xs font-mono text-[#8A8FA3]">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 bg-[#10B981]" />
+                  <span>Deterministic Execution</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 bg-[#00E5FF]" />
+                  <span>Zero Render Drift</span>
+                </div>
+              </div>
             </div>
 
-            <pre className="text-slate-300 overflow-x-auto text-[11px] leading-relaxed p-2 bg-[#0A0C14] border border-[#1F1F2E]/60">
-              <code>{codeSnippets[selectedTrack]}</code>
-            </pre>
+            {/* Fallback Live Code Preview Frame (Crabit MasterCompositeScene.tsx) */}
+            <div className="bg-[#05050A] border border-[#1F1F2E] p-4 font-mono text-xs shadow-2xl relative">
+              <div className="flex items-center justify-between border-b border-[#1F1F2E] pb-2 mb-3 text-[11px] text-[#8A8FA3]">
+                <div className="flex items-center gap-2">
+                  <Terminal size={14} className="text-[#00E5FF]" />
+                  <span>src/scenes/MasterCompositeScene.tsx</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-[#10B981]">[ TYPESCRIPT // COMPILED ]</span>
+                  <button
+                    type="button"
+                    onClick={() => handleCopySnippet(`fallback-${selectedTrack}`, codeSnippets[selectedTrack])}
+                    aria-label="Copy src/scenes/MasterCompositeScene.tsx"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 border border-[#1F1F2E] bg-[#0A0C14] hover:border-[#00E5FF]/60 text-[10px] text-slate-300 hover:text-white transition-colors"
+                  >
+                    {copiedSnippetId === `fallback-${selectedTrack}` ? (
+                      <>
+                        <Check size={12} className="text-[#10B981]" />
+                        <span className="text-[#10B981]">COPIED</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy size={12} />
+                        <span>COPY</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <pre className="text-slate-300 overflow-x-auto text-[11px] leading-relaxed p-2 bg-[#0A0C14] border border-[#1F1F2E]/60">
+                <code>{codeSnippets[selectedTrack]}</code>
+              </pre>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

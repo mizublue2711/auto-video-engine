@@ -448,6 +448,69 @@ export const PUFFY_PROJECT_DATA: ProjectComprehensive = {
     ],
   },
 
+  pipelineRunbook: {
+    sectionBadge: 'PUFFY® // DUAL-ENGINE 30FPS MASTER',
+    snippets: [
+      {
+        id: 'puffy-master-composition',
+        filePath: 'pipelines/remotion/src/PuffyMasterCommercial.tsx',
+        language: 'tsx',
+        title: {
+          vi: 'Composition Master 4 Act (1920×1080 @ 30fps, 1,890 Frames)',
+          en: '4-Act Master Composition (1920×1080 @ 30fps, 1,890 Frames)',
+          kr: '4막 마스터 컴포지션 (1920×1080 @ 30fps, 1,890 프레임)',
+        },
+        code: `// 1920x1080 @ 30fps | Total: 1,890 frames (63.0s)
+export const PuffyMasterCommercial: React.FC<PuffyMasterProps> = (props) => (
+  <AbsoluteFill style={{ backgroundColor: brandTokens.colors.primary.warm_linen.hex }}>
+    <Series>
+      <Series.Sequence durationInFrames={825}>
+        <Act01MasterComposition {...props.scenes.scene1} />
+      </Series.Sequence>
+      <Series.Sequence durationInFrames={300}>
+        <Act02BedroomSanctuaryComposition {...props.scenes.scene2} />
+      </Series.Sequence>
+      <Series.Sequence durationInFrames={300}>
+        <Act03MattressAnatomyComposition {...props.scenes.scene3} />
+      </Series.Sequence>
+      <Series.Sequence durationInFrames={465}>
+        <BlackRockStage>
+          <MacBookPro3DStage {...props.scenes.scene4} />
+        </BlackRockStage>
+      </Series.Sequence>
+    </Series>
+  </AbsoluteFill>
+);`,
+      },
+      {
+        id: 'puffy-config-tokens',
+        filePath: 'site-configs/puffy/config.json',
+        language: 'json',
+        title: {
+          vi: 'Handover Config & Brand Tokens (Zero Product Drift)',
+          en: 'Handover Config & Brand Tokens (Zero Product Drift)',
+          kr: '핸드오버 설정 & 브랜드 토큰 (Zero Product Drift)',
+        },
+        code: `{
+  "tenantId": "puffy",
+  "runtime": { "fps": 30, "width": 1920, "height": 1080 },
+  "palette": {
+    "navy_ink": "#2B2F44",
+    "ocean_teal": "#067A57",
+    "warm_linen": "#E5E3DF"
+  },
+  "logo_geometry": { "minimum_clear_space_px": 30, "minimum_width_px": 80 },
+  "scenes": {
+    "scene1": { "durationInFrames": 825, "subtitle": "Act 01 — Wool Meadow Stage" },
+    "scene2": { "durationInFrames": 300, "appScreenTitle": "Best Cooling Mattress 2026" },
+    "scene3": { "durationInFrames": 300, "studyMetricValue": "7.0 / 10" },
+    "scene4": { "durationInFrames": 465, "cardHolderName": "PUFFY ROYAL HYBRID" }
+  }
+}`,
+      },
+    ],
+  },
+
   // ─── BLOCK 6: STORYBOARD, BEHIND THE SEAMS & PRODUCTION BLUEPRINT ───
   sceneMatrix: [
     {

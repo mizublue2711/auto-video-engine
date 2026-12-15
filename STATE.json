@@ -2,13 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "projectRegistry": "auto-video-engine",
   "currentActiveProject": "puffy",
-  "currentPhase": "SHOWCASE_LANDING_PAGE_UPDATED",
+  "currentPhase": "INTERACTIVE_PIPELINE_RUNBOOK_DYNAMIC",
   "status": "COMPLETED",
   "activeWorker": "An",
-  "lastCompletedAction": "Updated showcase landing page for puffy and enforced newest-first createdAt project ordering",
+  "lastCompletedAction": "Made INTERACTIVE PIPELINE RUNBOOK code snippets dynamic for aniara, puffy, and chai-meritz-2611 with MasterCompositeScene.tsx fallback for crabit-korea",
   "verifiedR2Urls": {
     "aniara": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/aniara/aniara_film_90s.mp4"
   },
   "pendingApprovals": [],
-  "lastModified": "2026-12-14T17:06:13.810Z"
+  "lastModified": "2026-12-15T02:14:00.000Z"
 }
