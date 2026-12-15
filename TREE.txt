@@ -207,6 +207,7 @@ auto-video-engine/
 │   │   │   └── mascot_crabit_carat_crystal.svg
 │   │   └── Puffy
 │   │       ├── puffy_bedroom_sanctuary.png
+│   │       ├── puffy_cloud_crest.af
 │   │       ├── puffy_cloud_crest.svg
 │   │       ├── puffy_cloud_mattress.png
 │   │       ├── puffy_lux_mattress.png
