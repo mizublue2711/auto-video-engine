@@ -1,0 +1,175 @@
+{
+  "id": "motion.ProjectHoverDropdown",
+  "name": "ProjectHoverDropdown",
+  "tier": "tier-1-universal",
+  "hasProgressProp": false,
+  "version": "1.0.0",
+  "category": "navigation",
+  "summary": "Navbar frosted-glass hover dropdown with 1px hairline architecture, internal/external project grouping, aspect-ratio badges, and isolated Copy Direct Link actions.",
+  "tags": [
+    "navbar",
+    "dropdown",
+    "hairline",
+    "glassmorphism",
+    "projects",
+    "clipboard",
+    "accessibility"
+  ],
+  "files": {
+    "component": "ProjectHoverDropdown.tsx",
+    "meta": "ProjectHoverDropdown.meta.json"
+  },
+  "dependencies": [],
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "compliance": {
+    "ssot": true,
+    "zeroGsap": true,
+    "zeroBrandIp": true,
+    "zeroRouterDependency": true,
+    "ssrSafe": true,
+    "reducedMotionAware": true
+  },
+  "interaction": {
+    "hoverOpen": true,
+    "closeDelayMs": 140,
+    "copiedFeedbackDurationMs": 1800,
+    "touchClickToggle": true,
+    "keyboardSupport": [
+      "ArrowDown",
+      "ArrowUp",
+      "Escape",
+      "Enter",
+      "Tab"
+    ]
+  },
+  "cssVariables": {
+    "--cap-bg-glass": "rgba(10, 10, 14, 0.88)",
+    "--cap-border-hairline": "rgba(255, 255, 255, 0.14)",
+    "--cap-text-primary": "#f4f4f6",
+    "--cap-text-secondary": "rgba(244, 244, 246, 0.58)",
+    "--cap-text-muted": "rgba(244, 244, 246, 0.42)",
+    "--cap-surface-hover": "rgba(255, 255, 255, 0.05)",
+    "--cap-surface-active": "rgba(255, 255, 255, 0.08)",
+    "--cap-accent": "#ffffff",
+    "--cap-success": "#4ade80",
+    "--cap-font-sans": "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif",
+    "--cap-font-mono": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+  },
+  "props": [
+    {
+      "name": "items",
+      "type": "ProjectDropdownItem[]",
+      "required": true,
+      "description": "List of internal and external project entries rendered in the 1px hairline dropdown."
+    },
+    {
+      "name": "triggerLabel",
+      "type": "string",
+      "required": false,
+      "default": "Projects",
+      "description": "Label text shown on the navbar trigger button alongside the caret."
+    },
+    {
+      "name": "activeId",
+      "type": "string",
+      "required": false,
+      "description": "ID of the currently active project to highlight its row and set aria-current."
+    },
+    {
+      "name": "onSelectProject",
+      "type": "(item: ProjectDropdownItem) => void",
+      "required": false,
+      "description": "Callback invoked when a project entry is selected."
+    },
+    {
+      "name": "onCopyLink",
+      "type": "(url: string, item: ProjectDropdownItem) => void",
+      "required": false,
+      "description": "Callback invoked after copying the resolved direct URL to clipboard."
+    },
+    {
+      "name": "align",
+      "type": "'left' | 'right'",
+      "required": false,
+      "default": "left",
+      "description": "Horizontal anchor alignment of the dropdown panel relative to the trigger."
+    },
+    {
+      "name": "groups",
+      "type": "{ internal?: string; external?: string }",
+      "required": false,
+      "description": "Optional custom header labels for internal and external project groups."
+    },
+    {
+      "name": "className",
+      "type": "string",
+      "required": false,
+      "description": "Optional CSS class appended to the root container."
+    },
+    {
+      "name": "style",
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": "Optional inline styles applied to the root container."
+    }
+  ],
+  "previewProps": {
+    "triggerLabel": "Projects",
+    "activeId": "project-01",
+    "align": "left",
+    "items": [
+      {
+        "id": "project-01",
+        "code": "01",
+        "title": "Kinetic Spatial Grid",
+        "subtitle": "Interactive viewport choreography & monochrome editorial layout",
+        "aspectRatio": "16:9",
+        "href": "#kinetic-spatial-grid",
+        "isExternal": false,
+        "themeColor": "#e4e4e7"
+      },
+      {
+        "id": "project-02",
+        "code": "02",
+        "title": "Vertical Motion Index",
+        "subtitle": "Portrait-first kinetic typography and frame-locked sequences",
+        "aspectRatio": "9:16",
+        "href": "#vertical-motion-index",
+        "isExternal": false,
+        "themeColor": "#a1a1aa"
+      },
+      {
+        "id": "project-03",
+        "code": "03",
+        "title": "Volumetric Surface Study",
+        "subtitle": "Real-time shader composition and lighting calibration notes",
+        "aspectRatio": "1:1",
+        "href": "#volumetric-surface-study",
+        "isExternal": false,
+        "themeColor": "#d4d4d8"
+      },
+      {
+        "id": "project-04",
+        "code": "04",
+        "title": "Acoustic Grid Archive",
+        "subtitle": "Modular audio-reactive interface and hairline telemetry",
+        "aspectRatio": "16:9",
+        "href": "#acoustic-grid-archive",
+        "isExternal": false,
+        "themeColor": "#71717a"
+      },
+      {
+        "id": "project-ext-01",
+        "code": "EXT",
+        "title": "External Archive Mirror",
+        "subtitle": "Standalone technical showcase hosted on secondary node",
+        "aspectRatio": "16:9",
+        "href": "https://example.org/archive",
+        "directUrl": "https://example.org/archive",
+        "isExternal": true
+      }
+    ]
+  }
+}

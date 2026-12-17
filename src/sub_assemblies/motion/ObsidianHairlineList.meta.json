@@ -1,0 +1,211 @@
+{
+  "id": "motion.ObsidianHairlineList",
+  "name": "ObsidianHairlineList",
+  "displayName": "Obsidian Hairline List",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "category": "layout-data-display",
+  "hasProgressProp": true,
+  "description": "Boxless 1px solid hairline layout system replacing nested cards across Pillars, Telemetry Mega-KPI strips, Guardrails, and responsive Scene Matrices. Supports deterministic progress scrubbing (0.0 -> 1.0) and interactive Web DOM navigation with zero border-radius and zero box-shadow.",
+  "tags": [
+    "obsidian",
+    "hairline",
+    "boxless",
+    "divide-y",
+    "telemetry-strip",
+    "scene-matrix",
+    "pillars",
+    "guardrails",
+    "tabular-nums",
+    "zero-radius",
+    "progress-driven"
+  ],
+  "variants": [
+    {
+      "name": "rows",
+      "description": "Vertical 1px hairline stack for Pillars, Guardrails, and indexed editorial specifications."
+    },
+    {
+      "name": "telemetry-strip",
+      "description": "Single-row Mega-KPI strip with 1px vertical hairline dividers and tabular-nums metrics; collapses to vertical hairlines on mobile (<= 768px)."
+    },
+    {
+      "name": "matrix",
+      "description": "Multi-column structured matrix for scene breakdowns and schedules; auto-stacks into vertical hairline rows on mobile (<= 768px)."
+    }
+  ],
+  "compatibility": {
+    "webDom": true,
+    "presentation": true,
+    "ssr": true,
+    "responsive": true,
+    "gsapFree": true,
+    "brandIpFree": true,
+    "zeroExternalCss": true
+  },
+  "designTokens": [
+    "--cap-bg-void",
+    "--cap-bg-hover",
+    "--cap-bg-active",
+    "--cap-border-hairline",
+    "--cap-border-strong",
+    "--cap-text-primary",
+    "--cap-text-secondary",
+    "--cap-text-muted",
+    "--cap-accent",
+    "--cap-accent-border",
+    "--cap-status-success",
+    "--cap-status-success-border",
+    "--cap-status-warning",
+    "--cap-status-warning-border",
+    "--cap-font-sans",
+    "--cap-font-mono"
+  ],
+  "propsSchema": {
+    "items": {
+      "type": "ObsidianHairlineItem[]",
+      "required": true,
+      "description": "Ordered array of hairline entries rendered according to the selected variant."
+    },
+    "variant": {
+      "type": "'rows' | 'telemetry-strip' | 'matrix'",
+      "required": false,
+      "default": "rows",
+      "description": "Visual layout structure for the list."
+    },
+    "headerTitle": {
+      "type": "string",
+      "required": false,
+      "description": "Optional micro-tracked uppercase header title separated by a 1px hairline."
+    },
+    "headerRight": {
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Optional right-aligned slot inside the header band."
+    },
+    "activeId": {
+      "type": "string",
+      "required": false,
+      "description": "Explicitly highlights the matching item id; takes precedence over progress-derived active state."
+    },
+    "progress": {
+      "type": "number",
+      "required": false,
+      "min": 0,
+      "max": 1,
+      "description": "Normalized timeline progress (0.0 -> 1.0) that sequentially highlights and sweeps a 1px/2px accent hairline across items."
+    },
+    "onItemClick": {
+      "type": "(item: ObsidianHairlineItem, index: number) => void",
+      "required": false,
+      "description": "Interactive click/keyboard selection handler for Web DOM usage."
+    },
+    "showTopBottomHairlines": {
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Renders 1px solid outer top and bottom hairlines around the component."
+    },
+    "className": {
+      "type": "string",
+      "required": false,
+      "description": "Optional CSS class appended to the root section."
+    },
+    "style": {
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": "Optional inline styles or --cap-* CSS custom property overrides."
+    }
+  },
+  "examples": [
+    {
+      "name": "Strategic Pillars (Rows)",
+      "props": {
+        "variant": "rows",
+        "headerTitle": "ARCHITECTURE PILLARS",
+        "showTopBottomHairlines": true,
+        "items": [
+          {
+            "id": "p-1",
+            "index": "01",
+            "label": "Deterministic State Pipeline",
+            "description": "Every visual transition derives strictly from normalized scalar inputs with zero hidden animation loops.",
+            "badge": "ENFORCED",
+            "statusTone": "success",
+            "meta": ["PURE RENDER", "ZERO GSAP"]
+          },
+          {
+            "id": "p-2",
+            "index": "02",
+            "label": "Hairline Information Density",
+            "description": "Eliminates nested containers in favor of 1px structural rules and crisp typographic hierarchy.",
+            "badge": "ACTIVE",
+            "statusTone": "accent",
+            "meta": ["0PX RADIUS", "NO SHADOW"]
+          }
+        ]
+      }
+    },
+    {
+      "name": "System Telemetry Strip",
+      "props": {
+        "variant": "telemetry-strip",
+        "headerTitle": "LIVE TELEMETRY",
+        "items": [
+          {
+            "id": "t-1",
+            "label": "THROUGHPUT",
+            "value": "99.98%",
+            "description": "30-day rolling availability",
+            "statusTone": "success"
+          },
+          {
+            "id": "t-2",
+            "label": "P99 LATENCY",
+            "value": "14.2ms",
+            "description": "Edge execution median",
+            "statusTone": "neutral"
+          },
+          {
+            "id": "t-3",
+            "label": "DRIFT BUDGET",
+            "value": "0.02%",
+            "description": "Within guardrail threshold",
+            "badge": "NOMINAL",
+            "statusTone": "accent"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Scene Matrix",
+      "props": {
+        "variant": "matrix",
+        "headerTitle": "SCENE MATRIX",
+        "progress": 0.45,
+        "items": [
+          {
+            "id": "s-1",
+            "index": "01",
+            "label": "Opening Thesis",
+            "description": "Baseline void canvas & headline lockup",
+            "value": "00:00 — 00:08",
+            "meta": ["16:9", "60FPS"],
+            "badge": "LOCKED",
+            "statusTone": "success"
+          },
+          {
+            "id": "s-2",
+            "index": "02",
+            "label": "Telemetry Breakdown",
+            "description": "Single-row KPI sweep synchronized to narration",
+            "value": "00:08 — 00:18",
+            "meta": ["TABULAR", "SCRUB"],
+            "badge": "IN REVIEW",
+            "statusTone": "warning"
+          }
+        ]
+      }
+    }
+  ]
+}

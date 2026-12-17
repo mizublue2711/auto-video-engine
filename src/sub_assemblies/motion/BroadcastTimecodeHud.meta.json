@@ -1,0 +1,123 @@
+{
+  "id": "motion.BroadcastTimecodeHud",
+  "name": "BroadcastTimecodeHud",
+  "domain": "motion",
+  "category": "general",
+  "slug": "BroadcastTimecodeHud",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "description": "Sticky bottom broadcast HUD bar displaying deterministic tabular-nums SMPTE timecode, active section indicator, 2px scroll progress bar with interactive chapter ticks, and frame rate telemetry.",
+  "entry": "./BroadcastTimecodeHud.tsx",
+  "hasProgressProp": true,
+  "dependencies": {
+    "peer": ["react"],
+    "external": []
+  },
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroBrandIp": true,
+    "tabularTimecode": true,
+    "chapterTicks": true,
+    "autoScrollTrack": true
+  },
+  "propsContract": {
+    "progress": {
+      "type": "number",
+      "required": false,
+      "range": [0, 1],
+      "description": "Deterministic normalized progress (0.0 to 1.0). Takes precedence over autoTrackScroll."
+    },
+    "autoTrackScroll": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Enables requestAnimationFrame-throttled window scroll tracking and DOM viewport section detection when progress prop is not provided."
+    },
+    "totalDurationSec": {
+      "type": "number",
+      "required": false,
+      "default": 30,
+      "description": "Total virtual timeline duration in seconds used to derive SMPTE timecode."
+    },
+    "fps": {
+      "type": "number",
+      "required": false,
+      "default": 60,
+      "description": "Frames per second used for deterministic frame calculation and FPS telemetry badge."
+    },
+    "sections": {
+      "type": "BroadcastHudSection[]",
+      "required": false,
+      "description": "Ordered chapter definitions rendered as ticks along the 2px progress track and used to resolve active section label."
+    },
+    "activeSectionId": {
+      "type": "string",
+      "required": false,
+      "description": "Explicitly forces the active section by id."
+    },
+    "positioning": {
+      "type": "'fixed' | 'sticky' | 'static'",
+      "required": false,
+      "default": "fixed",
+      "description": "CSS positioning mode for the bottom HUD bar."
+    },
+    "showFrameCount": {
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Toggles HH:MM:SS:FF frame segment visibility."
+    },
+    "reducedMotion": {
+      "type": "boolean",
+      "required": false,
+      "description": "Overrides system prefers-reduced-motion to disable pulse animations and transitions."
+    },
+    "onSelectSection": {
+      "type": "(section: BroadcastHudSection) => void",
+      "required": false,
+      "description": "Callback triggered when a user clicks an interactive chapter tick."
+    },
+    "rightSlot": {
+      "type": "React.ReactNode",
+      "required": false,
+      "description": "Optional trailing action slot on the right side of the HUD."
+    },
+    "className": {
+      "type": "string",
+      "required": false
+    },
+    "style": {
+      "type": "React.CSSProperties",
+      "required": false
+    }
+  },
+  "styling": {
+    "borderRadius": "0px",
+    "backdropBlur": "14px",
+    "responsiveBreakpointPx": 768,
+    "cssVariables": [
+      "--cap-hud-bg",
+      "--cap-hud-height",
+      "--cap-hud-z-index",
+      "--cap-border-hairline",
+      "--cap-text-primary",
+      "--cap-text-secondary",
+      "--cap-text-muted",
+      "--cap-accent",
+      "--cap-accent-light",
+      "--cap-accent-glow",
+      "--cap-track-bg",
+      "--cap-tick-color",
+      "--cap-status-live",
+      "--cap-badge-bg",
+      "--cap-font-mono",
+      "--cap-font-sans"
+    ]
+  },
+  "accessibility": {
+    "landmarks": ["aside"],
+    "roles": ["progressbar"],
+    "reducedMotionSupport": true,
+    "keyboardNavigableTicks": true
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "motion.GsapScrollStage",
+  "domain": "motion",
+  "category": "general",
+  "slug": "GsapScrollStage",
+  "version": "1.0.0",
+  "tier": "tier-2-kinetic",
+  "motionEngine": "gsap",
+  "sandboxContract": "STRICT_CONTAINER_SCOPED",
+  "hasProgressProp": true,
+  "entry": "GsapScrollStage.tsx",
+  "description": "Container-scoped GSAP & ScrollTrigger kinetic stage supporting intro-pin, section-reveal, and scrub-layers choreography with deterministic Remotion progress seeking, automatic hashchange cleanup, and reduced-motion accessibility.",
+  "dependencies": {
+    "peer": [
+      "react",
+      "gsap"
+    ],
+    "plugins": [
+      "gsap/ScrollTrigger"
+    ]
+  },
+  "modes": [
+    "intro-pin",
+    "section-reveal",
+    "scrub-layers"
+  ],
+  "stageAttributes": [
+    "data-gsap-stage=\"hero\"",
+    "data-gsap-stage=\"layer\"",
+    "data-gsap-stage=\"copy\"",
+    "data-gsap-depth"
+  ],
+  "props": {
+    "children": "React.ReactNode",
+    "mode": "'intro-pin' | 'section-reveal' | 'scrub-layers'",
+    "progress": "number (0.0 -> 1.0)",
+    "pin": "boolean",
+    "scrub": "boolean | number",
+    "start": "string",
+    "end": "string",
+    "reducedMotion": "boolean",
+    "showMotionToggle": "boolean",
+    "syncHashReset": "boolean",
+    "resetKey": "string | number",
+    "onProgressChange": "(progress: number) => void",
+    "className": "string",
+    "style": "React.CSSProperties"
+  },
+  "styling": {
+    "theme": "obsidian",
+    "cssVariables": [
+      "--cap-bg",
+      "--cap-surface",
+      "--cap-accent",
+      "--cap-accent-soft",
+      "--cap-border",
+      "--cap-text",
+      "--cap-text-muted",
+      "--cap-focus-ring",
+      "--cap-radius",
+      "--cap-z-overlay"
+    ],
+    "defaults": {
+      "--cap-bg": "#070708",
+      "--cap-surface": "#101014",
+      "--cap-accent": "#5322ff",
+      "--cap-accent-soft": "rgba(83, 34, 255, 0.22)",
+      "--cap-border": "rgba(255, 255, 255, 0.12)",
+      "--cap-text": "#f5f5f7",
+      "--cap-text-muted": "rgba(245, 245, 247, 0.68)",
+      "--cap-focus-ring": "rgba(83, 34, 255, 0.65)",
+      "--cap-radius": "16px",
+      "--cap-z-overlay": "20"
+    }
+  },
+  "capabilities": {
+    "zeroBrandIp": true,
+    "containerScoped": true,
+    "lifecycleCleanup": true,
+    "remotionSeekReady": true,
+    "reducedMotionSupport": true
+  }
+}

@@ -66,6 +66,9 @@ npx tsc --noEmit
 Tier 2 - Visual Boundary Still Render:
 npx remotion still src/index.ts ChaiAdShortDramaVertical --frame=45 /tmp/audit_chai_frame.png
 
+### Showcase Verification Gate (MANDATORY FOR WEB & MOTION WORK)
+- **Every Showcase task MUST pass `npm run qa:showcase` (and the browser probe `npm run probe:showcase` when running Playwright/browser verification) before reporting completion.**
+
 TOKEN & CONTEXT OPTIMIZATION PROTOCOL (MANDATORY)
 
 ### A. Plan Mode Output Compression

@@ -1,0 +1,163 @@
+{
+  "id": "motion.SpatialVideoCarousel3D",
+  "domain": "motion",
+  "category": "general",
+  "slug": "SpatialVideoCarousel3D",
+  "name": "Spatial Video Carousel 3D",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "description": "Zero-dependency 3D Coverflow spatial showcase supporting multi-aspect-ratio frames (16:9, 9:16, 1:1, 4:5), dual active media slots (native MP4 stream and external live player render slot), deterministic progress scrubbing, pointer drag/swipe, keyboard controls, and URL #hash synchronization.",
+  "entry": "./SpatialVideoCarousel3D.tsx",
+  "exports": {
+    "default": "SpatialVideoCarousel3D",
+    "named": [
+      "SpatialVideoCarousel3D",
+      "CarouselAspectRatio",
+      "SpatialLayoutMode",
+      "SpatialOrbitConfig",
+      "SpatialVideoCarouselItem",
+      "SpatialVideoCarousel3DProps"
+    ]
+  },
+  "hasProgressProp": true,
+  "dependencies": {
+    "runtime": [],
+    "peer": {
+      "react": ">=18.0.0"
+    }
+  },
+  "styling": {
+    "themeBaseline": "obsidian-minimal",
+    "maxBoxShadowAlpha": 0.14,
+    "cssVariables": [
+      "--cap-bg-void",
+      "--cap-bg-surface",
+      "--cap-border-subtle",
+      "--cap-text-primary",
+      "--cap-text-secondary",
+      "--cap-accent-primary",
+      "--cap-font-display",
+      "--cap-font-mono"
+    ]
+  },
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroBrandIp": true,
+    "multiRatioReady": true,
+    "hashSync": true,
+    "dualMediaSlot": true
+  },
+  "interaction": {
+    "pointerDrag": true,
+    "clickToFocus": true,
+    "keyboardNavigation": true,
+    "reducedMotionAware": true,
+    "deterministicProgress": true
+  },
+  "supportedAspectRatios": [
+    "16:9",
+    "9:16",
+    "1:1",
+    "4:5"
+  ],
+  "props": {
+    "items": {
+      "type": "SpatialVideoCarouselItem[]",
+      "required": true,
+      "description": "List of media items to render on the 3D Coverflow stage."
+    },
+    "activeIndex": {
+      "type": "number",
+      "required": false,
+      "description": "Controlled active item index."
+    },
+    "defaultIndex": {
+      "type": "number",
+      "required": false,
+      "default": 0,
+      "description": "Initial active index in uncontrolled mode."
+    },
+    "progress": {
+      "type": "number",
+      "required": false,
+      "range": [0, 1],
+      "description": "Deterministic normalized timeline value (0.0 -> 1.0) for scrubbing or frame-locked renders."
+    },
+    "onSelect": {
+      "type": "(index: number, item: SpatialVideoCarouselItem) => void",
+      "required": false,
+      "description": "Callback triggered whenever the centered active item changes."
+    },
+    "renderPlayer": {
+      "type": "(item: SpatialVideoCarouselItem, isActive: boolean) => React.ReactNode",
+      "required": false,
+      "description": "Render slot for injecting an external live player (such as Remotion Player) without coupling dependencies."
+    },
+    "renderOverlay": {
+      "type": "(item: SpatialVideoCarouselItem, isActive: boolean) => React.ReactNode",
+      "required": false,
+      "description": "Custom HUD overlay slot rendered above each carousel card."
+    },
+    "syncHash": {
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Synchronizes the centered item slug with window.location.hash via history.replaceState."
+    },
+    "loop": {
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Enables circular 3D coverflow wraparound."
+    },
+    "perspectivePx": {
+      "type": "number",
+      "required": false,
+      "default": 1200,
+      "description": "CSS 3D perspective depth in pixels."
+    },
+    "stageHeightPx": {
+      "type": "number",
+      "required": false,
+      "default": 460,
+      "description": "Normalized desktop stage height in pixels; cards scale dynamically while preserving aspect ratios."
+    },
+    "showControls": {
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Toggles minimalist [ < ] / [ > ] navigation controls and pagination indicators."
+    },
+    "layoutMode": {
+      "type": "'coverflow' | 'orbit'",
+      "required": false,
+      "default": "coverflow",
+      "description": "Switches between classic 3D coverflow and continuous 360-degree 3D orbital ring."
+    },
+    "orbitConfig": {
+      "type": "SpatialOrbitConfig",
+      "required": false,
+      "description": "Independent orbit controls (enabled, speedDegPerSec, radiusPx, pauseOnHover, snapOnSelect, reducedMotion) for layoutMode='orbit'."
+    },
+    "orbitAngleDeg": {
+      "type": "number",
+      "required": false,
+      "description": "Optional controlled rotation angle in degrees for layoutMode='orbit'."
+    },
+    "onOrbitAngleChange": {
+      "type": "(angleDeg: number) => void",
+      "required": false,
+      "description": "Callback fired on orbit angle updates."
+    },
+    "className": {
+      "type": "string",
+      "required": false,
+      "description": "Optional CSS class appended to the root section."
+    },
+    "style": {
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": "Optional inline styles merged onto the root section."
+    }
+  }
+}

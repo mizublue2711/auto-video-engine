@@ -1,0 +1,193 @@
+{
+  "id": "motion.PassageGallery3D",
+  "domain": "motion",
+  "category": "general",
+  "slug": "PassageGallery3D",
+  "name": "Passage Gallery 3D",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "hasProgressProp": true,
+  "description": "Cinematic plain WebGL2 3D spatial media gallery supporting Tunnel, Ring, and Helix layouts, GPU-culled short video playback (proximity, hover, focus-only), speed-based surface bending, glossy obsidian floor reflections, click-to-zoom raycasting, and deterministic progress control.",
+  "entry": "PassageGallery3D.tsx",
+  "dependencies": {
+    "peer": {
+      "react": ">=18.0.0"
+    },
+    "runtime": []
+  },
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroFramerCoupling": true,
+    "zeroBrandIp": true,
+    "webgl2": true,
+    "threeLayouts": ["tunnel", "ring", "helix"],
+    "clickToZoom": true,
+    "scrollDriven": true,
+    "smartVideoCulling": true
+  },
+  "styling": {
+    "themeDefault": "obsidian",
+    "cssVariables": [
+      {
+        "name": "--cap-bg-void",
+        "fallback": "#070708",
+        "usage": "Canvas clear color, atmospheric exponential fog, floor base, and vignette tint"
+      },
+      {
+        "name": "--cap-accent-primary",
+        "fallback": "#5322ff",
+        "usage": "Active card hover/focus rim glow, progress rail fill, tag highlight, and primary HUD CTA"
+      },
+      {
+        "name": "--cap-text-primary",
+        "fallback": "#f4f4f6",
+        "usage": "Primary card title and HUD foreground text"
+      },
+      {
+        "name": "--cap-text-secondary",
+        "fallback": "rgba(244, 244, 246, 0.68)",
+        "usage": "Card subtitle and secondary HUD control labels"
+      },
+      {
+        "name": "--cap-border-hairline",
+        "fallback": "rgba(255, 255, 255, 0.12)",
+        "usage": "Shader card edge hairline border, progress rail track, and HUD dialog border"
+      }
+    ]
+  },
+  "props": {
+    "items": {
+      "type": "PassageGalleryItem[]",
+      "required": true,
+      "description": "Ordered array of media items with static poster imageUrl and optional short videoUrl."
+    },
+    "layout": {
+      "type": "'tunnel' | 'ring' | 'helix'",
+      "default": "tunnel",
+      "description": "3D spatial arrangement and camera flight trajectory."
+    },
+    "videoPlaybackMode": {
+      "type": "'proximity' | 'hover' | 'focus-only'",
+      "default": "proximity",
+      "description": "GPU-optimized video decoder activation policy."
+    },
+    "videoActiveDistance": {
+      "type": "number",
+      "default": 12,
+      "description": "Maximum 3D distance from camera for auto-playing videos in 'proximity' mode."
+    },
+    "maxConcurrentVideos": {
+      "type": "number",
+      "default": 3,
+      "description": "Hard cap on simultaneous hardware-decoded videos in 'proximity' mode."
+    },
+    "progress": {
+      "type": "number",
+      "range": [0, 1],
+      "description": "Deterministic camera progress (0.0 to 1.0); overrides native scroll for Remotion/timeline rendering."
+    },
+    "scrollDriven": {
+      "type": "boolean",
+      "default": true,
+      "description": "Enables sticky 100vh viewport driven smoothly by native page scroll without wheel hijacking."
+    },
+    "scrollLengthVh": {
+      "type": "number",
+      "default": 320,
+      "description": "Total scrollable container height in vh when scrollDriven is active."
+    },
+    "inertia": {
+      "type": "number",
+      "default": 0.08,
+      "description": "Smoothing factor for interactive scroll camera damping."
+    },
+    "spacing": {
+      "type": "number",
+      "default": 4.6,
+      "description": "Spatial distance interval between consecutive gallery screens."
+    },
+    "verticalScatter": {
+      "type": "number",
+      "default": 0.6,
+      "description": "Deterministic vertical offset amplitude for organic architectural rhythm."
+    },
+    "cardScale": {
+      "type": "number",
+      "default": 2.6,
+      "description": "Base height scale of each 3D media card in world units."
+    },
+    "cornerRadius": {
+      "type": "number",
+      "default": 0.045,
+      "description": "Normalized UV SDF corner radius for rounded card frames."
+    },
+    "bendingStrength": {
+      "type": "number",
+      "default": 0.35,
+      "description": "Intensity of velocity-driven vertex curvature during camera motion."
+    },
+    "cursorTilt": {
+      "type": "number",
+      "default": 0.08,
+      "description": "Subtle camera pitch/yaw parallax from pointer position (disabled on focus or reducedMotion)."
+    },
+    "floorReflection": {
+      "type": "number",
+      "default": 0.42,
+      "description": "Intensity of mirrored card reflections and obsidian floor sheen."
+    },
+    "fogDensity": {
+      "type": "number",
+      "default": 0.055,
+      "description": "Exponential-squared depth fog density blending distant cards into background void."
+    },
+    "vignette": {
+      "type": "number",
+      "default": 0.45,
+      "description": "Post-process radial edge vignette intensity."
+    },
+    "filmGrain": {
+      "type": "number",
+      "default": 0.04,
+      "description": "Deterministic post-process film grain intensity."
+    },
+    "backgroundColor": {
+      "type": "string",
+      "default": "var(--cap-bg-void, #070708)",
+      "description": "Optional explicit override for void background and fog color."
+    },
+    "reducedMotion": {
+      "type": "boolean",
+      "description": "Explicitly overrides OS prefers-reduced-motion to disable tilt, bending, grain, and camera inertia."
+    },
+    "onFocusChange": {
+      "type": "(index: number | null, item: PassageGalleryItem | null) => void",
+      "description": "Callback fired when a card is focused or focus is dismissed."
+    },
+    "onItemAction": {
+      "type": "(item: PassageGalleryItem, index: number) => void",
+      "description": "Callback fired on second click of a focused card or HUD Open button activation."
+    },
+    "className": {
+      "type": "string",
+      "description": "Optional CSS class applied to the outer container section."
+    },
+    "style": {
+      "type": "React.CSSProperties",
+      "description": "Optional inline styles applied to the outer container section."
+    }
+  },
+  "accessibility": {
+    "prefersReducedMotion": true,
+    "keyboardNavigation": ["Tab", "Enter", "Escape"],
+    "srOnlySemanticList": true,
+    "webglFallbackGrid": true
+  },
+  "performance": {
+    "viewportObserverPause": true,
+    "tabVisibilityPause": true,
+    "dprCap": 2,
+    "conditionalVideoTexUpload": true,
+    "fullGpuDisposalOnUnmount": true
+  }
+}

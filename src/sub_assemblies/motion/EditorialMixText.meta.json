@@ -1,0 +1,175 @@
+{
+  "id": "motion.EditorialMixText",
+  "name": "EditorialMixText",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "category": "typography",
+  "subCategory": "editorial-mix",
+  "hasProgressProp": true,
+  "description": "Typography phối hợp Space Grotesk (chữ đứng sắc cạnh) và Newsreader Italic (lowercase, 1.1em, #8B6EFF trên nền #070708), tích hợp Hangul Safe Guard tự động bảo vệ ký tự tiếng Hàn và hỗ trợ điều khiển tiến trình hiển thị mượt theo progress (0.0 -> 1.0).",
+  "entry": "./EditorialMixText.tsx",
+  "exports": {
+    "default": "EditorialMixText",
+    "named": [
+      "EditorialMixText",
+      "parseEditorialText",
+      "containsHangul"
+    ],
+    "types": [
+      "EditorialSegment",
+      "EditorialMixTextProps"
+    ]
+  },
+  "dependencies": {
+    "runtime": [],
+    "peer": [
+      "react"
+    ]
+  },
+  "constraints": {
+    "zeroGSAP": true,
+    "zeroBrandIP": true,
+    "noRelativeParentImports": true,
+    "ssrSafe": true,
+    "reducedMotionAware": true
+  },
+  "cssVariables": {
+    "--cap-font-display": {
+      "fallback": "'Space Grotesk', sans-serif",
+      "role": "Font chính (Geometric Display) cho phần chữ đứng sắc cạnh"
+    },
+    "--cap-font-editorial": {
+      "fallback": "'Newsreader', Georgia, serif",
+      "role": "Font nhấn (Editorial Serif Italic) cho phần chữ Latin/Việt nhấn mạnh"
+    },
+    "--cap-font-korean": {
+      "fallback": "'Pretendard', 'Noto Sans KR', sans-serif",
+      "role": "Font hỗ trợ Hangul sạch, không ép nghiêng khi kích hoạt Hangul Safe Guard"
+    },
+    "--cap-accent-editorial": {
+      "fallback": "#8B6EFF",
+      "role": "Màu nhấn editorial nổi bật trên nền tối void"
+    },
+    "--cap-text-primary": {
+      "fallback": "#F5F5F7",
+      "role": "Màu chữ chính mặc định trên nền tối"
+    },
+    "--cap-bg-void": {
+      "fallback": "#070708",
+      "role": "Bề mặt nền tối tham chiếu để đảm bảo độ tương phản thị giác"
+    }
+  },
+  "typographyRules": {
+    "editorialSpan": {
+      "fontStyle": "italic",
+      "textTransform": "lowercase",
+      "fontSize": "1.1em",
+      "color": "var(--cap-accent-editorial, #8B6EFF)"
+    },
+    "hangulSafeGuard": {
+      "regex": "[\\uAC00-\\uD7AF\\u1100-\\u11FF\\u3130-\\u318F]",
+      "defaultEnabled": true,
+      "behavior": "Tách riêng các đoạn Hangul (kể cả trong chuỗi đa ngôn ngữ), khóa fontStyle: 'normal', dùng --cap-font-korean và giữ màu nhấn đồng bộ thị giác."
+    }
+  },
+  "props": {
+    "text": {
+      "type": "string",
+      "required": false,
+      "description": "Chuỗi nội dung hỗ trợ cú pháp markdown nhẹ *nhấn mạnh* (hỗ trợ escape \\*)."
+    },
+    "segments": {
+      "type": "EditorialSegment[]",
+      "required": false,
+      "description": "Mảng phân đoạn cấu trúc rõ ràng; được ưu tiên nếu truyền đồng thời với prop text."
+    },
+    "as": {
+      "type": "'h1' | 'h2' | 'h3' | 'p' | 'span' | 'div'",
+      "default": "p",
+      "required": false,
+      "description": "Thẻ HTML ngữ nghĩa dùng để render phần tử gốc."
+    },
+    "lang": {
+      "type": "'en' | 'vi' | 'ko' | string",
+      "required": false,
+      "description": "Mã ngôn ngữ BCP-47; kích hoạt nhịp ngắt từ word-break: keep-all và chế độ bảo vệ Hangul khi là 'ko'."
+    },
+    "editorialColor": {
+      "type": "string",
+      "default": "var(--cap-accent-editorial, #8B6EFF)",
+      "required": false,
+      "description": "Màu nhấn áp dụng cho các phân đoạn editorial (áp dụng cho cả Latin và Hangul)."
+    },
+    "disableItalicForKorean": {
+      "type": "boolean",
+      "default": true,
+      "required": false,
+      "description": "Khóa không áp dụng fontStyle: 'italic' hay Newsreader lên ký tự Hangul."
+    },
+    "progress": {
+      "type": "number",
+      "range": [0, 1],
+      "required": false,
+      "description": "Tiến trình hiển thị chữ xác định từ 0.0 đến 1.0 (stagger mượt theo từng từ, tôn trọng prefers-reduced-motion)."
+    },
+    "className": {
+      "type": "string",
+      "required": false,
+      "description": "Lớp CSS bổ sung cho phần tử gốc."
+    },
+    "style": {
+      "type": "React.CSSProperties",
+      "required": false,
+      "description": "Inline style tùy biến ghi đè trên phần tử gốc."
+    }
+  },
+  "examples": [
+    {
+      "title": "Markdown nhẹ (Tiếng Anh)",
+      "props": {
+        "as": "h1",
+        "lang": "en",
+        "text": "Architecture for *timeless* digital *systems*"
+      }
+    },
+    {
+      "title": "Tiếng Việt có dấu",
+      "props": {
+        "as": "h2",
+        "lang": "vi",
+        "text": "Thiết kế hệ thống *tinh giản* và *bền vững*"
+      }
+    },
+    {
+      "title": "Hỗn hợp Tiếng Hàn + Tiếng Anh (Hangul Safe Guard)",
+      "props": {
+        "as": "h2",
+        "lang": "ko",
+        "text": "우리는 *창의적인 editorial* 경험을 *설계*합니다",
+        "progress": 1
+      }
+    },
+    {
+      "title": "Dạng segments tường minh kèm progress",
+      "props": {
+        "as": "p",
+        "progress": 0.65,
+        "segments": [
+          { "text": "Precision meets " },
+          { "text": "fluidity", "editorial": true },
+          { "text": " across every viewport." }
+        ]
+      }
+    }
+  ],
+  "tags": [
+    "typography",
+    "editorial",
+    "font-pairing",
+    "space-grotesk",
+    "newsreader",
+    "hangul-safe",
+    "i18n",
+    "progress-driven"
+  ]
+}

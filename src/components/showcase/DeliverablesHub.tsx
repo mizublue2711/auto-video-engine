@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { FileText, Download, Film, AlertTriangle, X, Mail, Sparkles, Gem, HardDriveDownload } from 'lucide-react';
 import { ShowcaseDictionary } from '../../i18n/showcaseDict';
 import { ProjectComprehensive, SupportedLang } from '../../data/types';
+import { EditorialMixText } from '../../sub_assemblies/motion/EditorialMixText';
 
 interface DeliverablesHubProps {
   dict: ShowcaseDictionary['deliverables'];
   activeProject: ProjectComprehensive;
   currentLang: SupportedLang;
   onOpenStoryboard: () => void;
+  onOpenTechSpecs?: () => void;
 }
 
 export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
@@ -15,8 +17,10 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
   activeProject,
   currentLang,
   onOpenStoryboard,
+  onOpenTechSpecs,
 }) => {
   const [showManualModal, setShowManualModal] = useState(false);
+  const editorialLang = currentLang === 'kr' ? 'ko' : currentLang;
   const isChaiProject = activeProject.id === 'chai-meritz-2611';
   const isCrabitProject = activeProject.id === 'crabit-korea';
   const hasStoryboard = Boolean(activeProject.productionBlueprint?.scenes?.length);
@@ -41,45 +45,47 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
   };
 
   return (
-    <section id="deliverables" className="py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto text-center brutalist-strict">
+    <div id="deliverables" className="py-12 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto text-center brutalist-strict">
       {/* SECTION HEADER */}
-      <div className="mb-14 text-center max-w-3xl mx-auto border-b border-[#1F1F2E] pb-8">
-        <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#10B981] px-2.5 py-1 bg-[#0A1A14] border border-[#10B981]/40 mb-3">
-          <span className="w-1.5 h-1.5 bg-[#10B981]" />
+      <div className="mb-10 text-center max-w-3xl mx-auto border-b border-[var(--line)] pb-6">
+        <div className="inline-flex items-center gap-2 type-telemetry-tag text-[var(--fg-2)] px-2.5 py-1 bg-[var(--surface-2)] border border-[var(--line)] mb-3">
+          <span className="w-1.5 h-1.5 bg-[var(--accent)] ac-rec-dot" />
           <span>{dict.sectionTag}</span>
         </div>
-        <h2 className="text-3xl md:text-4xl lg:text-5xl font-sans font-black text-white tracking-tight uppercase">
-          {dict.sectionTitle}
-        </h2>
-        <p className="text-sm md:text-base text-[#8A8FA3] mt-2 font-sans">
+        <EditorialMixText
+          as="h2"
+          lang={editorialLang}
+          className="type-section-display text-[var(--fg)] uppercase"
+          text={dict.sectionTitle}
+        />
+        <p className="text-sm md:text-base text-[var(--fg-2)] mt-2 font-korean leading-[1.6]">
           {dict.sectionDesc}
         </p>
       </div>
 
-      {/* GRID NÚT BÀN GIAO */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left">
-        {/* Nút 1: Storyboard Showcase (Opens Interactive In-Project Storyboard Modal & Direct PDF Download) */}
-        <div className="p-6 bg-[#0A0C14] border border-[#1F1F2E] hover:border-[#00E5FF] transition-all flex flex-col justify-between group shadow-lg relative">
+      {/* GRID NÚT BÀN GIAO (90% MONOCHROME 1PX HAIRLINES) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-left">
+        {/* Nút 1: Storyboard Showcase */}
+        <div className="p-6 bg-[var(--surface-2)]/80 border border-[var(--line)] hover:border-[var(--accent-sec)] transition-colors flex flex-col justify-between group relative">
           <div>
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[10px] font-mono text-[#00E5FF] font-bold">[ 01 // SPEC ]</span>
-              <div className="p-2 bg-[#05050A] border border-[#1F1F2E] text-[#00E5FF] group-hover:border-[#00E5FF] transition-all">
-                <FileText size={20} strokeWidth={1.5} />
-              </div>
+              <span className="type-telemetry-tag text-[var(--fg-3)]">[ 01 // SPEC ]</span>
+              <FileText size={18} strokeWidth={1.5} className="text-[var(--fg-3)] group-hover:text-[var(--accent-sec)] transition-colors" />
             </div>
-            <h3 className="text-lg font-sans font-black text-white mb-1 group-hover:text-[#00E5FF] transition-colors">
+            <h3 className="text-lg font-display font-bold text-[var(--fg)] mb-2">
               {dict.storyboard.title}
             </h3>
-            <p className="text-xs text-[#8A8FA3] font-sans leading-relaxed mb-6">
+            <p className="text-[14px] text-[var(--fg-2)] font-korean leading-[1.6] mb-6">
               {dict.storyboard.desc}
             </p>
           </div>
 
-          <div className="pt-3 border-t border-[#1F1F2E] flex items-center justify-between gap-2">
+          <div className="pt-3 border-t border-[var(--line)] flex items-center justify-between gap-2">
             {hasStoryboard && (
               <button
+                type="button"
                 onClick={onOpenStoryboard}
-                className="px-3 py-1.5 bg-[#031E2B] border border-[#00E5FF]/40 text-[#00E5FF] hover:bg-[#00E5FF] hover:text-[#05050A] font-mono font-bold text-xs transition-all cursor-pointer"
+                className="px-3 py-1.5 bg-[var(--bg)] border border-[var(--line)] text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent-sec)] type-telemetry-tag transition-colors cursor-pointer"
               >
                 {dict.storyboard.action} ↗
               </button>
@@ -88,11 +94,11 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
               <a
                 href={activeProject.downloads.storyboardPdf}
                 download
-                className="px-2.5 py-1.5 bg-[#0D0E17] border border-[#1F1F2E] hover:border-[#10B981] text-[#10B981] transition-all flex items-center gap-1 text-[11px] font-mono font-bold"
+                className="px-2.5 py-1.5 bg-[var(--bg)] border border-[var(--line)] hover:border-[var(--accent-sec)] text-[var(--accent-sec)] transition-colors flex items-center gap-1 type-telemetry-tag"
                 title="Download Master Blueprint PDF"
               >
                 <Download size={13} />
-                <span>{isChaiProject ? '5-CUT TIMELINE PDF' : hasStoryboard ? 'PRODUCTION SPEC PDF' : 'PDF'}</span>
+                <span>{isChaiProject ? '5-CUT PDF' : 'PDF'}</span>
               </a>
             )}
           </div>
@@ -103,25 +109,23 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
           <a
             href={activeProject.downloads.assetsZip}
             download
-            className="p-6 bg-[#0A0C14] border border-[#1F1F2E] hover:border-[#00E5FF] transition-all flex flex-col justify-between group shadow-lg relative"
+            className="p-6 bg-[var(--surface-2)]/80 border border-[var(--line)] hover:border-[var(--accent-sec)] transition-colors flex flex-col justify-between group relative"
           >
             <div>
               <div className="flex items-center justify-between mb-4">
-                <span className="text-[10px] font-mono text-[#10B981] font-bold">
-                  {isChaiProject ? '[ 02 // REMOTION ASSETS ]' : isCrabitProject ? '[ 02 // VECTOR ]' : '[ 02 // BUNDLE ]'}
+                <span className="type-telemetry-tag text-[var(--fg-3)]">
+                  {isChaiProject ? '[ 02 // REMOTION ]' : isCrabitProject ? '[ 02 // VECTOR ]' : '[ 02 // BUNDLE ]'}
                 </span>
-                <div className="p-2 bg-[#05050A] border border-[#1F1F2E] text-[#10B981] group-hover:border-[#10B981] transition-all">
-                  <Gem size={20} strokeWidth={1.5} />
-                </div>
+                <Gem size={18} strokeWidth={1.5} className="text-[var(--fg-3)] group-hover:text-[var(--accent-sec)] transition-colors" />
               </div>
-              <h3 className="text-lg font-sans font-black text-white mb-1 group-hover:text-[#10B981] transition-colors">
+              <h3 className="text-lg font-display font-bold text-[var(--fg)] mb-2">
                 {isChaiProject
                   ? 'Remotion Components & Brand Assets (.ZIP)'
                   : isCrabitProject
                   ? dict.svgAssets.title
                   : `${clientLabel} Handover Bundle (.ZIP)`}
               </h3>
-              <p className="text-xs text-[#8A8FA3] font-sans leading-relaxed mb-6">
+              <p className="text-[14px] text-[var(--fg-2)] font-korean leading-[1.6] mb-6">
                 {isChaiProject
                   ? 'ChaiTopBanner, ChaiDynamicSubtitle, ChaiMeritzEndingCard, ChaiSquareDramaScene & Meritz brand logos.'
                   : isCrabitProject
@@ -130,39 +134,42 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
               </p>
             </div>
 
-            <div className="pt-3 border-t border-[#1F1F2E] flex items-center justify-between text-xs font-mono font-bold text-[#10B981]">
+            <div className="pt-3 border-t border-[var(--line)] flex items-center justify-between type-telemetry-tag text-[var(--accent-sec)]">
               <span>{isCrabitProject ? dict.svgAssets.action : 'DOWNLOAD BUNDLE ZIP'}</span>
               <Download size={14} />
             </div>
           </a>
         )}
 
-        {/* Nút 3: MP4 Master Commercial */}
-        <div className="p-6 bg-[#0A0C14] border-2 border-[#00E5FF] shadow-cyan-glow hover:scale-[1.02] transition-all flex flex-col justify-between group relative">
+        {/* Nút 3: MP4 Master Commercial (Primary Focal Card with Subtle Project Ambient Shadow) */}
+        <div
+          style={{
+            boxShadow: `0 20px 54px -20px color-mix(in srgb, ${activeProject.themeColor} 14%, transparent)`,
+          }}
+          className="p-6 bg-[var(--surface-2)] border border-[var(--accent)] transition-colors flex flex-col justify-between group relative"
+        >
           <div>
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[10px] font-mono text-[#00E5FF] font-bold">[ 03 // MASTER ]</span>
-              <div className="p-2 bg-[#031E2B] border border-[#00E5FF]/40 text-[#00E5FF]">
-                <Film size={20} strokeWidth={1.5} />
-              </div>
+              <span className="type-telemetry-tag text-[var(--accent-sec)]">[ 03 // MASTER ]</span>
+              <Film size={18} strokeWidth={1.5} className="text-[var(--accent-sec)]" />
             </div>
-            <h3 className="text-lg font-sans font-black text-white mb-1">
+            <h3 className="text-lg font-display font-bold text-[var(--fg)] mb-2">
               {dict.masterVideo.title}
             </h3>
-            <p className="text-xs text-[#00E5FF]/80 font-sans leading-relaxed mb-6">
+            <p className="text-[14px] text-[var(--fg-2)] font-korean leading-[1.6] mb-6">
               {isCrabitProject
                 ? dict.masterVideo.desc
                 : `${activeProject.telemetry.resolution} • ${activeProject.telemetry.audioSpec}`}
             </p>
           </div>
 
-          <div className="pt-3 border-t border-[#00E5FF]/30 flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold text-white">
+          <div className="pt-3 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-2 type-telemetry-tag text-[var(--fg)]">
             <a
               href={activeProject.downloads.mp4Master}
               target={activeProject.downloads.mp4Master.startsWith('http') ? '_blank' : undefined}
               rel={activeProject.downloads.mp4Master.startsWith('http') ? 'noopener noreferrer' : undefined}
               download
-              className="flex items-center gap-1.5 hover:text-[#00E5FF] transition-colors"
+              className="flex items-center gap-1.5 hover:text-[var(--accent-sec)] transition-colors"
             >
               <span>
                 {isCrabitProject
@@ -171,7 +178,7 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
                   ? '9:16 VERTICAL'
                   : `${activeProject.aspectRatio} MASTER${isR2Master ? ' (R2 CDN)' : ''}`}
               </span>
-              <Download size={14} className="text-[#00E5FF]" />
+              <Download size={14} className="text-[var(--accent-sec)]" />
             </a>
             {activeProject.downloads.mp4Square && (
               <a
@@ -179,7 +186,7 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
                 target={activeProject.downloads.mp4Square.startsWith('http') ? '_blank' : undefined}
                 rel={activeProject.downloads.mp4Square.startsWith('http') ? 'noopener noreferrer' : undefined}
                 download
-                className="px-2 py-0.5 bg-[#031E2B] border border-[#00E5FF]/50 text-[#00E5FF] hover:bg-[#00E5FF] hover:text-[#05050A] text-[10px] transition-all"
+                className="px-2 py-0.5 bg-[var(--bg)] border border-[var(--line)] text-[var(--accent-sec)] hover:border-[var(--accent-sec)] text-[10px] transition-colors"
               >
                 ⬇ 1:1 SQUARE
               </a>
@@ -189,30 +196,28 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
 
         {/* Nút 4: After Effects (.AEP) - TRIGGER POPUP */}
         <button
+          type="button"
           onClick={() => setShowManualModal(true)}
-          className="p-6 bg-[#0A0C14] border border-amber-500/40 hover:border-amber-400 transition-all flex flex-col justify-between group shadow-lg cursor-pointer text-left relative overflow-hidden"
+          className="p-6 bg-[var(--surface-2)]/80 border border-[var(--line)] hover:border-[var(--accent)] transition-colors flex flex-col justify-between group cursor-pointer text-left relative"
         >
-          <div className="absolute top-0 right-0 w-16 h-16 bg-amber-500/5 pointer-events-none" />
           <div>
             <div className="flex items-center justify-between mb-4">
-              <span className="text-[10px] font-mono text-amber-400 font-bold">
+              <span className="type-telemetry-tag text-[var(--fg-3)]">
                 {dict.afterEffects.warningTag}
               </span>
-              <div className="p-2 bg-[#05050A] border border-amber-500/30 text-amber-400 group-hover:rotate-12 transition-transform">
-                <AlertTriangle size={20} strokeWidth={1.5} />
-              </div>
+              <AlertTriangle size={18} strokeWidth={1.5} className="text-[var(--fg-3)] group-hover:text-[var(--accent)] transition-colors" />
             </div>
-            <h3 className="text-lg font-sans font-black text-amber-300 mb-1">
+            <h3 className="text-lg font-display font-bold text-[var(--fg)] mb-2">
               {dict.afterEffects.title}
             </h3>
-            <p className="text-xs text-[#8A8FA3] font-sans leading-relaxed mb-6">
+            <p className="text-[14px] text-[var(--fg-2)] font-korean leading-[1.6] mb-6">
               {dict.afterEffects.desc}
             </p>
           </div>
 
-          <div className="pt-3 border-t border-amber-500/30 flex items-center justify-between text-xs font-mono font-bold text-amber-400">
+          <div className="pt-3 border-t border-[var(--line)] flex items-center justify-between type-telemetry-tag text-[var(--fg-2)] group-hover:text-[var(--accent-sec)] transition-colors">
             <span>{dict.afterEffects.action}</span>
-            <span>⚠️</span>
+            <span>↗</span>
           </div>
         </button>
       </div>
@@ -220,32 +225,33 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
       {/* POPUP MODAL: "THE MANUAL TRAP" (CÚ TWIST CHIẾN LƯỢC) */}
       {showManualModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 brutalist-strict">
-          <div className="bg-[#0A0C14] border-2 border-[#00E5FF] p-6 sm:p-10 max-w-lg w-full text-center relative shadow-cyan-glow animate-in fade-in zoom-in duration-150">
+          <div className="bg-[var(--surface)] border-2 border-[var(--accent-sec)] p-6 sm:p-10 max-w-lg w-full text-center relative shadow-cyan-glow animate-in fade-in zoom-in duration-150">
             {/* Close Button */}
             <button
+              type="button"
               onClick={() => setShowManualModal(false)}
-              className="absolute top-4 right-4 p-1.5 bg-[#0D0E17] border border-[#1F1F2E] hover:border-[#00E5FF] text-[#8A8FA3] hover:text-white transition-all"
+              className="absolute top-4 right-4 p-1.5 bg-[var(--surface-2)] border border-[var(--line)] hover:border-[var(--accent-sec)] text-[var(--fg-3)] hover:text-[var(--fg)] transition-all cursor-pointer"
             >
               <X size={16} />
             </button>
 
             {/* Warning Icon Banner */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#031E2B] border border-[#00E5FF]/40 text-[#00E5FF] font-mono text-[10px] font-bold uppercase mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--surface-2)] border border-[var(--accent-sec)]/40 text-[var(--accent-sec)] font-mono text-[10px] font-bold uppercase mb-4">
               <span className="w-1.5 h-1.5 bg-amber-400 animate-ping" />
               <span>{aeModalCopy.tag}</span>
             </div>
 
             <div className="text-4xl my-3">⏳ ➔ ⚡</div>
 
-            <h3 className="text-2xl font-sans font-black text-white mb-3 tracking-tight uppercase">
+            <h3 className="text-2xl font-display font-bold text-[var(--fg)] mb-3 tracking-tight uppercase">
               {aeModalCopy.headline}
             </h3>
 
-            <p className="text-slate-300 text-sm leading-relaxed mb-2 font-sans">
+            <p className="text-[var(--fg-2)] text-[15px] leading-[1.6] mb-2 font-korean">
               {aeModalCopy.body}
             </p>
 
-            <div className="bg-[#05050A] border border-[#00E5FF]/40 p-3 my-5 text-xs font-mono text-[#00E5FF] font-bold">
+            <div className="bg-[var(--bg)] border border-[var(--accent-sec)]/40 p-3 my-5 text-[14px] font-korean leading-[1.6] text-[var(--fg)] font-medium">
               {aeModalCopy.bodyHighlight}
             </div>
 
@@ -253,28 +259,42 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
             <div className="space-y-3">
               <a
                 href={aeModalCopy.mailto}
-                className="w-full py-3 px-6 bg-[#5322FF] hover:bg-[#00E5FF] text-white hover:text-[#05050A] font-mono font-bold text-xs flex items-center justify-center gap-2 transition-all mechanical-chisel shadow-cyan-glow"
+                className="w-full py-3 px-6 bg-[var(--accent)] hover:bg-[var(--accent-sec)] text-[var(--fg)] hover:text-[var(--bg)] font-mono font-bold text-xs flex items-center justify-center gap-2 transition-all"
               >
                 <Mail size={16} />
                 <span>{aeModalCopy.btnHire}</span>
               </a>
 
-              <div className="text-[10px] font-mono text-[#8A8FA3] uppercase py-1">
+              <div className="text-[10px] font-mono text-[var(--fg-3)] uppercase py-1">
                 ── {aeModalCopy.orDivider} ──
               </div>
 
-              <a
-                href="#pipeline"
-                onClick={() => setShowManualModal(false)}
-                className="w-full py-3 px-6 bg-[#031E2B] border border-[#00E5FF]/60 hover:bg-[#00E5FF]/20 text-[#00E5FF] font-mono font-bold text-xs flex items-center justify-center gap-2 transition-all"
-              >
-                <Sparkles size={16} />
-                <span>{aeModalCopy.btnAutomate}</span>
-              </a>
+              {onOpenTechSpecs ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowManualModal(false);
+                    onOpenTechSpecs();
+                  }}
+                  className="w-full py-3 px-6 bg-[var(--surface-2)] border border-[var(--accent-sec)]/60 hover:bg-[var(--accent-sec)]/20 text-[var(--accent-sec)] font-mono font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer"
+                >
+                  <Sparkles size={16} />
+                  <span>{aeModalCopy.btnAutomate}</span>
+                </button>
+              ) : (
+                <a
+                  href="#pipeline"
+                  onClick={() => setShowManualModal(false)}
+                  className="w-full py-3 px-6 bg-[var(--surface-2)] border border-[var(--accent-sec)]/60 hover:bg-[var(--accent-sec)]/20 text-[var(--accent-sec)] font-mono font-bold text-xs flex items-center justify-center gap-2 transition-all"
+                >
+                  <Sparkles size={16} />
+                  <span>{aeModalCopy.btnAutomate}</span>
+                </a>
+              )}
             </div>
           </div>
         </div>
       )}
-    </section>
+    </div>
   );
 };

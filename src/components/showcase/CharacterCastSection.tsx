@@ -1,7 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Sparkles } from 'lucide-react';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 import { Language } from '../../i18n/showcaseDict';
 import { CharacterCastRig, ProjectComprehensive } from '../../data/types';
+import { EditorialMixText } from '../../sub_assemblies/motion/EditorialMixText';
 import {
   KeepsakeBannerItem,
   KeepsakeBannerSuite,
@@ -12,6 +19,7 @@ import '../props-3d/banner-keepsake-suite/style.css';
 interface CharacterCastSectionProps {
   currentLang: Language;
   activeProject?: ProjectComprehensive;
+  reducedMotion?: boolean;
 }
 
 type CastFilter = 'cast' | 'diagrams' | 'all';
@@ -122,8 +130,12 @@ export function buildCharacterKeepsakeConfig(
 export const CharacterCastSection: React.FC<CharacterCastSectionProps> = ({
   currentLang,
   activeProject,
+  reducedMotion = false,
 }) => {
   const folderContainerRef = useRef<HTMLDivElement | null>(null);
+  const suiteRef = useRef<KeepsakeBannerSuite | null>(null);
+  const manualOverrideRef = useRef<'open' | 'closed' | null>(null);
+  const isAutoExpandedRef = useRef<boolean>(false);
   const [castFilter, setCastFilter] = useState<CastFilter>('cast');
   const rigs = activeProject?.characterCastRigs ?? [];
 
@@ -155,6 +167,8 @@ export const CharacterCastSection: React.FC<CharacterCastSectionProps> = ({
 
   useEffect(() => {
     setCastFilter('cast');
+    manualOverrideRef.current = null;
+    isAutoExpandedRef.current = false;
   }, [activeProject?.id]);
 
   useEffect(() => {
@@ -163,10 +177,27 @@ export const CharacterCastSection: React.FC<CharacterCastSectionProps> = ({
       return;
     }
 
+    manualOverrideRef.current = null;
+    isAutoExpandedRef.current = false;
     const config = buildCharacterKeepsakeConfig(container, visibleRigs, activeProject, currentLang);
     const suite = new KeepsakeBannerSuite(config);
+    suiteRef.current = suite;
+
+    const coverEl = container.querySelector('.keepsake-folder-cover');
+    const handleCoverClick = () => {
+      // KeepsakeBannerSuite toggles synchronously on click; defer check 1 tick
+      window.setTimeout(() => {
+        const rootEl = container.querySelector('.keepsake-folder');
+        const isNowExpanded = rootEl?.classList.contains('is-expanded') ?? false;
+        manualOverrideRef.current = isNowExpanded ? 'open' : 'closed';
+        isAutoExpandedRef.current = false;
+      }, 0);
+    };
+    coverEl?.addEventListener('click', handleCoverClick);
 
     return () => {
+      coverEl?.removeEventListener('click', handleCoverClick);
+      suiteRef.current = null;
       if (typeof suite.destroy === 'function') {
         suite.destroy();
       }
@@ -174,52 +205,147 @@ export const CharacterCastSection: React.FC<CharacterCastSectionProps> = ({
     };
   }, [activeProject?.id, currentLang, visibleRigs]);
 
+  // Viewport-anchored unseal & refold based on folder box bottom position
+  useEffect(() => {
+    if (reducedMotion || visibleRigs.length === 0) {
+      return;
+    }
+
+    let rafId: number | null = null;
+
+    const evaluateViewportAnchor = () => {
+      rafId = null;
+      const container = folderContainerRef.current;
+      const suite = suiteRef.current;
+      if (!container || !suite) return;
+
+      const rect = container.getBoundingClientRect();
+      const vh = window.innerHeight;
+
+      // Reset manual cover-click lock only when folder leaves viewport completely
+      if (rect.top > vh || rect.bottom < 0) {
+        manualOverrideRef.current = null;
+      }
+
+      if (manualOverrideRef.current === null) {
+        if (!isAutoExpandedRef.current) {
+          if ((rect.top <= vh * 0.35 || rect.bottom <= vh * 0.84) && rect.top >= -40) {
+            suite.expand();
+            isAutoExpandedRef.current = true;
+          }
+        } else {
+          const coverEl = container.querySelector('.keepsake-folder-cover');
+          const coverBottom = coverEl ? coverEl.getBoundingClientRect().bottom : rect.top + 410;
+          if (coverBottom > vh * 0.90) {
+            suite.collapse();
+            isAutoExpandedRef.current = false;
+          }
+        }
+      }
+    };
+
+    const scheduleCheck = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(evaluateViewportAnchor);
+      }
+    };
+
+    evaluateViewportAnchor();
+    window.addEventListener('scroll', scheduleCheck, { passive: true });
+    window.addEventListener('resize', scheduleCheck, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', scheduleCheck);
+      window.removeEventListener('resize', scheduleCheck);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
+  }, [reducedMotion, visibleRigs.length, activeProject?.id, currentLang]);
+
+  // Refresh GSAP ScrollTrigger whenever the keepsake folder height changes
+  useEffect(() => {
+    const container = folderContainerRef.current;
+    if (!container || typeof ResizeObserver === 'undefined') {
+      return;
+    }
+
+    let rafId: number | null = null;
+    let timerId: number | null = null;
+
+    const scheduleRefresh = () => {
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+      }
+      timerId = window.setTimeout(() => {
+        timerId = null;
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+        }
+        rafId = window.requestAnimationFrame(() => {
+          rafId = null;
+          ScrollTrigger.refresh();
+        });
+      }, 80);
+    };
+
+    const observer = new ResizeObserver(scheduleRefresh);
+    observer.observe(container);
+
+    return () => {
+      observer.disconnect();
+      if (timerId !== null) {
+        window.clearTimeout(timerId);
+      }
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+    };
+  }, [activeProject?.id, visibleRigs.length]);
+
   if (!activeProject || rigs.length === 0) {
     return null;
   }
 
-  const accent = activeProject.themeColor || '#00E5FF';
   const themeVars = {
-    '--cap-folder-bg': '#05050A',
-    '--cap-card-bg': '#0A0C14',
-    '--cap-card-border': '#1F1F2E',
-    '--cap-accent-cyan': accent,
-    '--cap-accent-volt': accent,
+    '--cap-folder-bg': 'var(--bg)',
+    '--cap-card-bg': 'var(--surface-2)',
+    '--cap-card-border': 'var(--line)',
+    '--cap-accent-cyan': 'var(--accent-sec)',
+    '--cap-accent-volt': 'var(--accent)',
   } as React.CSSProperties;
 
   return (
     <section
       id="character-cast"
       style={themeVars}
-      className="py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto brutalist-strict border-t border-[#1F1F2E]"
+      className="py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto border-t border-[var(--line)]"
     >
       {/* SECTION HEADER */}
-      <div className="mb-12 text-center md:text-left border-b border-[#1F1F2E] pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div className="mb-12 text-center md:text-left border-b border-[var(--line)] pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <div
-            className="inline-flex items-center gap-2 text-xs font-mono font-bold px-2.5 py-1 border mb-3"
-            style={{
-              color: accent,
-              borderColor: `${accent}66`,
-              backgroundColor: `${accent}14`,
-            }}
-          >
-            <Sparkles size={13} />
-            <span>CHARACTER CAST RIGS // {activeProject.id.toUpperCase()}</span>
+          <div className="inline-flex items-center gap-2 type-telemetry-tag text-[var(--fg-2)] px-2.5 py-1 border border-[var(--line)] bg-[var(--surface-2)] mb-3">
+            <Sparkles size={13} className="text-[var(--accent)]" />
+            <span>03 // CHARACTER CAST RIGS — {activeProject.id.toUpperCase()}</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-sans font-black text-white tracking-tight uppercase">
-            {currentLang === 'kr'
-              ? `${rigs.length}종 메인 캐릭터 리그 & 비율 명세`
-              : currentLang === 'en'
-              ? `${rigs.length}-Entity Canonical Cast & Rigging Specs`
-              : `Hệ Thống ${rigs.length} Nhân Vật & Thông Số Rigging`}
+          <h2 className="type-section-display text-[var(--fg)] uppercase">
+            <EditorialMixText
+              lang={currentLang === 'kr' ? 'ko' : currentLang}
+              text={
+                currentLang === 'kr'
+                  ? `${rigs.length}종 메인 *캐릭터 리그* & 비율 명세`
+                  : currentLang === 'en'
+                  ? `${rigs.length}-ENTITY canonical *cast & rigging*`
+                  : `HỆ THỐNG ${rigs.length} nhân vật & *thông số rigging*`
+              }
+            />
           </h2>
-          <p className="text-sm md:text-base text-[#8A8FA3] mt-2 max-w-3xl font-sans">
+          <p className="type-body-readable mt-2 max-w-3xl">
             {activeProject.tagline[currentLang]}
           </p>
         </div>
-        <div className="font-mono text-xs text-[#10B981]">
-          [ ⏣ {rigs.length} CANONICAL RIGS LOCKED ]
+        <div className="type-telemetry-tag text-[var(--fg-3)]">
+          [ {rigs.length} CANONICAL RIGS LOCKED ]
         </div>
       </div>
 
@@ -269,19 +395,10 @@ export const CharacterCastSection: React.FC<CharacterCastSectionProps> = ({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setCastFilter(tab.key)}
-                style={
+                className={`px-3.5 py-1.5 border type-telemetry-tag transition-colors cursor-pointer ${
                   isActive
-                    ? {
-                        borderColor: accent,
-                        color: '#05050A',
-                        backgroundColor: accent,
-                      }
-                    : undefined
-                }
-                className={`px-3.5 py-1.5 border font-bold tracking-wider uppercase transition-all cursor-pointer ${
-                  isActive
-                    ? ''
-                    : 'bg-[#0A0C14] border-[#1F1F2E] text-[#8A8FA3] hover:text-white hover:border-slate-500'
+                    ? 'bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--fg)]'
+                    : 'bg-[var(--surface-2)] border-[var(--line)] text-[var(--fg-3)] hover:text-[var(--fg)] hover:border-[var(--line-3)]'
                 }`}
               >
                 {tab.label}

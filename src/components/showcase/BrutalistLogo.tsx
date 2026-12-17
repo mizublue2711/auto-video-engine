@@ -17,7 +17,7 @@ export default function BrutalistLogo({
     <div className={`inline-flex items-center gap-2 sm:gap-3 shrink-0 min-w-0 ${className}`}>
       {/* 1:1 Square Ratio SVG Logo ("LOGARITHMIC SHELL - GEOMETRIC LINE ART") */}
       <div
-        className="relative shrink-0 rounded-sm bg-[#050507] border border-zinc-700/80 flex items-center justify-center p-1 overflow-hidden"
+        className="relative shrink-0 rounded-none bg-[#070708] border border-white/15 flex items-center justify-center p-1 overflow-hidden"
         style={{ width: size, height: size }}
       >
         {/* Sub-grid background lines inside logo */}
@@ -109,7 +109,7 @@ export default function BrutalistLogo({
             width: '6px',
             height: '6px',
             backgroundColor: '#5322ff',
-            boxShadow: '0 0 8px 2px #5322ff, 0 0 14px 4px #00E5FF',
+            boxShadow: '0 0 8px 2px #5322ff, 0 0 14px 4px rgba(122, 84, 255, 0.55)',
           }}
         />
       </div>

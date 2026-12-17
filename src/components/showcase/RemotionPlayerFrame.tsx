@@ -40,7 +40,7 @@ class PlayerErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="w-full h-full flex flex-col items-center justify-center bg-[#05050A] p-6 text-center font-mono">
+        <div className="w-full h-full flex flex-col items-center justify-center bg-[var(--bg)] p-6 text-center font-mono">
           <div className="text-4xl mb-3 text-[#00E5FF]">🎬</div>
           <div className="text-white font-bold text-sm mb-1">[ ⏣ CANVAS INITIALIZING ]</div>
           <div className="text-xs text-[#8A8FA3] max-w-md">
@@ -48,7 +48,7 @@ class PlayerErrorBoundary extends React.Component<
           </div>
           <button
             onClick={() => this.setState({ hasError: false, error: null })}
-            className="mt-4 px-4 py-1.5 bg-[#031E2B] border border-[#00E5FF] text-[#00E5FF] text-xs font-bold hover:bg-[#00E5FF] hover:text-[#05050A] transition-all"
+            className="mt-4 px-4 py-1.5 bg-[#031E2B] border border-[#00E5FF] text-[#00E5FF] text-xs font-bold hover:bg-[#00E5FF] hover:text-[var(--bg)] transition-all"
           >
             RELOAD CANVAS
           </button>
@@ -170,19 +170,18 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
       currentLang === 'kr' ? '포맷:' : currentLang === 'en' ? 'FORMAT:' : 'ĐỊNH DẠNG:';
 
     return (
-      <div className="flex flex-col items-center justify-center max-w-6xl mx-auto px-4 sm:px-6 mb-10">
+      <div className="flex flex-col items-center justify-center w-full max-w-6xl mx-auto">
         {/* Khung chứa Video thích ứng theo tỷ lệ 9:16, 1:1 hoặc 16:9 */}
         <div
           style={{
-            borderColor: `${activeProject.themeColor}66`,
-            boxShadow: `0 25px 50px -12px ${activeProject.themeColor}33`,
+            boxShadow: `0 24px 64px -18px color-mix(in srgb, ${activeProject.themeColor} 14%, transparent)`,
           }}
-          className={`relative rounded-3xl overflow-hidden border bg-black flex items-center justify-center transition-all duration-300 ${
+          className={`relative overflow-hidden border border-white/[0.12] bg-black flex items-center justify-center transition-all duration-300 ${
             isVertical
-              ? 'w-full max-w-[400px] aspect-[9/16]'
+              ? 'w-auto h-[52vh] max-h-[480px] max-w-full aspect-[9/16]'
               : isSquare
-              ? 'w-full max-w-[540px] aspect-square'
-              : 'w-full aspect-video'
+              ? 'w-auto h-[52vh] max-h-[460px] max-w-full aspect-square'
+              : 'w-full max-w-[840px] max-h-[54vh] aspect-video'
           }`}
         >
           <video
@@ -194,8 +193,8 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
           />
 
           {/* Badge hiển thị chuẩn Frame Rate góc trái trên Player */}
-          <div className="absolute top-4 left-4 z-20 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/10 text-white font-mono text-[11px] pointer-events-none">
-            ● {activeProject.telemetry.fps} FPS CINEMATIC // {activeProject.telemetry.totalFrames} FRAMES
+          <div className="absolute top-4 left-4 z-20 px-2.5 py-1 bg-[#070708]/80 backdrop-blur-md border border-white/[0.12] text-[#F4F2EE] type-telemetry-tag pointer-events-none">
+            ● {activeProject.telemetry.fps} FPS // {activeProject.telemetry.totalFrames} FRAMES
           </div>
 
           {/* Nút tải nhanh MP4 góc phải trên Player */}
@@ -204,7 +203,7 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             download
-            className="absolute top-4 right-4 z-20 px-3 py-1.5 rounded-xl bg-slate-950/80 backdrop-blur-md border border-cyan-400/60 text-cyan-300 text-xs font-mono font-bold hover:bg-cyan-500 hover:text-black transition-all"
+            className="absolute top-4 right-4 z-20 px-3 py-1.5 bg-[#070708]/85 backdrop-blur-md border border-white/[0.16] text-[#F4F2EE] type-telemetry-tag hover:border-[#00E5FF] hover:text-[#00E5FF] transition-colors"
           >
             {downloadLabel}
           </a>
@@ -212,36 +211,36 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
 
         {/* Thanh chuyển đổi nhanh & tải xuống bản 9:16 và 1:1 cho dự án Chai Meritz */}
         {activeProject.video.mp4SquareUrl && (
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
-            <span className="text-xs text-slate-400 font-mono">{formatLabel}</span>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <span className="type-telemetry-tag text-[#F4F2EE]/50">{formatLabel}</span>
             <button
               type="button"
               onClick={() => setMp4Format('9:16')}
-              className={`px-3 py-1.5 rounded-lg border text-xs font-mono transition-all cursor-pointer ${
+              className={`px-3 py-1.5 border type-telemetry-tag transition-colors cursor-pointer ${
                 mp4Format === '9:16'
-                  ? 'bg-orange-500/20 border-orange-400 text-white font-bold'
-                  : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-cyan-400'
+                  ? 'bg-[#5322FF]/20 border-[#5322FF] text-[#F4F2EE]'
+                  : 'bg-[#111114] border-white/[0.10] text-[#F4F2EE]/60 hover:border-white/[0.26] hover:text-[#F4F2EE]'
               }`}
             >
-              📱 9:16 Vertical (Shorts/TikTok)
+              9:16 Vertical (Shorts/TikTok)
             </button>
             <button
               type="button"
               onClick={() => setMp4Format('1:1')}
-              className={`px-3 py-1.5 rounded-lg border text-xs font-mono transition-all cursor-pointer ${
+              className={`px-3 py-1.5 border type-telemetry-tag transition-colors cursor-pointer ${
                 mp4Format === '1:1'
-                  ? 'bg-orange-500/20 border-orange-400 text-white font-bold'
-                  : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-cyan-400'
+                  ? 'bg-[#5322FF]/20 border-[#5322FF] text-[#F4F2EE]'
+                  : 'bg-[#111114] border-white/[0.10] text-[#F4F2EE]/60 hover:border-white/[0.26] hover:text-[#F4F2EE]'
               }`}
             >
-              ⬛ 1:1 Square (Kakao/In-Feed)
+              1:1 Square (Kakao/In-Feed)
             </button>
             <a
               href={activeProject.downloads.mp4Master}
               target="_blank"
               rel="noopener noreferrer"
               download
-              className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-cyan-300 font-mono hover:border-cyan-400"
+              className="px-3 py-1.5 bg-[#111114] border border-white/[0.10] type-telemetry-tag text-[#00E5FF] hover:border-[#00E5FF] transition-colors"
             >
               ⬇ 9:16 MP4
             </a>
@@ -251,7 +250,7 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 download
-                className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs text-cyan-300 font-mono hover:border-cyan-400"
+                className="px-3 py-1.5 bg-[#111114] border border-white/[0.10] type-telemetry-tag text-[#00E5FF] hover:border-[#00E5FF] transition-colors"
               >
                 ⬇ 1:1 MP4
               </a>
@@ -263,18 +262,18 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
   }
 
   return (
-    <div className="w-full max-w-6xl mx-auto brutalist-strict">
+    <div className="w-full max-w-[840px] mx-auto brutalist-strict">
       {/* 1. TOP TELEMETRY CONTROL BAR */}
-      <div className="bg-[#0A0C14] border border-[#1F1F2E] border-b-0 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+      <div className="bg-[#111114] border border-white/[0.10] border-b-0 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
         {/* Left: Viewport State Toggles */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center border border-[#1F1F2E] bg-[#05050A]">
+          <div className="flex items-center border border-white/[0.10] bg-[#070708]">
             <button
               onClick={() => setTelemetryMode(false)}
-              className={`px-3 py-1.5 flex items-center gap-1.5 transition-all ${
+              className={`px-3 py-1.5 flex items-center gap-1.5 transition-colors ${
                 !telemetryMode
-                  ? 'bg-[#031E2B] text-[#00E5FF] border-r border-[#00E5FF]/40 font-bold'
-                  : 'text-[#8A8FA3] hover:text-white border-r border-[#1F1F2E]'
+                  ? 'bg-[#5322FF]/20 text-[#F4F2EE] border-r border-[#5322FF] font-semibold'
+                  : 'text-[#F4F2EE]/55 hover:text-[#F4F2EE] border-r border-white/[0.10]'
               }`}
             >
               <Eye size={14} strokeWidth={1.5} />
@@ -282,10 +281,10 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
             </button>
             <button
               onClick={() => setTelemetryMode(true)}
-              className={`px-3 py-1.5 flex items-center gap-1.5 transition-all ${
+              className={`px-3 py-1.5 flex items-center gap-1.5 transition-colors ${
                 telemetryMode
-                  ? 'bg-[#031E2B] text-[#00E5FF] font-bold'
-                  : 'text-[#8A8FA3] hover:text-white'
+                  ? 'bg-[#5322FF]/20 text-[#00E5FF] font-semibold'
+                  : 'text-[#F4F2EE]/55 hover:text-[#F4F2EE]'
               }`}
             >
               <Activity size={14} strokeWidth={1.5} />
@@ -294,7 +293,7 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
           </div>
 
           {/* Composition Selector */}
-          <div className="hidden md:flex items-center gap-1.5 text-[#8A8FA3] border border-[#1F1F2E] bg-[#05050A] px-2 py-1">
+          <div className="flex items-center gap-1.5 text-[#F4F2EE]/60 border border-white/[0.10] bg-[#070708] px-2 py-1">
             <Layers size={13} className="text-[#00E5FF]" />
             <select
               value={selectedComp}
@@ -302,12 +301,12 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
                 setSelectedComp(e.target.value as any);
                 setCurrentFrame(0);
               }}
-              className="bg-transparent text-white text-[11px] font-mono outline-none cursor-pointer"
+              className="bg-transparent text-[#F4F2EE] text-[11px] font-mono outline-none cursor-pointer"
             >
-              <option value="commercial" className="bg-[#0A0C14] text-white">
+              <option value="commercial" className="bg-[#111114] text-[#F4F2EE]">
                 [ 01 ] {dict.compCommercial}
               </option>
-              <option value="convergence" className="bg-[#0A0C14] text-white">
+              <option value="convergence" className="bg-[#111114] text-[#F4F2EE]">
                 [ 02 ] {dict.compConvergence}
               </option>
             </select>
@@ -315,22 +314,27 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
         </div>
 
         {/* Right: Live Telemetry Indicators */}
-        <div className="flex items-center gap-3 text-[11px] text-[#8A8FA3]">
-          <div className="flex items-center gap-1.5 text-[#10B981] bg-[#0A1A14] border border-[#10B981]/30 px-2.5 py-1">
-            <span className="w-1.5 h-1.5 bg-[#10B981] animate-pulse" />
+        <div className="flex items-center gap-2.5 type-telemetry-tag text-[#F4F2EE]/60">
+          <div className="flex items-center gap-1.5 text-[#F4F2EE] bg-[#070708] border border-white/[0.10] px-2.5 py-1">
+            <span className="w-1.5 h-1.5 bg-[#00E5FF] ac-rec-dot" />
             <span>{dict.fpsGauge}</span>
           </div>
-          <div className="hidden sm:block text-[#8A8FA3] border border-[#1F1F2E] px-2 py-1">
+          <div className="hidden sm:block text-[#F4F2EE]/55 border border-white/[0.10] px-2 py-1">
             {dict.resolution}
           </div>
-          <div className="text-[#00E5FF] border border-[#00E5FF]/30 bg-[#031E2B] px-2.5 py-1">
+          <div className="text-[#00E5FF] border border-white/[0.12] bg-[#070708] px-2.5 py-1">
             {dict.frameLabel}: {String(currentFrame).padStart(4, '0')} / {activeConfig.durationInFrames} ({progressPercent}%)
           </div>
         </div>
       </div>
 
-      {/* 2. REMOTION PLAYER VIEWPORT WITH AMBIENT GLOW */}
-      <div className="relative w-full aspect-video bg-[#05050A] border-2 border-[#00E5FF]/60 shadow-cyan-glow overflow-hidden group">
+      {/* 2. REMOTION PLAYER VIEWPORT WITH SUBTLE AMBIENT LIGHT SHADOW */}
+      <div
+        style={{
+          boxShadow: `0 24px 64px -18px color-mix(in srgb, ${activeProject.themeColor} 14%, transparent)`,
+        }}
+        className="relative w-full aspect-video bg-[#070708] border border-white/[0.12] overflow-hidden group"
+      >
         {/* The Live Remotion Player */}
         <div className="w-full h-full cursor-pointer" onClick={togglePlay}>
           <PlayerErrorBoundary>
@@ -360,7 +364,7 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
           target="_blank"
           rel="noopener noreferrer"
           download="Crabit_Korea_Commercial_1080p.mp4"
-          className="absolute top-3 right-3 z-30 px-3 py-1.5 bg-[#05050A]/90 hover:bg-[#00E5FF] text-[#00E5FF] hover:text-[#05050A] border border-[#00E5FF]/60 hover:border-[#00E5FF] shadow-lg shadow-[#00E5FF]/20 flex items-center gap-2 font-mono text-[11px] font-bold tracking-wider transition-all backdrop-blur-md group/dl cursor-pointer"
+          className="absolute top-3 right-3 z-30 px-3 py-1.5 bg-[var(--bg)]/90 hover:bg-[#00E5FF] text-[#00E5FF] hover:text-[var(--bg)] border border-[#00E5FF]/60 hover:border-[#00E5FF] shadow-lg shadow-[#00E5FF]/20 flex items-center gap-2 font-mono text-[11px] font-bold tracking-wider transition-all backdrop-blur-md group/dl cursor-pointer"
           title="Download Master Commercial Video (1080p 60FPS MP4)"
           onClick={(e) => e.stopPropagation()}
         >
@@ -373,10 +377,10 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
           <div className="absolute inset-0 pointer-events-none z-20 flex flex-col justify-between p-4 sm:p-6 font-mono text-[10px] sm:text-xs">
             {/* Safe 80px Margins CAD Boundary */}
             <div className="absolute inset-5 sm:inset-10 border border-dashed border-[#00E5FF]/25 pointer-events-none">
-              <span className="absolute -top-3 left-3 text-[9px] text-[#00E5FF]/60 bg-[#05050A] px-1">
+              <span className="absolute -top-3 left-3 text-[9px] text-[#00E5FF]/60 bg-[var(--bg)] px-1">
                 [ 80PX FRUSTUM SAFE MARGIN ]
               </span>
-              <span className="absolute -bottom-3 right-3 text-[9px] text-[#00E5FF]/60 bg-[#05050A] px-1">
+              <span className="absolute -bottom-3 right-3 text-[9px] text-[#00E5FF]/60 bg-[var(--bg)] px-1">
                 [ BOUNDARY LOCK: CLAMPED ]
               </span>
             </div>
@@ -389,7 +393,7 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
 
             {/* Top Row Telemetry Box */}
             <div className="flex justify-between items-start z-10">
-              <div className="bg-[#05050A]/90 border border-[#00E5FF]/40 p-2.5 backdrop-blur-md shadow-lg max-w-xs space-y-1">
+              <div className="bg-[var(--bg)]/90 border border-[#00E5FF]/40 p-2.5 backdrop-blur-md shadow-lg max-w-xs space-y-1">
                 <div className="text-[#00E5FF] font-bold flex items-center gap-1.5">
                   <Crosshair size={12} />
                   <span>{getSequenceLabel(currentFrame)}</span>
@@ -405,7 +409,7 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
                 </div>
               </div>
 
-              <div className="bg-[#05050A]/90 border border-[#10B981]/40 p-2.5 backdrop-blur-md shadow-lg space-y-1 text-right">
+              <div className="bg-[var(--bg)]/90 border border-[#10B981]/40 p-2.5 backdrop-blur-md shadow-lg space-y-1 text-right">
                 <div className="text-[#10B981] font-bold flex items-center justify-end gap-1.5">
                   <span className="w-1.5 h-1.5 bg-[#10B981] animate-ping" />
                   <span>[ ⏣ MOTION_LOCKED ]</span>
@@ -429,13 +433,13 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
 
             {/* Bottom Row Telemetry Box */}
             <div className="flex justify-between items-end z-10">
-              <div className="bg-[#05050A]/90 border border-[#00E5FF]/40 p-2.5 backdrop-blur-md shadow-lg space-y-0.5">
+              <div className="bg-[var(--bg)]/90 border border-[#00E5FF]/40 p-2.5 backdrop-blur-md shadow-lg space-y-0.5">
                 <div className="text-[#00E5FF] font-bold">3D SPATIAL TELEMETRY</div>
                 <div className="text-[#8A8FA3] text-[10px]">PITCH: -18.5° | DOLLY Z: 1000px</div>
                 <div className="text-[#8A8FA3] text-[10px]">PARALLAX DELTA: ±42px | CLAMP: TRUE</div>
               </div>
 
-              <div className="bg-[#05050A]/90 border border-[#1F1F2E] p-2.5 backdrop-blur-md shadow-lg text-right space-y-0.5">
+              <div className="bg-[var(--bg)]/90 border border-[var(--line)] p-2.5 backdrop-blur-md shadow-lg text-right space-y-0.5">
                 <div className="text-white font-bold">AUDIO BUS: 15 CHANNELS</div>
                 <div className="text-[#10B981] text-[10px]">SFX SYNCHRONIZED PER FRAME</div>
                 <div className="text-[#8A8FA3] text-[9px]">ZERO KEYFRAME DRIFT</div>
@@ -445,18 +449,18 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
         )}
 
         {/* Hover Click Hint */}
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#05050A]/80 border border-[#1F1F2E] px-3 py-1 text-[10px] font-mono text-[#8A8FA3] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity z-30">
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-[var(--bg)]/80 border border-[var(--line)] px-3 py-1 text-[10px] font-mono text-[#8A8FA3] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity z-30">
           {dict.clickHint}
         </div>
       </div>
 
       {/* 3. INTERACTIVE CONTROL STRIP */}
-      <div className="bg-[#0A0C14] border border-[#1F1F2E] border-t-0 p-3 sm:p-4 flex items-center justify-between gap-4 font-mono text-xs">
+      <div className="bg-[#111114] border border-white/[0.10] border-t-0 p-3 sm:p-4 flex items-center justify-between gap-4 font-mono text-xs">
         {/* Play/Pause/Restart Buttons */}
         <div className="flex items-center gap-2">
           <button
             onClick={togglePlay}
-            className="px-4 py-2 bg-[#5322FF] hover:bg-[#00E5FF] text-white hover:text-[#05050A] font-bold flex items-center gap-2 transition-all mechanical-chisel-sm"
+            className="px-4 py-2 bg-[#5322FF] hover:bg-[#00E5FF] text-[#F4F2EE] hover:text-[#070708] font-bold flex items-center gap-2 transition-colors"
           >
             {isPlaying ? (
               <>
@@ -473,7 +477,7 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
 
           <button
             onClick={restartVideo}
-            className="p-2 bg-[#0D0E17] border border-[#1F1F2E] hover:border-[#00E5FF] text-[#8A8FA3] hover:text-white transition-all"
+            className="p-2 bg-[#0D0E17] border border-[var(--line)] hover:border-[#00E5FF] text-[#8A8FA3] hover:text-white transition-all"
             title="Restart Video from Frame 0"
           >
             <RotateCcw size={14} strokeWidth={1.5} />
@@ -483,7 +487,7 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
         {/* Progress Bar / Scrubber */}
         <div className="flex-1 hidden sm:flex items-center gap-3">
           <span className="text-[11px] text-[#8A8FA3]">{timecode}</span>
-          <div className="flex-1 relative h-2 bg-[#05050A] border border-[#1F1F2E]">
+          <div className="flex-1 relative h-2 bg-[var(--bg)] border border-[var(--line)]">
             <div
               className="h-full bg-[#00E5FF] transition-all"
               style={{ width: `${progressPercent}%` }}
@@ -510,7 +514,7 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
                   setCurrentFrame(cue.frame);
                 }
               }}
-              className="px-2 py-1 bg-[#05050A] border border-[#1F1F2E] hover:border-[#00E5FF] text-[10px] font-mono text-[#8A8FA3] hover:text-[#00E5FF] transition-all"
+              className="px-2 py-1 bg-[var(--bg)] border border-[var(--line)] hover:border-[#00E5FF] text-[10px] font-mono text-[#8A8FA3] hover:text-[#00E5FF] transition-all"
               title={`Jump to ${cue.title} (Frame ${cue.frame})`}
             >
               {cue.label}
@@ -523,7 +527,7 @@ export const RemotionPlayerFrame: React.FC<RemotionPlayerFrameProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             download="Crabit_Korea_Commercial_1080p.mp4"
-            className="ml-2 px-2.5 py-1 bg-[#031E2B] border border-[#00E5FF]/60 hover:border-[#00E5FF] text-[#00E5FF] hover:bg-[#00E5FF] hover:text-[#05050A] text-[10px] font-mono font-bold flex items-center gap-1.5 transition-all"
+            className="ml-2 px-2.5 py-1 bg-[#031E2B] border border-[#00E5FF]/60 hover:border-[#00E5FF] text-[#00E5FF] hover:bg-[#00E5FF] hover:text-[var(--bg)] text-[10px] font-mono font-bold flex items-center gap-1.5 transition-all"
             title="Download Master MP4"
           >
             <Download size={12} strokeWidth={2} />

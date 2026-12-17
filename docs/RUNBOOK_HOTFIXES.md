@@ -102,5 +102,61 @@ Whenever a corrective feedback is received, a visual inspection fails, or a new 
 * **4. What is the non-negotiable rule for future tasks (Golden Rule)?**
   - Never include `--` inside SVG comments. All white foreground line accents and spectacles must feature contrast backdrops or rim underlayers. Every newly created mascot or prop must pass the offline resvg-js render and multimodal Mirror Test before landing.
 
+---
+
+## 🌐 WEB & MOTION SHOWCASE CASES
+
+### 🛑 CASE 08: DESIGN TOKEN & TYPOGRAPHY DISCIPLINE (Updated: 2026-12-17)
+* **1. What was the problem (Visual / Technical Defect)?**
+  - Showcase components accumulated hardcoded legacy hex colors (`#0A0C14`, `#1F1F2E`, `#05050A`, `#050506`), Tailwind `text-slate-*` utilities, and ad-hoc heading/telemetry tag sizes in TSX, creating mismatched dark surfaces, inconsistent contrast, and fragmented typography across chapters.
+* **2. How was it resolved (Root Cause & Solution)?**
+  - Standardized all showcase surfaces, hairlines, and ink on Obsidian CSS variables in `src/index.css` (`var(--bg)`, `var(--surface)`, `var(--surface-2)`, `var(--line)`, `var(--fg)`, `var(--accent)`, `var(--accent-sec)`) and `.type-*` typography classes (`.type-section-display`, `.type-telemetry-tag`, `.type-body-readable`). Enforced via `npm run qa:showcase`.
+* **3. What is the key lesson (Key Insight)?**
+  - Inline hexes and ad-hoc Tailwind color/font classes silently bypass theme token updates and break cross-chapter visual cohesion.
+* **4. What is the non-negotiable rule for future tasks (Golden Rule)?**
+  - Forbid hardcoded legacy hex colors (`#0A0C14`, `#1F1F2E`, `#05050A`, `#050506`), `text-slate-*`, and ad-hoc heading/tag sizes in showcase TSX. Always use CSS variables and `.type-*` classes from `src/index.css`.
+
+### 🛑 CASE 09: GSAP `pin` VS. DYNAMIC HEIGHT & STICKY TRAPS (Updated: 2026-12-17)
+* **1. What was the problem (Visual / Technical Defect)?**
+  - Placing `GsapScrollStage` with `pin={true}` below dynamically resizing sections caused stale `ScrollTrigger` pin offsets, duplicate section appearances during downward scroll, and trailing black voids. Additionally, attaching `data-gsap-stage="hero"` inside a `sticky` scroll-scrubbed stage forced `opacity: 0.25` / `scale: 0.9` on initial entry, leaving dim first-roll frames and empty trailing space.
+* **2. How was it resolved (Root Cause & Solution)?**
+  - Added `ResizeObserver`-backed `ScrollTrigger.refresh()` synchronization on dynamic-height sections (`CharacterCastSection` / `KeepsakeBannerSuite`) and removed `data-gsap-stage="hero"` from `sticky` progress-only stages (`pin={false}`), reserving `data-gsap-stage="hero"` for non-sticky `GsapScrollStage` chapters.
+* **3. What is the key lesson (Key Insight)?**
+  - GSAP `ScrollTrigger` caches document coordinates; any upstream height mutation invalidates downstream pins unless refreshed, and `sticky` containers already control their own viewport dwell without `hero` entry attenuation.
+* **4. What is the non-negotiable rule for future tasks (Golden Rule)?**
+  - Never place `GsapScrollStage` with `pin={true}` below a dynamically resizing component without a `ResizeObserver` triggering `ScrollTrigger.refresh()`. Never attach `data-gsap-stage="hero"` inside a `sticky` (`sticky top-` / `lg:sticky`) scroll-scrubbed stage.
+
+### 🛑 CASE 10: BIDIRECTIONAL VIEWPORT-ANCHORED UNSEAL (Updated: 2026-12-17)
+* **1. What was the problem (Visual / Technical Defect)?**
+  - Scroll-triggered expand/collapse components measured tall outer section headers instead of the target box itself, causing premature or stuck unsealing, flickering near the bottom HUD, and failure to re-seal when scrolling back up.
+* **2. How was it resolved (Root Cause & Solution)?**
+  - Anchored `getBoundingClientRect()` measurements directly to the target container box with explicit viewport hysteresis: expand only once the target box is clearly inside focal view above the bottom HUD, and collapse cleanly on reverse scroll.
+* **3. What is the key lesson (Key Insight)?**
+  - Outer section wrappers have different vertical bounds than the interactive artifact inside them; without target-box measurement and hysteresis, scroll direction reversals cause state thrashing.
+* **4. What is the non-negotiable rule for future tasks (Golden Rule)?**
+  - Scroll-triggered expand/collapse components MUST measure `getBoundingClientRect()` on the target box itself (never tall outer section headers) and implement hysteresis for clean bidirectional expand/collapse.
+
+### 🛑 CASE 11: NATIVE `<video>` 3D CYLINDER VS. WEBGL CORS (Updated: 2026-12-17)
+* **1. What was the problem (Visual / Technical Defect)?**
+  - WebGL `texImage2D` video textures and `<video crossOrigin="anonymous">` tags failed with tainted canvas / CORS security errors on external streams lacking `Access-Control-Allow-Origin` headers, resulting in black frames in the 3D Cinema Lobby.
+* **2. How was it resolved (Root Cause & Solution)?**
+  - Replaced WebGL video textures with native `<video>` elements positioned via CSS 3D transforms (`perspective`, `transform-style: preserve-3d`, `backface-visibility: hidden`) in `CinemaCylinderLobby`, and removed `crossOrigin="anonymous"` from external streams.
+* **3. What is the key lesson (Key Insight)?**
+  - Native `<video>` in CSS 3D renders hardware-accelerated streams without requiring CORS headers for pixel readback, whereas WebGL `texImage2D` enforces strict CORS tainting.
+* **4. What is the non-negotiable rule for future tasks (Golden Rule)?**
+  - Multi-video 3D lobbies MUST use native `<video>` + CSS 3D (`perspective`, `backface-visibility: hidden`) instead of WebGL `texImage2D`; never attach `crossOrigin="anonymous"` to external streams lacking CORS headers.
+
+### 🛑 CASE 12: UNIFIED `EditorialMixText` WEIGHT/COLOR & PURPLE TOKEN DRIFT (Updated: 2026-12-17)
+* **1. What was the problem (Visual / Technical Defect)?**
+  - Two different `EditorialMixText` implementations were mixed on the same showcase page: `src/components/showcase/EditorialMixText.tsx` rendered `*...*` as white `Newsreader 300` italic and `**...**` as `#5322FF`, while `src/sub_assemblies/motion/EditorialMixText.tsx` fell back to `#8B6EFF` (because `--cap-accent-editorial` was undefined in `src/index.css`) and inherited `600`/`700` `fontWeight` from parent headings.
+* **2. How was it resolved (Root Cause & Solution)?**
+  - Mapped `--cap-accent-editorial`, `--cap-accent-secondary`, and `--cap-accent-light` to `var(--accent)` (`#5322FF`) in `src/index.css`, explicitly set `fontWeight: 300` on `Newsreader` italic runs in `src/sub_assemblies/motion/EditorialMixText.tsx`, migrated all showcase chapters (including `CharacterCastSection.tsx`) to the single unified `sub_assemblies/motion/EditorialMixText`, and upgraded `qa:showcase` + `probe:showcase` to enforce `rgb(83, 34, 255)` + `fontWeight: 300`.
+* **3. What is the key lesson (Key Insight)?**
+  - Undefined `--cap-*` CSS variables silently fall back to hardcoded component defaults, and italic `<em>`/`<span>` runs inside bold display headings inherit `fontWeight` unless explicitly locked to `300`.
+* **4. What is the non-negotiable rule for future tasks (Golden Rule)?**
+  - All showcase chapters MUST import `EditorialMixText` exclusively from `sub_assemblies/motion/EditorialMixText`, never mix `#8B6EFF`/`#7A54FF` with `var(--accent)` (`#5322FF`), and pass `qa:showcase` + `probe:showcase` editorial checks (`rgb(83, 34, 255)`, `fontWeight: 300`).
+
+
+
 
 

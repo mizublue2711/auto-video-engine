@@ -6,13 +6,19 @@ import { execSync } from 'child_process';
 const ROOT_DIR = process.cwd();
 const PAGES_MAX_BYTES = 25 * 1024 * 1024; // 25 MiB Cloudflare Pages limit
 
-// Usage: npm run onboard:project -- <source-dir> <project-id> [--skip-r2]
+// Usage: npm run onboard:project -- <source-dir> <project-id> [--skip-r2] [--branch[=<name>]]
 const rawArgs = process.argv.slice(2);
 const SKIP_R2 = rawArgs.includes('--skip-r2');
+const branchFlag = rawArgs.find((a) => a === '--branch' || a.startsWith('--branch='));
 const args = rawArgs.filter((a) => !a.startsWith('--'));
 
 const SOURCE_DIR = args[0] ? path.resolve(args[0]) : '';
 const PROJECT_ID = args[1] ? args[1].toLowerCase().replace(/[^a-z0-9-]/g, '-') : '';
+const TARGET_BRANCH = branchFlag
+  ? branchFlag.includes('=')
+    ? branchFlag.split('=')[1].trim()
+    : `feat/project-${PROJECT_ID}`
+  : '';
 
 const R2_BUCKET = process.env.R2_BUCKET || 'agent-image-storage';
 const R2_PUBLIC_BASE_URL =
@@ -20,9 +26,36 @@ const R2_PUBLIC_BASE_URL =
 
 if (!SOURCE_DIR || !PROJECT_ID || !fs.existsSync(SOURCE_DIR)) {
   console.error(
-    '❌ Usage: npm run onboard:project -- <source-dir> <project-id> [--skip-r2]'
+    '❌ Usage: npm run onboard:project -- <source-dir> <project-id> [--skip-r2] [--branch[=<name>]]'
   );
   process.exit(1);
+}
+
+function ensureProjectBranch(branchName: string) {
+  if (!branchName) return;
+  console.log(`\n🌿 [GIT] Ensuring isolated project branch: ${branchName}`);
+  let exists = false;
+  try {
+    execSync(`git rev-parse --verify "${branchName}"`, {
+      cwd: ROOT_DIR,
+      stdio: 'ignore',
+    });
+    exists = true;
+  } catch {
+    exists = false;
+  }
+
+  try {
+    if (exists) {
+      execSync(`git checkout "${branchName}"`, { cwd: ROOT_DIR, stdio: 'inherit' });
+    } else {
+      execSync(`git checkout -b "${branchName}"`, { cwd: ROOT_DIR, stdio: 'inherit' });
+    }
+    console.log(`✅ [GIT] Active branch: ${branchName}`);
+  } catch (err) {
+    console.error(`🚨 [GIT FAILED] Could not switch to branch ${branchName}: ${(err as Error).message}`);
+    process.exit(1);
+  }
 }
 
 const sanitizeName = (name: string) => name.trim().replace(/\s+/g, '_');
@@ -91,6 +124,10 @@ async function uploadToR2AndVerify(localFilePath: string, objectKey?: string): P
 
 async function main() {
   console.log(`🚀 Onboarding project [${PROJECT_ID}] from: ${SOURCE_DIR}`);
+
+  if (TARGET_BRANCH) {
+    ensureProjectBranch(TARGET_BRANCH);
+  }
 
   const siteConfigDir = path.join(ROOT_DIR, 'site-configs', PROJECT_ID);
   const downloadsDir = path.join(ROOT_DIR, 'public', 'downloads', PROJECT_ID);
@@ -262,6 +299,9 @@ export const ${varName}: Partial<ProjectComprehensive> = {
   }
 
   console.log(`\n✅ ONBOARD COMPLETE [${PROJECT_ID}]!`);
+  if (TARGET_BRANCH) {
+    console.log(`🌿 Branch: ${TARGET_BRANCH}`);
+  }
   if (uploadedVideoUrls.length > 0) {
     console.log('🎬 Verified R2 Video URLs:');
     uploadedVideoUrls.forEach((u) => console.log(`   - ${u}`));

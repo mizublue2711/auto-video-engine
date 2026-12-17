@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Download, ChevronLeft, ChevronRight, Maximize2, ImageOff } from 'lucide-react';
 import { ShowcaseDictionary } from '../../i18n/showcaseDict';
 import { ProjectComprehensive, SupportedLang } from '../../data/types';
+import { EditorialMixText } from '../../sub_assemblies/motion/EditorialMixText';
 
 interface StoryboardBlueprintSectionProps {
   dict: ShowcaseDictionary['storyboardViewer'];
@@ -101,20 +102,24 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
     scenes.length <= 5
       ? 'grid-cols-2 sm:grid-cols-5 lg:grid-cols-5'
       : 'grid-cols-2 sm:grid-cols-5 lg:grid-cols-10';
+  const editorialLang = currentLang === 'kr' ? 'ko' : currentLang;
 
   return (
-    <section id="storyboard" className="py-20 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto brutalist-strict">
+    <div id="storyboard" className="py-12 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto brutalist-strict">
       {/* SECTION HEADER */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-[#1F1F2E] pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-[var(--line)] pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#10B981] px-2.5 py-1 bg-[#0A1A14] border border-[#10B981]/40 mb-3">
-            <span className="w-1.5 h-1.5 bg-[#10B981] animate-pulse" />
+          <div className="inline-flex items-center gap-2 type-telemetry-tag text-[var(--fg-2)] px-2.5 py-1 bg-[var(--surface-2)] border border-[var(--line)] mb-3">
+            <span className="w-1.5 h-1.5 bg-[var(--accent)] ac-rec-dot" />
             <span>06 // PRODUCTION BLUEPRINT</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-sans font-black text-white tracking-tight uppercase">
-            {blueprint?.sectionTitle[currentLang] || dict.modalTitle}
-          </h2>
-          <p className="text-sm md:text-base text-[#8A8FA3] mt-2 font-sans max-w-2xl">
+          <EditorialMixText
+            as="h2"
+            lang={editorialLang}
+            className="type-section-display text-[var(--fg)] uppercase"
+            text={blueprint?.sectionTitle[currentLang] || dict.modalTitle}
+          />
+          <p className="text-sm md:text-base text-[var(--fg-3)] mt-2 font-korean leading-[1.6] max-w-2xl">
             {blueprint?.subtitle[currentLang] || dict.downloadSubtitle}
           </p>
         </div>
@@ -125,16 +130,17 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
             <a
               href={pdfUrl}
               download={pdfFileName}
-              className="px-5 py-3 bg-[#031E2B] border-2 border-[#00E5FF] hover:bg-[#00E5FF] text-[#00E5FF] hover:text-[#05050A] font-mono font-bold text-xs flex items-center gap-2.5 transition-all shadow-cyan-glow mechanical-chisel"
+              className="px-5 py-3 bg-[var(--surface-2)] border border-[var(--accent)] hover:bg-[var(--accent)] text-[var(--fg)] type-telemetry-tag flex items-center gap-2.5 transition-colors"
             >
-              <Download size={16} />
+              <Download size={15} />
               <span>{blueprint?.pdfLabel[currentLang] || dict.downloadBtn}</span>
             </a>
           )}
 
           <button
+            type="button"
             onClick={onOpenModal}
-            className="px-4 py-3 bg-[#0A0C14] border border-[#1F1F2E] hover:border-[#00E5FF] text-[#8A8FA3] hover:text-white font-mono text-xs flex items-center gap-2 transition-all"
+            className="px-4 py-3 bg-[var(--surface-2)] border border-[var(--line)] hover:border-[var(--accent-sec)] text-[var(--fg-2)] hover:text-[var(--fg)] type-telemetry-tag flex items-center gap-2 transition-colors cursor-pointer"
             title="Open Fullscreen Viewer"
           >
             <Maximize2 size={15} />
@@ -144,27 +150,28 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
       </div>
 
       {/* DYNAMIC SCENE TAB STRIP */}
-      <div className={`grid ${gridColsClass} gap-1.5 mb-6 bg-[#05050A] p-2 border border-[#1F1F2E]`}>
+      <div className={`grid ${gridColsClass} gap-1.5 mb-6 bg-[var(--bg)] p-2 border border-[var(--line)]`}>
         {scenes.map((scene, idx) => {
           const isActive = safeIdx === idx;
           return (
             <button
               key={scene.id}
+              type="button"
               onClick={() => setActiveIdx(idx)}
-              className={`p-2 text-left font-mono text-xs transition-all relative ${
+              className={`p-2 text-left font-mono text-xs transition-all relative cursor-pointer ${
                 isActive
-                  ? 'bg-[#031E2B] text-white border font-bold shadow-cyan-glow'
-                  : 'bg-[#0A0C14] text-[#8A8FA3] hover:text-white border border-[#1F1F2E]'
+                  ? 'bg-[var(--surface-2)] text-[var(--fg)] border font-bold'
+                  : 'bg-[var(--surface)] text-[var(--fg-3)] hover:text-[var(--fg)] border border-[var(--line)]'
               }`}
               style={isActive ? { borderColor: `${themeColor}99`, color: themeColor } : undefined}
             >
               <div className="flex items-center justify-between text-[9px] opacity-80 mb-0.5">
                 <span>{scene.id}</span>
-                <span className="text-[8px] px-1 bg-[#05050A] border border-[#1F1F2E] text-slate-400">
+                <span className="text-[8px] px-1 bg-[var(--bg)] border border-[var(--line)] text-[var(--fg-2)]">
                   {scene.tabLabel}
                 </span>
               </div>
-              <div className="truncate font-sans font-semibold text-[11px] leading-tight text-white">
+              <div className="truncate font-display font-semibold text-[11px] leading-tight text-[var(--fg)]">
                 {scene.title[currentLang]}
               </div>
               {isActive && (
@@ -179,24 +186,24 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
       </div>
 
       {/* MAIN INTERACTIVE FRAME: 2-COLUMN CAD VIEWER */}
-      <div className="bg-[#0A0C14] border-2 border-[#1F1F2E] p-4 sm:p-8 relative">
+      <div className="bg-[var(--surface)] border border-[var(--line)] p-4 sm:p-8 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT COLUMN: VISUAL PLATE MONITOR */}
           <div className="lg:col-span-7 flex flex-col space-y-3">
-            <div className="aspect-video bg-[#05050A] border-2 border-[#1F1F2E] flex flex-col items-center justify-center p-3 relative overflow-hidden group">
+            <div className="aspect-video bg-[var(--bg)] border-2 border-[var(--line)] flex flex-col items-center justify-center p-3 relative overflow-hidden group">
               {/* Top CAD Plate Header */}
-              <div className="absolute top-2 left-2 z-10 flex items-center gap-2 text-[10px] font-mono text-[#00E5FF] bg-[#05050A]/90 px-2.5 py-1 border border-[#00E5FF]/30">
-                <span className="w-1.5 h-1.5 bg-[#00E5FF] animate-pulse" />
+              <div className="absolute top-2 left-2 z-10 flex items-center gap-2 text-[10px] font-mono text-[var(--accent-sec)] bg-[var(--bg)]/90 px-2.5 py-1 border border-[var(--accent-sec)]/30">
+                <span className="w-1.5 h-1.5 bg-[var(--accent-sec)] animate-pulse" />
                 <span>RAW SKETCH PLATE // {activeScene.id}</span>
               </div>
 
-              <div className="absolute top-2 right-2 z-10 text-[10px] font-mono text-[#8A8FA3] bg-[#05050A]/90 px-2 py-1 border border-[#1F1F2E]">
+              <div className="absolute top-2 right-2 z-10 text-[10px] font-mono text-[var(--fg-3)] bg-[var(--bg)]/90 px-2 py-1 border border-[var(--line)]">
                 {activeScene.timecode}
               </div>
 
               {/* Storyboard Visual Plate Image */}
               {imgError ? (
-                <div className="flex flex-col items-center justify-center text-slate-500 gap-2 p-6 text-center">
+                <div className="flex flex-col items-center justify-center text-[var(--fg-3)] gap-2 p-6 text-center">
                   <ImageOff size={32} className="opacity-60" />
                   <span className="font-mono text-xs">
                     PLATE_MISSING: {activeScene.plateImageUrl}
@@ -212,32 +219,34 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
               )}
 
               {/* Bottom CAD Overlay */}
-              <div className="absolute bottom-2 left-2 z-10 text-[9px] font-mono text-emerald-400 bg-[#05050A]/90 px-2 py-0.5 border border-emerald-500/30">
+              <div className="absolute bottom-2 left-2 z-10 text-[9px] font-mono text-emerald-400 bg-[var(--bg)]/90 px-2 py-0.5 border border-emerald-500/30">
                 {activeScene.ratioTag || 'RATIO: 16:9 WIDESCREEN'}
               </div>
 
-              <div className="absolute bottom-2 right-2 z-10 text-[9px] font-mono text-[#8A8FA3] bg-[#05050A]/90 px-2 py-0.5 border border-[#1F1F2E]">
+              <div className="absolute bottom-2 right-2 z-10 text-[9px] font-mono text-[var(--fg-3)] bg-[var(--bg)]/90 px-2 py-0.5 border border-[var(--line)]">
                 SOURCE: {activeScene.sourceTag || 'AUTO-VIDEO-ENGINE / ANIMATIC'}
               </div>
             </div>
 
             {/* Navigation Switchers Below Plate */}
-            <div className="flex items-center justify-between text-xs font-mono text-[#8A8FA3] pt-1">
+            <div className="flex items-center justify-between text-xs font-mono text-[var(--fg-3)] pt-1">
               <button
+                type="button"
                 onClick={handlePrev}
-                className="px-3 py-1.5 bg-[#05050A] border border-[#1F1F2E] hover:border-[#00E5FF] hover:text-white flex items-center gap-1 transition-all"
+                className="px-3 py-1.5 bg-[var(--bg)] border border-[var(--line)] hover:border-[var(--accent-sec)] hover:text-[var(--fg)] flex items-center gap-1 transition-all cursor-pointer"
               >
                 <ChevronLeft size={14} />
                 <span>{labels.prev}</span>
               </button>
 
-              <span className="text-[11px] text-slate-400">
+              <span className="text-[11px] text-[var(--fg-2)]">
                 {labels.plateOf(safeIdx + 1, scenes.length)}
               </span>
 
               <button
+                type="button"
                 onClick={handleNext}
-                className="px-3 py-1.5 bg-[#05050A] border border-[#1F1F2E] hover:border-[#00E5FF] hover:text-white flex items-center gap-1 transition-all"
+                className="px-3 py-1.5 bg-[var(--bg)] border border-[var(--line)] hover:border-[var(--accent-sec)] hover:text-[var(--fg)] flex items-center gap-1 transition-all cursor-pointer"
               >
                 <span>{labels.next}</span>
                 <ChevronRight size={14} />
@@ -250,7 +259,7 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
             <div>
               {/* Scene Tag & Frame Timeline */}
               <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="px-2 py-0.5 bg-[#5322FF] text-white font-mono text-[10px] font-bold">
+                <span className="px-2 py-0.5 bg-[var(--accent)] text-[var(--fg)] font-mono text-[10px] font-bold">
                   {activeScene.phaseTag[currentLang]}
                 </span>
                 <span className="text-xs font-mono text-emerald-400 font-bold">
@@ -258,59 +267,59 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
                 </span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-sans font-black text-white mb-3 tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-display font-bold text-[var(--fg)] mb-3 tracking-tight">
                 {activeScene.title[currentLang]}
               </h3>
 
               {/* NARRATION BOX (Voiceover VN & KR) */}
-              <div className="bg-[#05050A] border border-[#00E5FF]/40 p-3.5 mb-3 space-y-2 relative">
-                <div className="text-[10px] font-mono font-bold text-[#00E5FF] flex items-center gap-1.5">
+              <div className="bg-[var(--bg)] border border-[var(--accent-sec)]/40 p-3.5 mb-3 space-y-2 relative">
+                <div className="text-[10px] font-mono font-bold text-[var(--accent-sec)] flex items-center gap-1.5">
                   <span>{labels.voiceover}</span>
                 </div>
                 {activeScene.voiceover.vn && (
-                  <p className="text-xs font-sans text-white italic leading-relaxed">
+                  <p className="text-[14px] font-korean text-[var(--fg)]/90 italic leading-[1.6]">
                     VN: &ldquo;{activeScene.voiceover.vn}&rdquo;
                   </p>
                 )}
                 {activeScene.voiceover.kr && (
-                  <p className="text-xs font-sans text-emerald-300 font-medium leading-relaxed">
+                  <p className="text-[14px] font-korean text-emerald-300 font-medium leading-[1.6]">
                     KR: &ldquo;{activeScene.voiceover.kr}&rdquo;
                   </p>
                 )}
                 {activeScene.voiceover.en && !activeScene.voiceover.vn && (
-                  <p className="text-xs font-sans text-white italic leading-relaxed">
+                  <p className="text-[14px] font-korean text-[var(--fg)]/90 italic leading-[1.6]">
                     EN: &ldquo;{activeScene.voiceover.en}&rdquo;
                   </p>
                 )}
               </div>
 
               {/* VISUAL BLUEPRINT & ACTING */}
-              <div className="space-y-3 font-mono text-xs">
-                <div className="bg-[#05050A] border border-[#1F1F2E] p-3">
-                  <span className="text-[#00E5FF] block text-[10px] font-bold mb-1">
+              <div className="space-y-3">
+                <div className="bg-[var(--bg)] border border-[var(--line)] p-3">
+                  <span className="text-[var(--accent-sec)] block type-telemetry-tag font-bold mb-1">
                     {labels.visual}
                   </span>
-                  <span className="font-sans text-xs text-slate-300 leading-relaxed block">
+                  <span className="font-korean text-[14px] text-[var(--fg-2)] leading-[1.6] block">
                     {activeScene.visualActing[currentLang]}
                   </span>
                 </div>
 
                 {/* MATHEMATICAL MOTION SPEC */}
-                <div className="bg-[#05050A] border border-[#1F1F2E] p-3">
-                  <span className="text-[#10B981] block text-[10px] font-bold mb-1">
+                <div className="bg-[var(--bg)] border border-[var(--line)] p-3">
+                  <span className="text-[#10B981] block type-telemetry-tag font-bold mb-1">
                     {labels.motion}
                   </span>
-                  <span className="font-mono text-[11px] text-cyan-200 leading-relaxed block">
+                  <span className="font-korean text-[14px] text-[var(--fg-2)] leading-[1.6] block">
                     {activeScene.motionSpecs[currentLang]}
                   </span>
                 </div>
 
                 {/* AUDIO CUE */}
-                <div className="bg-[#05050A] border border-[#1F1F2E] p-3">
-                  <span className="text-[#5322FF] block text-[10px] font-bold mb-1">
+                <div className="bg-[var(--bg)] border border-[var(--line)] p-3">
+                  <span className="text-[var(--accent)] block type-telemetry-tag font-bold mb-1">
                     {labels.audio}
                   </span>
-                  <span className="font-sans text-xs text-slate-300 leading-relaxed block">
+                  <span className="font-korean text-[14px] text-[var(--fg-2)] leading-[1.6] block">
                     {activeScene.audioSfxCue[currentLang]}
                   </span>
                 </div>
@@ -318,8 +327,8 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
             </div>
 
             {/* BOTTOM CAD SPECS & CTA */}
-            <div className="pt-3 border-t border-[#1F1F2E] flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono">
-              <span className="text-[#8A8FA3]">
+            <div className="pt-3 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono">
+              <span className="text-[var(--fg-3)]">
                 {activeScene.depthPerspective?.[currentLang] || 'LAYER: REMOTION COMPOSITE'}
               </span>
 
@@ -327,7 +336,7 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
                 <a
                   href={pdfUrl}
                   download={pdfFileName}
-                  className="text-[#00E5FF] hover:underline font-bold flex items-center gap-1"
+                  className="text-[var(--accent-sec)] hover:underline font-bold flex items-center gap-1"
                 >
                   <span>{labels.pdfBottom}</span>
                   <Download size={13} />
@@ -337,6 +346,6 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };

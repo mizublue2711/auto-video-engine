@@ -1,13 +1,19 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Copy, Check, ExternalLink, Globe, Github, Linkedin, Camera } from 'lucide-react';
+import { Mail, Phone, MapPin, Copy, Check, ExternalLink, Globe, Github, Linkedin, Camera, ArrowUp } from 'lucide-react';
 import { Language } from '../../i18n/showcaseDict';
+import { EditorialMixText } from '../../sub_assemblies/motion/EditorialMixText';
 
 interface ContactTransmissionProps {
   currentLang: Language;
+  onScrollToLobby?: () => void;
 }
 
-export const ContactTransmission: React.FC<ContactTransmissionProps> = ({ currentLang }) => {
+export const ContactTransmission: React.FC<ContactTransmissionProps> = ({
+  currentLang,
+  onScrollToLobby,
+}) => {
   const [copied, setCopied] = useState(false);
+  const editorialLang = currentLang === 'kr' ? 'ko' : currentLang;
 
   const copyEmail = () => {
     navigator.clipboard.writeText('mizu2711@gmail.com');
@@ -18,7 +24,7 @@ export const ContactTransmission: React.FC<ContactTransmissionProps> = ({ curren
   const labels = {
     en: {
       tag: '05 // TELEMETRY TRANSMISSION',
-      title: 'CONNECT & TRANSMIT',
+      title: 'CONNECT & *transmit*',
       desc: 'Direct communication line for enterprise consulting, spatial engineering, and Video-as-Code automation.',
       emailLabel: 'PRIMARY EMAIL',
       phoneLabel: 'SECURE TELEPHONE',
@@ -28,7 +34,7 @@ export const ContactTransmission: React.FC<ContactTransmissionProps> = ({ curren
     },
     kr: {
       tag: '05 // 텔레메트리 전송 & 협업',
-      title: '프로젝트 문의 & 협업 채널',
+      title: '프로젝트 문의 & *협업 채널*',
       desc: '엔터프라이즈 컨설팅, 3D 모션 그래픽 및 비디오 애즈 코드 자동화 시스템 구축 문의.',
       emailLabel: '공식 이메일',
       phoneLabel: '비즈니스 연락처',
@@ -38,7 +44,7 @@ export const ContactTransmission: React.FC<ContactTransmissionProps> = ({ curren
     },
     vi: {
       tag: '05 // TRUYỀN TÍN HIỆU & KẾT NỐI',
-      title: 'KẾT NỐI TRỰC TIẾP & HỢP TÁC',
+      title: 'KẾT NỐI *trực tiếp & hợp tác*',
       desc: 'Kênh liên lạc trực tiếp cho tư vấn giải pháp doanh nghiệp, kỹ thuật motion và tự động hóa Video-as-Code.',
       emailLabel: 'EMAIL CHÍNH THỨC',
       phoneLabel: 'ĐIỆN THOẠI TRỰC TIẾP',
@@ -87,143 +93,164 @@ export const ContactTransmission: React.FC<ContactTransmissionProps> = ({ curren
   ];
 
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto brutalist-strict">
+    <div id="contact" className="py-12 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto brutalist-strict">
       {/* SECTION HEADER */}
-      <div className="mb-14 text-center md:text-left border-b border-[#1F1F2E] pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div className="mb-10 text-center md:text-left border-b border-[var(--line)] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#00E5FF] px-2.5 py-1 bg-[#031E2B] border border-[#00E5FF]/40 mb-3">
-            <span className="w-1.5 h-1.5 bg-[#00E5FF]" />
+          <div className="inline-flex items-center gap-2 type-telemetry-tag text-[var(--fg-2)] px-2.5 py-1 bg-[var(--surface-2)] border border-[var(--line)] mb-3">
+            <span className="w-1.5 h-1.5 bg-[var(--accent)] ac-rec-dot" />
             <span>{labels.tag}</span>
           </div>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-sans font-black text-white tracking-tight uppercase">
-            {labels.title}
-          </h2>
-          <p className="text-sm md:text-base text-[#8A8FA3] mt-2 max-w-2xl font-sans">
+          <EditorialMixText
+            as="h2"
+            lang={editorialLang}
+            className="type-section-display text-[var(--fg)] uppercase"
+            text={labels.title}
+          />
+          <p className="text-sm md:text-base text-[var(--fg-2)] mt-2 max-w-2xl font-korean leading-[1.6]">
             {labels.desc}
           </p>
         </div>
 
-        <div className="hidden md:flex items-center gap-2 font-mono text-xs text-[#10B981]">
-          <span>[ ⏣ TRANSMISSION_READY • LAT 10.82°N // LNG 106.63°E ]</span>
+        <div className="flex flex-wrap items-center justify-center md:justify-end gap-3">
+          <div className="hidden md:flex items-center gap-2 type-telemetry-tag text-[var(--fg-3)]">
+            <span>[ TRANSMISSION_READY • LAT 10.82°N // LNG 106.63°E ]</span>
+          </div>
+          {onScrollToLobby && (
+            <button
+              type="button"
+              onClick={onScrollToLobby}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--surface-2)] border border-[var(--line)] hover:border-[var(--accent)] type-telemetry-tag text-[var(--fg)] transition-colors cursor-pointer"
+            >
+              <ArrowUp size={13} />
+              <span>BACK TO LOBBY</span>
+            </button>
+          )}
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* LEFT: TERMINAL CONTACT BOX */}
-        <div className="lg:col-span-7 bg-[#0A0C14] border-2 border-[#00E5FF]/60 p-6 sm:p-8 relative shadow-cyan-glow">
-          <div className="flex items-center justify-between border-b border-[#1F1F2E] pb-4 mb-6 text-xs font-mono">
-            <span className="text-[#00E5FF] font-bold">NODE: THUY VU // MIZU2711</span>
-            <span className="text-[#10B981] flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 bg-[#10B981] animate-ping" />
+        {/* LEFT: MONOCHROME CONTACT NODE (ZERO HEAVY NEON GLOW) */}
+        <div
+          style={{
+            boxShadow: '0 20px 54px -20px var(--project-ambient)',
+          }}
+          className="lg:col-span-7 bg-[var(--surface-2)] border border-[var(--line)] p-6 sm:p-8 relative"
+        >
+          <div className="flex items-center justify-between border-b border-[var(--line)] pb-4 mb-6 type-telemetry-tag">
+            <span className="text-[var(--fg)] font-semibold">NODE: THUY VU // MIZU2711</span>
+            <span className="text-[var(--accent-sec)] flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 bg-[var(--accent-sec)] ac-rec-dot" />
               <span>ONLINE</span>
             </span>
           </div>
 
-          <div className="space-y-6">
+          <div className="divide-y divide-[var(--line)]">
             {/* Primary Email */}
-            <div className="bg-[#05050A] border border-[#1F1F2E] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="py-5 first:pt-0 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <div className="text-[10px] font-mono text-[#8A8FA3] uppercase flex items-center gap-1.5 mb-1">
-                  <Mail size={12} className="text-[#00E5FF]" />
+                <div className="type-telemetry-tag text-[var(--fg-3)] flex items-center gap-1.5 mb-1">
+                  <Mail size={12} className="text-[var(--accent)]" />
                   <span>{labels.emailLabel}</span>
                 </div>
                 <a
                   href="mailto:mizu2711@gmail.com"
-                  className="font-mono text-base sm:text-lg text-white font-bold hover:text-[#00E5FF] transition-colors"
+                  className="font-mono text-base sm:text-lg text-[var(--fg)] font-semibold hover:text-[var(--accent-sec)] transition-colors whitespace-nowrap"
                 >
                   mizu2711@gmail.com
                 </a>
               </div>
 
               <button
+                type="button"
                 onClick={copyEmail}
-                className="px-3 py-1.5 bg-[#031E2B] border border-[#00E5FF]/60 hover:bg-[#00E5FF] text-[#00E5FF] hover:text-[#05050A] font-mono text-xs font-bold flex items-center justify-center gap-1.5 transition-all self-start sm:self-center"
+                className="px-3.5 py-2 bg-[var(--bg)] border border-[var(--line)] hover:border-[var(--accent)] text-[var(--fg)] type-telemetry-tag flex items-center justify-center gap-1.5 transition-colors self-start sm:self-center cursor-pointer"
               >
-                {copied ? <Check size={14} className="text-[#10B981]" /> : <Copy size={14} />}
+                {copied ? <Check size={13} className="text-[var(--accent-sec)]" /> : <Copy size={13} />}
                 <span>{labels.copyBtn}</span>
               </button>
             </div>
 
             {/* Telephone */}
-            <div className="bg-[#05050A] border border-[#1F1F2E] p-4 flex items-center justify-between">
+            <div className="py-5 flex items-center justify-between">
               <div>
-                <div className="text-[10px] font-mono text-[#8A8FA3] uppercase flex items-center gap-1.5 mb-1">
-                  <Phone size={12} className="text-[#10B981]" />
+                <div className="type-telemetry-tag text-[var(--fg-3)] flex items-center gap-1.5 mb-1">
+                  <Phone size={12} className="text-[var(--accent-sec)]" />
                   <span>{labels.phoneLabel}</span>
                 </div>
                 <a
                   href="tel:+84979203507"
-                  className="font-mono text-base text-white font-bold hover:text-[#10B981] transition-colors"
+                  className="font-mono text-base text-[var(--fg)] font-semibold hover:text-[var(--accent-sec)] transition-colors"
                 >
                   +84 979 203 507
                 </a>
               </div>
-              <span className="text-[10px] font-mono text-[#10B981] bg-[#0A1A14] border border-[#10B981]/30 px-2 py-0.5">
+              <span className="type-telemetry-tag text-[var(--fg-3)] border border-[var(--line)] px-2 py-0.5">
                 SECURE LINE
               </span>
             </div>
 
             {/* Base of Operations */}
-            <div className="bg-[#05050A] border border-[#1F1F2E] p-4 flex items-center justify-between">
+            <div className="py-5 last:pb-0 flex items-center justify-between">
               <div>
-                <div className="text-[10px] font-mono text-[#8A8FA3] uppercase flex items-center gap-1.5 mb-1">
-                  <MapPin size={12} className="text-[#5322FF]" />
+                <div className="type-telemetry-tag text-[var(--fg-3)] flex items-center gap-1.5 mb-1">
+                  <MapPin size={12} className="text-[var(--accent)]" />
                   <span>{labels.locationLabel}</span>
                 </div>
-                <div className="font-mono text-sm text-slate-300">
+                <div className="font-korean text-[14px] text-[var(--fg-2)]">
                   Ho Chi Minh City, Vietnam (Global Remote)
                 </div>
               </div>
-              <span className="text-[10px] font-mono text-[#8A8FA3]">
+              <span className="type-telemetry-tag text-[var(--fg-3)]">
                 UTC+7 // GLOBAL
               </span>
             </div>
           </div>
         </div>
 
-        {/* RIGHT: VERIFIED EXTERNAL CHANNELS */}
-        <div className="lg:col-span-5 flex flex-col justify-between space-y-3">
-          <div className="text-xs font-mono text-[#8A8FA3] uppercase mb-1">
+        {/* RIGHT: VERIFIED EXTERNAL CHANNELS (HAIRLINE DIVIDED) */}
+        <div className="lg:col-span-5 flex flex-col justify-between">
+          <div className="type-telemetry-tag text-[var(--fg-3)] mb-3">
             {labels.channelsTitle}
           </div>
 
-          {channels.map((ch) => {
-            const Icon = ch.icon;
-            return (
-              <a
-                key={ch.name}
-                href={ch.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-[#0A0C14] border border-[#1F1F2E] hover:border-[#00E5FF] p-3.5 flex items-center justify-between group transition-all"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-[#05050A] border border-[#1F1F2E] text-slate-400 group-hover:text-[#00E5FF] group-hover:border-[#00E5FF] transition-all">
-                    <Icon size={16} strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <div className="font-sans font-bold text-sm text-white group-hover:text-[#00E5FF] transition-colors">
-                      {ch.name}
+          <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
+            {channels.map((ch) => {
+              const Icon = ch.icon;
+              return (
+                <a
+                  key={ch.name}
+                  href={ch.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="py-4 flex items-center justify-between group transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <Icon size={16} strokeWidth={1.5} className="text-[var(--fg-3)] group-hover:text-[var(--accent-sec)] transition-colors" />
+                    <div>
+                      <div className="font-display font-semibold text-sm text-[var(--fg)] group-hover:text-[var(--accent-sec)] transition-colors">
+                        {ch.name}
+                      </div>
+                      <div className="type-telemetry-tag text-[10px] text-[var(--fg-3)] truncate max-w-[200px]">
+                        {ch.url.replace('https://', '')}
+                      </div>
                     </div>
-                    <div className="text-[10px] font-mono text-[#8A8FA3] truncate max-w-[200px]">
-                      {ch.url.replace('https://', '')}
-                    </div>
                   </div>
-                </div>
 
-                <div className="flex items-center gap-2">
-                  <span className="text-[9px] font-mono font-bold px-2 py-0.5 bg-[#05050A] border border-[#1F1F2E] text-[#8A8FA3] group-hover:text-[#00E5FF] group-hover:border-[#00E5FF]/40 transition-all">
-                    {ch.tag}
-                  </span>
-                  <span className="text-[#00E5FF] opacity-0 group-hover:opacity-100 transition-opacity">
-                    ↗
-                  </span>
-                </div>
-              </a>
-            );
-          })}
+                  <div className="flex items-center gap-2">
+                    <span className="type-telemetry-tag text-[10px] px-2 py-0.5 border border-[var(--line)] text-[var(--fg-3)] group-hover:border-[var(--accent)] group-hover:text-[var(--fg)] transition-colors">
+                      {ch.tag}
+                    </span>
+                    <span className="text-[var(--accent-sec)] opacity-0 group-hover:opacity-100 transition-opacity">
+                      ↗
+                    </span>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };

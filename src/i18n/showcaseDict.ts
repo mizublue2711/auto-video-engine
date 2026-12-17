@@ -191,7 +191,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     hero: {
       categoryBadge: '00 // AUTONOMOUS VIDEO-AS-CODE SPEC',
-      headline: 'CRABIT KOREA: THE FUTURE OF VIDEO-AS-CODE',
+      headline: 'CRABIT KOREA: THE *future* OF **video-as-code**',
       subheadline:
         'From a 4-line raw text brief to a commercial, enterprise-grade programmatic video ecosystem running deterministically at 60FPS.',
       badges: {
@@ -221,7 +221,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     pillars: {
       sectionTag: '01 // ARCHITECTURAL INNOVATION',
-      sectionTitle: 'THREE STRATEGIC PILLARS',
+      sectionTitle: 'THREE *strategic* **pillars**',
       sectionDesc:
         'Enterprise value additions engineered to transform fragmented visual sketches into a coherent K-Fintech brand narrative.',
       pillar1: {
@@ -260,7 +260,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     pipeline: {
       sectionTag: '02 // WORKFLOW REVOLUTION',
-      sectionTitle: 'DUAL-TRACK VIDEO-AS-CODE PIPELINE',
+      sectionTitle: 'DUAL-TRACK *video-as-code* **pipeline**',
       sectionDesc:
         'Decoupling cinematic AI imagery from deterministic mathematical motion for instant iteration and infinite scalability.',
       vsTitle: 'LEGACY AFTER EFFECTS VS. VIDEO-AS-CODE',
@@ -299,7 +299,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     telemetrySection: {
       sectionTag: '03 // MATHEMATICAL RIGOR',
-      sectionTitle: 'TELEMETRY & MOTION PHYSICS',
+      sectionTitle: 'TELEMETRY & **motion physics**',
       sectionDesc:
         'Every pixel motion is an analytical equation clamped within strict boundary intervals. Zero arbitrary manual keyframing.',
       curvesTitle: 'Mathematical Easing Curves',
@@ -319,7 +319,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     deliverables: {
       sectionTag: '04 // PRODUCTION ASSETS',
-      sectionTitle: 'DELIVERABLES & RESOURCE HUB',
+      sectionTitle: 'DELIVERABLES & *resource* **hub**',
       sectionDesc:
         'Transparent, production-grade deliverables: inspect the live Remotion storyboard, vector legos, and master commercial video.',
       storyboard: {
@@ -493,7 +493,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     hero: {
       categoryBadge: '00 // 비디오 애즈 코드 자동화 스펙',
-      headline: 'CRABIT KOREA: 비디오 애즈 코드의 미래',
+      headline: 'CRABIT KOREA: **비디오 애즈 코드**의 *미래*',
       subheadline:
         '단 4줄의 텍스트 기획에서 출발하여 60FPS로 결정론적 렌더링되는 엔터프라이즈 비디오 애즈 코드 생태계.',
       badges: {
@@ -523,7 +523,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     pillars: {
       sectionTag: '01 // 전략적 아키텍처 혁신',
-      sectionTitle: '세 가지 핵심 전략적 기여',
+      sectionTitle: '세 가지 핵심 **전략적 기여**',
       sectionDesc:
         '단편적인 아이디어를 토스(Toss)와 카카오뱅크 수준의 완성도 높은 K-핀테크 브랜드 경험으로 격상시킨 3대 기둥.',
       pillar1: {
@@ -562,7 +562,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     pipeline: {
       sectionTag: '02 // 제작 파이프라인 혁신',
-      sectionTitle: '듀얼 트랙 비디오 애즈 코드 파이프라인',
+      sectionTitle: '듀얼 트랙 **비디오 애즈 코드** 파이프라인',
       sectionDesc:
         '시네마틱 AI 비주얼과 수학적으로 완벽한 모션 코드를 분리 결합하여 무한 수정과 즉각적인 렌더링 지원.',
       vsTitle: '전통적 애프터 이펙트 VS. 비디오 애즈 코드',
@@ -601,7 +601,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     telemetrySection: {
       sectionTag: '03 // 수학적 정밀성',
-      sectionTitle: '텔레메트리 & 모션 피직스',
+      sectionTitle: '텔레메트리 & **모션 피직스**',
       sectionDesc:
         '모든 픽셀의 이동은 수학 공식으로 제어되며 명시적인 경계값으로 클램핑됩니다. 감에 의존하는 수동 키프레임 배제.',
       curvesTitle: '수학적 이징 곡선 (Mathematical Curves)',
@@ -621,7 +621,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     deliverables: {
       sectionTag: '04 // 프로젝트 산출물',
-      sectionTitle: '산출물 및 리소스 허브',
+      sectionTitle: '산출물 및 **리소스 허브**',
       sectionDesc:
         '프로덕션 레벨의 투명한 결과물: 프로젝트 실제 시퀀스를 담은 스토리보드 뷰어, 벡터 레고 킷 및 마스터 영상을 확인하세요.',
       storyboard: {
@@ -795,7 +795,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     hero: {
       categoryBadge: '00 // THÔNG SỐ VIDEO-AS-CODE TỰ ĐỘNG HÓA',
-      headline: 'CRABIT KOREA: THE FUTURE OF VIDEO-AS-CODE',
+      headline: 'CRABIT KOREA: THE *future* OF **video-as-code**',
       subheadline:
         'Từ 4 dòng kịch bản sơ sài đến hệ sinh thái Video-as-Code thương mại hoàn chỉnh vận hành chuẩn xác 60FPS.',
       badges: {
@@ -825,7 +825,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     pillars: {
       sectionTag: '01 // ĐỘT PHÁ CHIẾN LƯỢC',
-      sectionTitle: 'BA TRỤ CỘT GIÁ TRỊ CỐT LÕI',
+      sectionTitle: 'BA TRỤ CỘT **giá trị cốt lõi**',
       sectionDesc:
         'Những bổ sung chiến lược giúp chuyển hóa ý tưởng sơ sài thành trải nghiệm thương hiệu chuẩn mực K-Fintech Toss / KakaoBank.',
       pillar1: {
@@ -864,7 +864,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     pipeline: {
       sectionTag: '02 // QUY TRÌNH ĐỘT PHÁ',
-      sectionTitle: 'QUY TRÌNH KÉP: DUAL-TRACK ARCHITECTURE',
+      sectionTitle: 'QUY TRÌNH KÉP: *dual-track* **architecture**',
       sectionDesc:
         'Tách bạch giữa khung cảnh điện ảnh từ AI và chuyển động toán học từ Code, cho phép cập nhật kịch bản tức thì không giới hạn.',
       vsTitle: 'AFTER EFFECTS TRUYỀN THỐNG VS. VIDEO-AS-CODE',
@@ -903,7 +903,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     telemetrySection: {
       sectionTag: '03 // ĐỘ CHÍNH XÁC TOÁN HỌC',
-      sectionTitle: 'TELEMETRY & MOTION PHYSICS',
+      sectionTitle: 'TELEMETRY & **motion physics**',
       sectionDesc:
         'Mọi chuyển động của pixel đều là phương trình giải tích có giới hạn kẹp (clamped bounds). Không sử dụng keyframe thủ công ước lượng.',
       curvesTitle: 'Đường cong Easing Toán học',
@@ -923,7 +923,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     deliverables: {
       sectionTag: '04 // TÀI NGUYÊN SẢN XUẤT',
-      sectionTitle: 'TRUNG TÂM BÀN GIAO TÀI NGUYÊN',
+      sectionTitle: 'TRUNG TÂM **bàn giao tài nguyên**',
       sectionDesc:
         'Toàn bộ sản phẩm bàn giao minh bạch, chuẩn mực sản xuất: mở Storyboard trực quan từ dự án, tải trọn bộ SVG và video master hoàn chỉnh.',
       storyboard: {

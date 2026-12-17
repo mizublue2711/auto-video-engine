@@ -23,7 +23,8 @@ auto-video-engine/
 │   ├── src_data.txt
 │   ├── src_i18n.txt
 │   ├── src_scenes.txt
-│   └── src_schemas.txt
+│   ├── src_schemas.txt
+│   └── src_sub_assemblies.txt
 ├── public
 │   ├── assets
 │   │   ├── aniara
@@ -347,6 +348,7 @@ auto-video-engine/
 ├── scripts
 │   ├── audit-3d-bounds.ts
 │   ├── audit-assets.ts
+│   ├── audit-showcase.ts
 │   ├── generate-manifest.ts
 │   ├── generate-meritz-pdf.js
 │   ├── generate_director_head_component.py
@@ -356,6 +358,7 @@ auto-video-engine/
 │   ├── generate_storyboard_pdf.py
 │   ├── generate_universal_storyboard_pdf.py
 │   ├── onboard-project.ts
+│   ├── probe-showcase.mjs
 │   ├── validate-configs.ts
 │   └── verify_audio_gatekeeper.sh
 ├── site-configs
@@ -584,13 +587,18 @@ auto-video-engine/
 │   │   │   ├── BehindTheSeamsSection.tsx
 │   │   │   ├── BrutalistLogo.tsx
 │   │   │   ├── CharacterCastSection.tsx
+│   │   │   ├── CinemaCylinderLobby.tsx
 │   │   │   ├── ContactTransmission.tsx
 │   │   │   ├── DeliverablesHub.tsx
 │   │   │   ├── DualTrackPipeline.tsx
+│   │   │   ├── EditorialMixText.tsx
+│   │   │   ├── EditorialSloganBreather.tsx
 │   │   │   ├── index.ts
 │   │   │   ├── Navbar.tsx
+│   │   │   ├── NodeConsistencyShowcase.tsx
 │   │   │   ├── ProjectTabs.tsx
 │   │   │   ├── RemotionPlayerFrame.tsx
+│   │   │   ├── SectionHud.tsx
 │   │   │   ├── ShowcaseLandingPage.tsx
 │   │   │   ├── StoryboardBlueprintSection.tsx
 │   │   │   ├── StoryboardFrameModal.tsx
@@ -614,6 +622,13 @@ auto-video-engine/
 │   │   │   ├── CouponTicketCard.tsx
 │   │   │   ├── CrabitAppScreenUI.tsx
 │   │   │   └── VectorIcons.tsx
+│   │   ├── ui-primitives
+│   │   │   ├── BroadcastTimecodeHud.tsx
+│   │   │   ├── FilmGrainOverlay.tsx
+│   │   │   ├── GsapScrollStage.tsx
+│   │   │   ├── index.ts
+│   │   │   ├── ObsidianGlassHudFrame.tsx
+│   │   │   └── RollUpButton.tsx
 │   │   └── registry.ts
 │   ├── core
 │   │   ├── physics
@@ -655,6 +670,23 @@ auto-video-engine/
 │   │   ├── crabitSmartphone3DSchema.ts
 │   │   ├── studyGearConvergenceSchema.ts
 │   │   └── VideoConfigSchema.ts
+│   ├── sub_assemblies
+│   │   └── motion
+│   │       ├── BroadcastTimecodeHud.meta.json
+│   │       ├── BroadcastTimecodeHud.tsx
+│   │       ├── EditorialMixText.meta.json
+│   │       ├── EditorialMixText.tsx
+│   │       ├── GsapScrollStage.meta.json
+│   │       ├── GsapScrollStage.tsx
+│   │       ├── NleProcessSimulator.tsx
+│   │       ├── ObsidianHairlineList.meta.json
+│   │       ├── ObsidianHairlineList.tsx
+│   │       ├── PassageGallery3D.meta.json
+│   │       ├── PassageGallery3D.tsx
+│   │       ├── ProjectHoverDropdown.meta.json
+│   │       ├── ProjectHoverDropdown.tsx
+│   │       ├── SpatialVideoCarousel3D.meta.json
+│   │       └── SpatialVideoCarousel3D.tsx
 │   ├── index.css
 │   ├── index.ts
 │   ├── main.tsx
