@@ -88,3 +88,28 @@ TOKEN & CONTEXT OPTIMIZATION PROTOCOL (MANDATORY)
 - **Atomic Micro-Tasks:** Execute only ONE approved micro-task per turn unless explicitly instructed to batch.
 - **Diff/Patch Over Full Rewrite:** When modifying existing files, output targeted diffs/edits rather than rewriting the entire file.
 - **Fail-Fast Rule:** If a terminal command or test fails twice with the same error, STOP immediately, report the exact error log in <3 lines, and wait for user input instead of entering a retry loop.
+
+---
+
+## 🚀 6. MANDATORY MULTI-REPO HANDOVER STEP (1-COMMAND ZERO-TOUCH CONTRACT)
+
+Any child project repository exporting deliverables to `auto-video-engine` MUST follow the **Zero-Touch Parallel Export Contract**:
+
+1. **Export `handover/showcase.json`:**
+   - Match the `ProjectComprehensive` + `lobbyClips` schema defined in `site-configs/templates/showcase.template.json`.
+   - Use relative handover paths (`master.mp4`, `characters/...`, `storyboard/...`, `behind_the_seams/...`, `downloads/...`).
+2. **Stage Assets in `handover/`:**
+   - `handover/*.mp4` (master video, audio-gated)
+   - `handover/behind_the_seams/**/*.mp4` (B-roll / cylinder clips, uploaded to R2)
+   - `handover/characters/*` (auto-copied to `public/characters/<PascalCaseProjectName>/`)
+   - `handover/storyboard/*` (auto-copied to `public/storyboard/<project-id>/`)
+   - `handover/*.pdf` / `*.zip` (auto-copied to `public/downloads/<project-id>/`)
+3. **Run 1-Command Onboarding:**
+   ```bash
+   npm run onboard:project -- <source-dir> <project-id> [--force] [--clean] [--folder=<PascalCaseName>] [--skip-r2] [--branch[=<name>]]
+   ```
+   - Automatically uploads MP4s to Cloudflare R2, rewrites `handover/showcase.json` into `src/data/projects/<project-id>.ts` with `createdAt` (placing it at **Tab 1 / Lobby Slot 1**), registers it in `src/data/projects/index.ts`, auto-generates the Storyboard PDF via `npm run build:pdf:project` if no `.pdf` was provided in `handover/`, and runs `validate:configs`, `qa:showcase`, `type-check`, `build:showcase`, `generate_repo_tree.py`, and `STATE.json` update.
+
+### 6.1 Sole Authorized Storyboard PDF Generator (STRICT LOCK)
+- **`scripts/generate_universal_storyboard_pdf.py`** (invoked via `npm run build:pdf:project -- <project-id>`) is the **sole authorized Storyboard PDF generator** in this repository.
+- **FORBIDDEN:** Never create per-project PDF scripts (e.g., `generate_<project>_pdf.py` or `generate-<project>-pdf.js`), never duplicate PDF generation logic, and never restore or invoke legacy scripts from `scripts/_legacy/`.

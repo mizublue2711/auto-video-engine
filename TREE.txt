@@ -12,11 +12,13 @@ auto-video-engine/
 │   ├── root.txt
 │   ├── schemas.txt
 │   ├── scripts.txt
+│   ├── scripts__legacy.txt
 │   ├── site-configs_aniara.txt
 │   ├── site-configs_chai-communication.txt
 │   ├── site-configs_crabit-korea.txt
 │   ├── site-configs_puffy.txt
 │   ├── site-configs_templates.txt
+│   ├── site-configs_wemade-anipang3.txt
 │   ├── src.txt
 │   ├── src_components.txt
 │   ├── src_core.txt
@@ -137,31 +139,40 @@ auto-video-engine/
 │   │   │   ├── char_director_master.svg
 │   │   │   ├── char_student.svg
 │   │   │   └── mascot_crabit_carat_crystal.svg
-│   │   └── puffy
+│   │   ├── puffy
+│   │   │   ├── behind_the_seams
+│   │   │   │   ├── qa_sheets
+│   │   │   │   │   ├── audit_frame_first_1920x300.png
+│   │   │   │   │   ├── audit_frame_last_1920x300.png
+│   │   │   │   │   ├── test_dock_01_bare_mattress_no_runner.png
+│   │   │   │   │   ├── test_dock_02_standard_runner_2pillows.png
+│   │   │   │   │   ├── test_dock_03_luxury_4pillows.png
+│   │   │   │   │   ├── test_dock_04_ui_hud_expanded.png
+│   │   │   │   │   ├── test_dock_runner_OFF.png
+│   │   │   │   │   └── test_dock_runner_ON_default.png
+│   │   │   │   └── weave_media
+│   │   │   ├── badge_ad-best-cooling-2026_vector.svg
+│   │   │   ├── badge_ad-best-hybrid-2025_vector.svg
+│   │   │   ├── badge_cnn-best-firm-2025_vector.svg
+│   │   │   ├── badge_cnn-side-sleepers-2025_vector.svg
+│   │   │   ├── badge_consumer-mattress-cooling-2027_vector.svg
+│   │   │   ├── badge_consumer-mattress-luxury-2027_vector.svg
+│   │   │   ├── badge_mattress-rank-back-pain-2027_vector.svg
+│   │   │   ├── badge_mattress-rank-luxury-2027_vector.svg
+│   │   │   ├── badge_theroundup-eco-mattress-2026_vector.svg
+│   │   │   ├── puffy_cloud_logo.svg
+│   │   │   ├── puffy_cloud_vector.svg
+│   │   │   ├── Puffy_Logo_0.svg
+│   │   │   └── Puffy_Logo_3.svg
+│   │   └── wemade-anipang3
 │   │       ├── behind_the_seams
-│   │       │   ├── qa_sheets
-│   │       │   │   ├── audit_frame_first_1920x300.png
-│   │       │   │   ├── audit_frame_last_1920x300.png
-│   │       │   │   ├── test_dock_01_bare_mattress_no_runner.png
-│   │       │   │   ├── test_dock_02_standard_runner_2pillows.png
-│   │       │   │   ├── test_dock_03_luxury_4pillows.png
-│   │       │   │   ├── test_dock_04_ui_hud_expanded.png
-│   │       │   │   ├── test_dock_runner_OFF.png
-│   │       │   │   └── test_dock_runner_ON_default.png
-│   │       │   └── weave_media
-│   │       ├── badge_ad-best-cooling-2026_vector.svg
-│   │       ├── badge_ad-best-hybrid-2025_vector.svg
-│   │       ├── badge_cnn-best-firm-2025_vector.svg
-│   │       ├── badge_cnn-side-sleepers-2025_vector.svg
-│   │       ├── badge_consumer-mattress-cooling-2027_vector.svg
-│   │       ├── badge_consumer-mattress-luxury-2027_vector.svg
-│   │       ├── badge_mattress-rank-back-pain-2027_vector.svg
-│   │       ├── badge_mattress-rank-luxury-2027_vector.svg
-│   │       ├── badge_theroundup-eco-mattress-2026_vector.svg
-│   │       ├── puffy_cloud_logo.svg
-│   │       ├── puffy_cloud_vector.svg
-│   │       ├── Puffy_Logo_0.svg
-│   │       └── Puffy_Logo_3.svg
+│   │       │   └── qa_sheets
+│   │       │       ├── contact_sheet.png
+│   │       │       ├── qa_contact_sheet_safezone.jpg
+│   │       │       └── qa_matchcut_sheet.jpg
+│   │       ├── logo
+│   │       │   └── WemadeAnipang3_logo.png
+│   │       └── wemade_anipang3_pipeline.svg
 │   ├── audio
 │   │   └── sfx
 │   │       ├── app_swoosh_soft.mp3
@@ -206,15 +217,20 @@ auto-video-engine/
 │   │   │   ├── char_director_master.svg
 │   │   │   ├── char_student.svg
 │   │   │   └── mascot_crabit_carat_crystal.svg
-│   │   └── Puffy
-│   │       ├── puffy_bedroom_sanctuary.png
-│   │       ├── puffy_cloud_crest.af
-│   │       ├── puffy_cloud_crest.svg
-│   │       ├── puffy_cloud_mattress.png
-│   │       ├── puffy_lux_mattress.png
-│   │       ├── puffy_macbook_outro.png
-│   │       ├── puffy_royal_mattress.png
-│   │       └── puffy_sheep_flock.png
+│   │   ├── Puffy
+│   │   │   ├── puffy_bedroom_sanctuary.png
+│   │   │   ├── puffy_cloud_crest.af
+│   │   │   ├── puffy_cloud_crest.svg
+│   │   │   ├── puffy_cloud_mattress.png
+│   │   │   ├── puffy_lux_mattress.png
+│   │   │   ├── puffy_macbook_outro.png
+│   │   │   ├── puffy_royal_mattress.png
+│   │   │   └── puffy_sheep_flock.png
+│   │   └── WemadeAnipang3
+│   │       ├── 00_composite_character.png
+│   │       ├── CHAR_Ani_3D_Expressions.png
+│   │       ├── CHAR_Ani_3D_Poses.png
+│   │       └── CHAR_Ani_3D_Turnaround.png
 │   ├── downloads
 │   │   ├── aniara
 │   │   │   ├── aniara_handover_bundle.zip
@@ -236,9 +252,11 @@ auto-video-engine/
 │   │   │   │   └── page_7.svg
 │   │   │   ├── Crabit_Lego_Assets_SVG.zip
 │   │   │   └── Crabit_Storyboard_Master.pdf
-│   │   └── puffy
-│   │       ├── puffy_assets_bundle.zip
-│   │       └── puffy_Storyboard_Master.pdf
+│   │   ├── puffy
+│   │   │   ├── puffy_assets_bundle.zip
+│   │   │   └── puffy_Storyboard_Master.pdf
+│   │   └── wemade-anipang3
+│   │       └── wemade_anipang3_brief.pdf
 │   ├── flow_plates
 │   │   └── ready
 │   │       ├── flow_shot01_struggle.mp4
@@ -307,14 +325,20 @@ auto-video-engine/
 │   │   │   ├── 9.svg
 │   │   │   ├── card_3d.svg
 │   │   │   └── page_7.svg
-│   │   └── puffy
-│   │       ├── plate_01_act01_slam_hook.png
-│   │       ├── plate_02_act01_pipeline_flow.png
-│   │       ├── plate_03_act01_lux_anomaly.png
-│   │       ├── plate_04_act01_wool_meadow.png
-│   │       ├── plate_05_act02_bedroom_sanctuary.png
-│   │       ├── plate_06_act03_mattress_anatomy.png
-│   │       └── plate_07_act04_webapp_outro.png
+│   │   ├── puffy
+│   │   │   ├── plate_01_act01_slam_hook.png
+│   │   │   ├── plate_02_act01_pipeline_flow.png
+│   │   │   ├── plate_03_act01_lux_anomaly.png
+│   │   │   ├── plate_04_act01_wool_meadow.png
+│   │   │   ├── plate_05_act02_bedroom_sanctuary.png
+│   │   │   ├── plate_06_act03_mattress_anatomy.png
+│   │   │   └── plate_07_act04_webapp_outro.png
+│   │   └── wemade-anipang3
+│   │       ├── s01_sunny_sea.jpg
+│   │       ├── s02_whirlpool.jpg
+│   │       ├── s03_underwater.jpg
+│   │       ├── s04_fail_slam.png
+│   │       └── s05_endcard.jpg
 │   ├── storyboard_frames
 │   │   ├── enhanced_frame_1.png
 │   │   ├── enhanced_frame_2.png
@@ -346,16 +370,17 @@ auto-video-engine/
 │   ├── crabitSmartphone3DSchema.json
 │   └── crabitSmartphone3DSchema.ts
 ├── scripts
+│   ├── _legacy
+│   │   ├── generate-meritz-pdf.js
+│   │   ├── generate_meritz_pdf.py
+│   │   └── generate_storyboard_pdf.py
 │   ├── audit-3d-bounds.ts
 │   ├── audit-assets.ts
 │   ├── audit-showcase.ts
 │   ├── generate-manifest.ts
-│   ├── generate-meritz-pdf.js
 │   ├── generate_director_head_component.py
-│   ├── generate_meritz_pdf.py
 │   ├── generate_repo_tree.py
 │   ├── generate_sfx.py
-│   ├── generate_storyboard_pdf.py
 │   ├── generate_universal_storyboard_pdf.py
 │   ├── onboard-project.ts
 │   ├── probe-showcase.mjs
@@ -513,8 +538,11 @@ auto-video-engine/
 │   │   └── config.json
 │   ├── puffy
 │   │   └── config.json
-│   └── templates
-│       └── educational-promo.json
+│   ├── templates
+│   │   ├── educational-promo.json
+│   │   └── showcase.template.json
+│   └── wemade-anipang3
+│       └── config.json
 ├── src
 │   ├── components
 │   │   ├── background
@@ -588,6 +616,7 @@ auto-video-engine/
 │   │   │   ├── BrutalistLogo.tsx
 │   │   │   ├── CharacterCastSection.tsx
 │   │   │   ├── CinemaCylinderLobby.tsx
+│   │   │   ├── ClientLogoMarquee.tsx
 │   │   │   ├── ContactTransmission.tsx
 │   │   │   ├── DeliverablesHub.tsx
 │   │   │   ├── DualTrackPipeline.tsx
@@ -598,6 +627,7 @@ auto-video-engine/
 │   │   │   ├── NodeConsistencyShowcase.tsx
 │   │   │   ├── ProjectTabs.tsx
 │   │   │   ├── RemotionPlayerFrame.tsx
+│   │   │   ├── screeningStageUtils.ts
 │   │   │   ├── SectionHud.tsx
 │   │   │   ├── ShowcaseLandingPage.tsx
 │   │   │   ├── StoryboardBlueprintSection.tsx
@@ -641,7 +671,8 @@ auto-video-engine/
 │   │   │   ├── chai-meritz-2611.ts
 │   │   │   ├── crabit-korea.ts
 │   │   │   ├── index.ts
-│   │   │   └── puffy.ts
+│   │   │   ├── puffy.ts
+│   │   │   └── wemade-anipang3.ts
 │   │   ├── projectsConfig.ts
 │   │   └── types.ts
 │   ├── i18n

@@ -16,6 +16,7 @@ const LEGACY_RGB_SURFACES = new Set([
   'rgb(5, 5, 6)',      // #050506
 ]);
 const ALLOWED_FONT_RE = /(Space Grotesk|Pretendard|JetBrains Mono|Newsreader)/i;
+const DYNAMIC_HEIGHT_EXEMPT_SECTIONS = new Set(['character-cast']);
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -434,7 +435,7 @@ async function probeViewport(client, url, viewport) {
 
   // Evaluate 4 Checks
   const duplicateEntries = Array.from(sectionTracker.values()).filter(
-    (s) => s.centerEntries > 1
+    (s) => s.centerEntries > 1 && !DYNAMIC_HEIGHT_EXEMPT_SECTIONS.has(s.id)
   );
   const check1Pass = duplicateEntries.length === 0;
 

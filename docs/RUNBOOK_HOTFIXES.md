@@ -156,6 +156,16 @@ Whenever a corrective feedback is received, a visual inspection fails, or a new 
 * **4. What is the non-negotiable rule for future tasks (Golden Rule)?**
   - All showcase chapters MUST import `EditorialMixText` exclusively from `sub_assemblies/motion/EditorialMixText`, never mix `#8B6EFF`/`#7A54FF` with `var(--accent)` (`#5322FF`), and pass `qa:showcase` + `probe:showcase` editorial checks (`rgb(83, 34, 255)`, `fontWeight: 300`).
 
+### 🛑 CASE 13: DUPLICATE / PER-PROJECT PDF GENERATOR DRIFT (Updated: 2026-12-18)
+* **1. What was the problem (Visual / Technical Defect)?**
+  - `scripts/` accumulated 4 separate PDF scripts (`generate_storyboard_pdf.py`, `generate-meritz-pdf.js`, `generate-meritz-pdf.py`, and `generate_universal_storyboard_pdf.py`), causing AI agents to pick legacy scripts or invent duplicate per-project PDF generators during handover.
+* **2. How was it resolved (Root Cause & Solution)?**
+  - Archived the 3 legacy PDF scripts into `scripts/_legacy/`, pointed `build:pdf` in `package.json` to `python3 scripts/generate_universal_storyboard_pdf.py`, and wired `scripts/onboard-project.ts` to auto-run `npm run build:pdf:project -- <project-id> --out public/downloads/<project-id>/<project-id>_Storyboard_Master.pdf` and bind `downloads.storyboardPdf` whenever no `.pdf` is provided in `handover/`.
+* **3. What is the key lesson (Key Insight)?**
+  - Leaving legacy or project-specific generators in `scripts/` invites agent drift and fragmented deliverable styling.
+* **4. What is the non-negotiable rule for future tasks (Golden Rule)?**
+  - `scripts/generate_universal_storyboard_pdf.py` (`npm run build:pdf:project -- <project-id>`) is the **sole authorized Storyboard PDF generator**. Creating per-project PDF scripts or invoking `scripts/_legacy/` is strictly forbidden.
+
 
 
 

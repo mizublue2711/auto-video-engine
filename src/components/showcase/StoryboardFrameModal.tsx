@@ -64,7 +64,7 @@ export const StoryboardFrameModal: React.FC<StoryboardFrameModalProps> = ({
       : 'grid-cols-2 sm:grid-cols-5 lg:grid-cols-10';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-6 brutalist-strict">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-6">
       <div className="bg-[var(--surface)] border-2 border-[var(--accent-sec)] w-full max-w-6xl max-h-[94vh] flex flex-col shadow-cyan-glow animate-in fade-in zoom-in duration-150">
         {/* MODAL HEADER */}
         <div className="p-4 sm:p-5 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-3 bg-[var(--bg)]">

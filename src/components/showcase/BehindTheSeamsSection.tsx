@@ -139,10 +139,11 @@ export const BehindTheSeamsSection: React.FC<BehindTheSeamsSectionProps> = ({
   return (
     <div
       id="behind-the-seams"
-      className="py-10 sm:py-12 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto w-full brutalist-strict"
+      className="py-10 sm:py-12 w-full"
     >
       {/* SECTION HEADER + GROUP FILTER PILLS */}
-      <div className="mb-6 sm:mb-8 border-b border-[var(--line)] pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="layout-shell">
+        <div className="mb-6 sm:mb-8 border-b border-[var(--line)] pb-5 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-2 type-telemetry-tag text-[var(--fg-2)] px-2.5 py-1 border border-[var(--line)] bg-[var(--surface-2)] mb-3">
             <Layers size={13} className="text-[var(--accent)]" />
@@ -181,18 +182,20 @@ export const BehindTheSeamsSection: React.FC<BehindTheSeamsSectionProps> = ({
             );
           })}
         </div>
+        </div>
       </div>
 
-      {/* HORIZONTAL FILMSTRIP VIEWPORT */}
-      <div
-        ref={viewportRef}
-        onScroll={handleViewportScroll}
-        className={
-          isScrollDriven
-            ? 'overflow-hidden w-full'
-            : 'overflow-x-auto snap-x snap-mandatory w-full pb-2'
-        }
-      >
+      {/* FULL-BLEED HORIZONTAL FILMSTRIP VIEWPORT */}
+      <div className="w-full overflow-hidden px-4 sm:px-6 lg:px-8">
+        <div
+          ref={viewportRef}
+          onScroll={handleViewportScroll}
+          className={
+            isScrollDriven
+              ? 'overflow-hidden w-full'
+              : 'overflow-x-auto snap-x snap-mandatory w-full pb-2'
+          }
+        >
         <div
           ref={trackRef}
           className="flex flex-nowrap gap-5 will-change-transform"
@@ -250,10 +253,12 @@ export const BehindTheSeamsSection: React.FC<BehindTheSeamsSectionProps> = ({
             );
           })}
         </div>
+        </div>
       </div>
 
       {/* FILMSTRIP PROGRESS HAIRLINE & COUNTER */}
-      <div className="mt-5 pt-4 border-t border-[var(--line)] flex items-center justify-between gap-4">
+      <div className="layout-shell">
+        <div className="mt-5 pt-4 border-t border-[var(--line)] flex items-center justify-between gap-4">
         <div className="flex-1 h-[2px] bg-[var(--line)] relative overflow-hidden">
           <div
             className="absolute inset-y-0 left-0 bg-[var(--accent)]"
@@ -286,6 +291,7 @@ export const BehindTheSeamsSection: React.FC<BehindTheSeamsSectionProps> = ({
               </button>
             </div>
           )}
+        </div>
         </div>
       </div>
     </div>

@@ -37,16 +37,9 @@ export const Navbar: React.FC<NavbarProps> = ({
     vi: { label: 'VI', code: 'VI' },
   };
 
-  // Ordered showcase projects + external Avery item for ProjectHoverDropdown
+  // Ordered showcase projects (newest-first) + external Avery item for ProjectHoverDropdown
   const dropdownItems: ProjectDropdownItem[] = useMemo(() => {
-    const internalOrder = ['aniara', 'puffy', 'crabit-korea', 'chai-meritz-2611'];
-    const orderedProjects = [...SHOWCASE_PROJECTS].sort((a, b) => {
-      const idxA = internalOrder.indexOf(a.id);
-      const idxB = internalOrder.indexOf(b.id);
-      return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
-    });
-
-    const internalItems: ProjectDropdownItem[] = orderedProjects.map((project, index) => ({
+    const internalItems: ProjectDropdownItem[] = SHOWCASE_PROJECTS.map((project, index) => ({
       id: project.id,
       code: String(index + 1).padStart(2, '0'),
       title: project.title,
@@ -130,7 +123,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-[120] h-16 border-b border-white/[0.08] hud-sharp"
+      className="fixed top-0 left-0 right-0 z-[120] h-16 border-b border-white/[0.08]"
       style={{
         backgroundColor: 'rgba(7, 7, 8, 0.78)',
         backdropFilter: 'blur(12px)',

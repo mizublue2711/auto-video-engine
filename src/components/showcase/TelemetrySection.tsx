@@ -206,7 +206,7 @@ export const TelemetrySection: React.FC<TelemetrySectionProps> = ({
   return (
     <div
       id="telemetry"
-      className="py-10 sm:py-12 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto w-full brutalist-strict"
+      className="py-10 sm:py-12 layout-shell"
     >
       {/* SECTION HEADER */}
       <div className="mb-8 border-b border-[var(--line)] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -282,7 +282,7 @@ export const TelemetrySection: React.FC<TelemetrySectionProps> = ({
       </div>
 
       {/* 2. INTERACTIVE V1 VS V2 VERIFICATION TIMELINE (11.28.50 AM STYLE) */}
-      <div className="bg-[var(--surface)] border border-[var(--line)] p-5 sm:p-7 mb-8 relative overflow-hidden">
+      <div className="glass-panel p-5 sm:p-7 mb-8 relative overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-[var(--line)]">
           <div className="flex items-center gap-2.5">
             <ShieldCheck size={16} className="text-[var(--accent)]" />
@@ -416,7 +416,7 @@ export const TelemetrySection: React.FC<TelemetrySectionProps> = ({
       </div>
 
       {/* 3. SCROLL-SYNCED MOTION CURVE GRAPH */}
-      <div className="bg-[var(--surface)] border border-[var(--line)] p-5 sm:p-7">
+      <div className="glass-panel p-5 sm:p-7">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
           <div>
             <h3 className="text-lg sm:text-xl font-display font-bold text-[var(--fg)]">

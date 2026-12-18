@@ -18,12 +18,13 @@ import { TelemetrySection } from './TelemetrySection';
 import { ContactTransmission } from './ContactTransmission';
 import { FilmGrainOverlay } from '../ui-primitives';
 import { Language, showcaseDict } from '../../i18n/showcaseDict';
-import { SHOWCASE_PROJECTS } from '../../data/projects';
+import { DEFAULT_PROJECT_ID, SHOWCASE_PROJECTS } from '../../data/projects';
 import { ProjectComprehensive } from '../../data/types';
 import {
   CinemaCylinderLobby,
   CylinderLobbyItem,
 } from './CinemaCylinderLobby';
+import { ClientLogoMarquee } from './ClientLogoMarquee';
 import { RemotionPlayerFrame } from './RemotionPlayerFrame';
 import { GsapScrollStage } from '../../sub_assemblies/motion/GsapScrollStage';
 import {
@@ -35,9 +36,6 @@ import {
   NleProcessSimulator,
   NleClipItem,
 } from '../../sub_assemblies/motion/NleProcessSimulator';
-
-const DEFAULT_PROJECT_ID = 'aniara';
-const LOBBY_ORDER = ['aniara', 'puffy', 'crabit-korea', 'chai-meritz-2611'];
 
 function pad2(value: number): string {
   return String(Math.max(0, Math.floor(value))).padStart(2, '0');
@@ -59,9 +57,31 @@ function pctToSmpte(pct: number, totalFrames: number, fps: number): string {
   return formatFramesToSmpte((Math.max(0, Math.min(100, pct)) / 100) * totalFrames, fps);
 }
 
+function isVideoMediaUrl(url?: string): boolean {
+  if (!url) return false;
+  const cleanUrl = url.split('?')[0]?.toLowerCase() ?? '';
+  return (
+    cleanUrl.endsWith('.mp4') ||
+    cleanUrl.endsWith('.webm') ||
+    cleanUrl.endsWith('.mov') ||
+    cleanUrl.endsWith('.m4v')
+  );
+}
+
+function isSvgMediaUrl(url?: string): boolean {
+  if (!url) return false;
+  return (url.split('?')[0]?.toLowerCase() ?? '').endsWith('.svg');
+}
+
+function safeEncodeUrl(url?: string): string | undefined {
+  if (!url) return undefined;
+  return encodeURI(url);
+}
+
 export const ShowcaseLandingPage: React.FC = () => {
   const [currentLang, setCurrentLang] = useState<Language>('vi');
   const [isReducedMotion, setIsReducedMotion] = useState(false);
+  const [introProgress, setIntroProgress] = useState(0);
   const [nleProgress, setNleProgress] = useState(0);
   const [nodeProgress, setNodeProgress] = useState(0);
   const [sloganProgress, setSloganProgress] = useState(0.5);
@@ -76,16 +96,10 @@ export const ShowcaseLandingPage: React.FC = () => {
     }
   }, [isReducedMotion]);
 
-  // Order projects with Aniara first for the Cinema Lobby default spotlight
-  const orderedProjects = useMemo(() => {
-    return [...SHOWCASE_PROJECTS].sort((a, b) => {
-      const idxA = LOBBY_ORDER.indexOf(a.id);
-      const idxB = LOBBY_ORDER.indexOf(b.id);
-      return (idxA === -1 ? 99 : idxA) - (idxB === -1 ? 99 : idxB);
-    });
-  }, []);
+  // Use SHOWCASE_PROJECTS directly (newest-first by createdAt)
+  const orderedProjects = SHOWCASE_PROJECTS;
 
-  // Default spotlight: Aniara when no URL hash matches
+  // Default spotlight: URL hash > DEFAULT_PROJECT_ID > newest project
   const getInitialProject = useCallback((): ProjectComprehensive => {
     if (typeof window !== 'undefined') {
       const hash = window.location.hash.replace(/^#/, '').trim();
@@ -94,10 +108,11 @@ export const ShowcaseLandingPage: React.FC = () => {
         if (found) return found;
       }
     }
-    return (
-      orderedProjects.find((p) => p.id === DEFAULT_PROJECT_ID) ??
-      orderedProjects[0]
-    );
+    if (DEFAULT_PROJECT_ID) {
+      const pinned = orderedProjects.find((p) => p.id === DEFAULT_PROJECT_ID);
+      if (pinned) return pinned;
+    }
+    return orderedProjects[0];
   }, [orderedProjects]);
 
   const [activeProject, setActiveProject] =
@@ -133,11 +148,12 @@ export const ShowcaseLandingPage: React.FC = () => {
         activeProject.themeColor
       );
       document.querySelectorAll('video').forEach((video) => {
-        if (!video.dataset.cylinderVideo && !video.paused) {
+        if (!video.dataset.cylinderVideo && !video.dataset.chapterPlayer && !video.paused) {
           video.pause();
         }
       });
     }
+    setIntroProgress(0);
     setNleProgress(0);
     setNodeProgress(0);
     setSloganProgress(0.5);
@@ -211,112 +227,31 @@ export const ShowcaseLandingPage: React.FC = () => {
     }
   }, [refreshScrollTriggers, scrollToElement]);
 
-  // 12 interleaved clips across Aniara, Crabit, Puffy & Chai for the 3:4 CSS 3D Cylinder
+  // Dynamically interleave up to 12 clips across orderedProjects (newest-first) for the 3:4 CSS 3D Cylinder
   const lobbyItems: CylinderLobbyItem[] = useMemo(() => {
-    const r2Base = 'https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev';
-    const aniara = orderedProjects.find((p) => p.id === 'aniara');
-    const crabit = orderedProjects.find((p) => p.id === 'crabit-korea');
-    const puffy = orderedProjects.find((p) => p.id === 'puffy');
-    const chai = orderedProjects.find((p) => p.id === 'chai-meritz-2611');
+    const items: CylinderLobbyItem[] = [];
+    const maxClips = Math.max(
+      0,
+      ...orderedProjects.map((p) => p.lobbyClips?.length ?? 0)
+    );
 
-    return [
-      {
-        id: 'aniara-s01',
-        projectId: 'aniara',
-        title: aniara?.title ?? 'ANIARA — S01 Clay Mantis',
-        tag: '01 // ANIARA • S01',
-        videoUrl: `${r2Base}/aniara/behind_the_seams/weave_media/s01_clay_mantis.mp4`,
-        posterUrl: '/storyboard/aniara/s01_greenhouse_mantis.png',
-      },
-      {
-        id: 'crabit-shot02',
-        projectId: 'crabit-korea',
-        title: crabit?.title ?? 'Crabit Korea — Handover',
-        tag: '02 // CRABIT • SHOT 02',
-        videoUrl: '/flow_plates/ready/flow_shot02_handover.mp4',
-        posterUrl: '/storyboard/Crabit/2.svg',
-      },
-      {
-        id: 'puffy-act01',
-        projectId: 'puffy',
-        title: puffy?.title ?? 'PUFFY® — Act 01 Pipeline',
-        tag: '03 // PUFFY • ACT 01',
-        videoUrl: `${r2Base}/puffy/behind_the_seams/weave_media/act01_pipeline.mp4`,
-        posterUrl: '/storyboard/puffy/plate_02_act01_pipeline_flow.png',
-      },
-      {
-        id: 'chai-cut01',
-        projectId: 'chai-meritz-2611',
-        title: chai?.title ?? 'Chai × Meritz — Cut 01',
-        tag: '04 // CHAI • CUT 01',
-        videoUrl: '/assets/chai/video/cut_01.mp4',
-        posterUrl: '/assets/chai/storyboard/plate_01.png',
-      },
-      {
-        id: 'aniara-s04a2',
-        projectId: 'aniara',
-        title: 'ANIARA — S04A2 Dandelion',
-        tag: '05 // ANIARA • S04A2',
-        videoUrl: `${r2Base}/aniara/behind_the_seams/weave_media/s04a2_loam_dandelion.mp4`,
-        posterUrl: '/storyboard/aniara/s04a_dandelion_pickup.png',
-      },
-      {
-        id: 'crabit-shot04',
-        projectId: 'crabit-korea',
-        title: 'Crabit Korea — Active Study',
-        tag: '06 // CRABIT • SHOT 04',
-        videoUrl: '/flow_plates/ready/flow_shot04_active_study.mp4',
-        posterUrl: '/storyboard/Crabit/4.svg',
-      },
-      {
-        id: 'puffy-act03',
-        projectId: 'puffy',
-        title: 'PUFFY® — Core Explosion',
-        tag: '07 // PUFFY • ACT 03',
-        videoUrl: `${r2Base}/puffy/behind_the_seams/weave_media/act03_clip01_core_explosion_bloom.mp4`,
-        posterUrl: '/storyboard/puffy/plate_06_act03_mattress_anatomy.png',
-      },
-      {
-        id: 'chai-cut02',
-        projectId: 'chai-meritz-2611',
-        title: 'Chai × Meritz — Cut 02',
-        tag: '08 // CHAI • CUT 02',
-        videoUrl: '/assets/chai/video/cut_02.mp4',
-        posterUrl: '/assets/chai/storyboard/plate_02.png',
-      },
-      {
-        id: 'aniara-s05a',
-        projectId: 'aniara',
-        title: 'ANIARA — S05A Wire Cyber',
-        tag: '09 // ANIARA • S05A',
-        videoUrl: `${r2Base}/aniara/behind_the_seams/weave_media/s05a_wire_cyber.mp4`,
-        posterUrl: '/storyboard/aniara/s05a_cera_wire_composite.png',
-      },
-      {
-        id: 'crabit-shot05',
-        projectId: 'crabit-korea',
-        title: 'Crabit Korea — Gate Takeoff',
-        tag: '10 // CRABIT • SHOT 05',
-        videoUrl: '/flow_plates/ready/flow_shot05_gate_takeoff.mp4',
-        posterUrl: '/storyboard/Crabit/5.svg',
-      },
-      {
-        id: 'puffy-act02',
-        projectId: 'puffy',
-        title: 'PUFFY® — Japandi Royal',
-        tag: '11 // PUFFY • ACT 02',
-        videoUrl: `${r2Base}/puffy/behind_the_seams/weave_media/act02_shot08_hero_classic_japandi_royal.mp4`,
-        posterUrl: '/storyboard/puffy/plate_05_act02_bedroom_sanctuary.png',
-      },
-      {
-        id: 'chai-cut05',
-        projectId: 'chai-meritz-2611',
-        title: 'Chai × Meritz — Cut 05',
-        tag: '12 // CHAI • CUT 05',
-        videoUrl: '/assets/chai/video/cut_05.mp4',
-        posterUrl: '/assets/chai/storyboard/plate_05.png',
-      },
-    ];
+    for (let clipIdx = 0; clipIdx < maxClips && items.length < 12; clipIdx++) {
+      for (const project of orderedProjects) {
+        if (items.length >= 12) break;
+        const clip = project.lobbyClips?.[clipIdx];
+        if (!clip) continue;
+        items.push({
+          id: clip.id,
+          projectId: project.id,
+          title: clip.title,
+          tag: clip.tag,
+          videoUrl: clip.videoUrl,
+          posterUrl: clip.posterUrl,
+        });
+      }
+    }
+
+    return items;
   }, [orderedProjects]);
 
   const breatherClips: BreatherPreviewClip[] = useMemo(() => {
@@ -352,6 +287,38 @@ export const ShowcaseLandingPage: React.FC = () => {
     [activeProject.id]
   );
 
+  const scrollToChapter01Intro = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          ScrollTrigger.refresh();
+          const chapterEl = document.getElementById('chapter-01-intro');
+          const pinTrigger = chapterEl
+            ? ScrollTrigger.getAll().find(
+                (st) => st.trigger && chapterEl.contains(st.trigger)
+              )
+            : undefined;
+
+          if (
+            !isReducedMotion &&
+            pinTrigger &&
+            pinTrigger.end > pinTrigger.start
+          ) {
+            const settledY = Math.round(
+              pinTrigger.start + (pinTrigger.end - pinTrigger.start) * 0.06
+            );
+            window.scrollTo({ top: settledY, behavior: 'smooth' });
+          } else {
+            scrollToElement('chapter-01-intro');
+          }
+        });
+      });
+    } else {
+      scrollToElement('chapter-01-intro');
+    }
+  }, [isReducedMotion, scrollToElement]);
+
   // Clicking a cylinder card locks its parent project & enters Chapter 01
   const handleLobbyItemAction = useCallback(
     (item: CylinderLobbyItem) => {
@@ -367,37 +334,21 @@ export const ShowcaseLandingPage: React.FC = () => {
         handleSelectProject(chosen);
       }
 
-      if (typeof window !== 'undefined') {
-        gsap.registerPlugin(ScrollTrigger);
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => {
-            ScrollTrigger.refresh();
-            const chapterEl = document.getElementById('chapter-01-intro');
-            const pinTrigger = chapterEl
-              ? ScrollTrigger.getAll().find(
-                  (st) => st.trigger && chapterEl.contains(st.trigger)
-                )
-              : undefined;
-
-            if (
-              !isReducedMotion &&
-              pinTrigger &&
-              pinTrigger.end > pinTrigger.start
-            ) {
-              const settledY = Math.round(
-                pinTrigger.start + (pinTrigger.end - pinTrigger.start) * 0.78
-              );
-              window.scrollTo({ top: settledY, behavior: 'smooth' });
-            } else {
-              scrollToElement('chapter-01-intro');
-            }
-          });
-        });
-      } else {
-        scrollToElement('chapter-01-intro');
-      }
+      scrollToChapter01Intro();
     },
-    [orderedProjects, handleSelectProject, isReducedMotion, scrollToElement]
+    [orderedProjects, handleSelectProject, scrollToChapter01Intro]
+  );
+
+  // Clicking a partner logo in the bottom marquee activates its project & enters Chapter 01
+  const handleMarqueeSelectProject = useCallback(
+    (projectId: string) => {
+      const chosen = orderedProjects.find((p) => p.id === projectId);
+      if (chosen) {
+        handleSelectProject(chosen);
+      }
+      scrollToChapter01Intro();
+    },
+    [orderedProjects, handleSelectProject, scrollToChapter01Intro]
   );
 
   // Real project SMPTE total duration + multi-clip NLE timeline for Chapter 02
@@ -413,172 +364,241 @@ export const ShowcaseLandingPage: React.FC = () => {
   const projectNleClips: NleClipItem[] = useMemo(() => {
     const totalFrames = Math.max(1, activeProject.video.durationInFrames);
     const fps = Math.max(1, activeProject.video.fps);
-    const blueprintScenes = activeProject.productionBlueprint?.scenes ?? [];
-    const matrixScenes = activeProject.sceneMatrix ?? [];
+    const pipelineCopy = showcaseDict[currentLang].nlePipeline;
+    const scenes = activeProject.productionBlueprint?.scenes ?? [];
+    const fallbackPoster = activeProject.lobbyClips?.[0]?.posterUrl;
 
-    // V1: Story / Scenes across 0% -> 100%
-    const v1Clips: NleClipItem[] =
-      blueprintScenes.length > 0
-        ? blueprintScenes.map((scene, idx) => {
-            const startPct = (idx / blueprintScenes.length) * 100;
-            const endPct = ((idx + 1) / blueprintScenes.length) * 100;
-            const stepNum = pad2(idx + 1);
-            const tags = [
-              scene.ratioTag,
-              scene.sourceTag,
-              scene.phaseTag?.[currentLang],
-            ].filter((t): t is string => Boolean(t));
+    const getPlateUrl = (index: number): string | undefined => {
+      if (scenes.length > 0) {
+        const clampedIdx = Math.max(0, Math.min(scenes.length - 1, index));
+        return safeEncodeUrl(scenes[clampedIdx]?.plateImageUrl);
+      }
+      return safeEncodeUrl(fallbackPoster);
+    };
 
-            return {
-              id: `${activeProject.id}-v1-${scene.id}-${idx}`,
-              trackId: 'V1',
-              stepNumber: stepNum,
-              label: scene.tabLabel || `S${stepNum}`,
-              stepTitle: scene.title[currentLang],
-              description: scene.visualActing[currentLang],
-              startPct,
-              endPct,
-              timecodeIn: pctToSmpte(startPct, totalFrames, fps),
-              timecodeOut: pctToSmpte(endPct, totalFrames, fps),
-              accentColor: activeProject.themeColor,
-              thumbnailUrl: encodeURI(scene.plateImageUrl),
-              mediaUrl: encodeURI(scene.plateImageUrl),
-              tags,
-            };
-          })
-        : matrixScenes.map((cut, idx) => {
-            const startPct = (idx / Math.max(1, matrixScenes.length)) * 100;
-            const endPct = ((idx + 1) / Math.max(1, matrixScenes.length)) * 100;
-            const stepNum = pad2(idx + 1);
-            return {
-              id: `${activeProject.id}-v1-${cut.cutNumber}-${idx}`,
-              trackId: 'V1',
-              stepNumber: stepNum,
-              label: cut.cutNumber,
-              stepTitle: cut.title[currentLang],
-              description: cut.translation[currentLang] || cut.visualPrompt,
-              startPct,
-              endPct,
-              timecodeIn: pctToSmpte(startPct, totalFrames, fps),
-              timecodeOut: pctToSmpte(endPct, totalFrames, fps),
-              accentColor: activeProject.themeColor,
-              tags: [activeProject.aspectRatio, activeProject.architecture.codeTrack.tool],
-            };
-          });
+    const firstPlate = getPlateUrl(0);
+    const secondPlate = getPlateUrl(1);
+    const thirdPlate = getPlateUrl(2);
+    const midPlate = getPlateUrl(Math.floor(scenes.length / 2));
+    const lastPlate = getPlateUrl(scenes.length - 1);
 
-    // V2: B-Roll & AI discrete production beats
-    const v2Labels = [
-      'THREE.JS DEPTH',
-      'WEAVE V2V',
-      'FLOW PLATES',
-      '3D ANATOMY',
+    const seamsGroups = activeProject.behindTheSeams ?? [];
+    const weaveGroup =
+      seamsGroups.find((g) => /weave|ai|clip/i.test(g.folder)) ?? seamsGroups[0];
+    const qaGroup =
+      seamsGroups.find((g) => /qa|sheet|composite/i.test(g.folder)) ?? seamsGroups[1];
+
+    const weaveItem = weaveGroup?.items?.[0];
+    const weaveImageItem = weaveGroup?.items?.find(
+      (item) => item.type !== 'video' && !isVideoMediaUrl(item.src)
+    );
+    const qaImageItem =
+      qaGroup?.items?.find(
+        (item) => item.type !== 'video' && !isVideoMediaUrl(item.src)
+      ) ?? qaGroup?.items?.[0];
+
+    const firstRigUrl = safeEncodeUrl(activeProject.characterCastRigs?.[0]?.svgUrl);
+    const rigCount = activeProject.characterCastRigs?.length ?? 0;
+
+    // Smart Stage-Specific Media & Technical Metadata for V1 (7 stages across 0% -> 100%)
+    const stageAssets: Array<{
+      mediaUrl?: string;
+      thumbnailUrl?: string;
+      tags: string[];
+    }> = [
+      {
+        // 01 Brief & Zod
+        mediaUrl: firstPlate,
+        thumbnailUrl: firstPlate,
+        tags: [
+          activeProject.aspectRatio,
+          activeProject.themeColor.toUpperCase(),
+          'ZOD LOCKED',
+        ],
+      },
+      {
+        // 02 Script & Timing
+        mediaUrl: secondPlate ?? firstPlate,
+        thumbnailUrl: secondPlate ?? firstPlate,
+        tags: [
+          `${fps} FPS`,
+          `${totalFrames}F`,
+          activeProject.telemetry.audioSpec,
+        ],
+      },
+      {
+        // 03 Foundry & Storyboard
+        mediaUrl: firstRigUrl ?? firstPlate,
+        thumbnailUrl: firstRigUrl ?? firstPlate,
+        tags: [
+          rigCount > 0 ? `${rigCount} RIGS` : activeProject.architecture.visualTrack.tool,
+          activeProject.aspectRatio,
+          pipelineCopy.stages[2].phaseTag,
+        ],
+      },
+      {
+        // 04 2-Step Render -> Remotion
+        mediaUrl: safeEncodeUrl(weaveItem?.src) ?? midPlate ?? firstPlate,
+        thumbnailUrl: safeEncodeUrl(weaveImageItem?.src) ?? midPlate ?? firstPlate,
+        tags: [
+          activeProject.architecture.visualTrack.tool,
+          activeProject.architecture.codeTrack.tool,
+          pipelineCopy.stages[3].phaseTag,
+        ],
+      },
+      {
+        // 05 QA Gatekeeper
+        mediaUrl: safeEncodeUrl(qaImageItem?.src) ?? lastPlate ?? firstPlate,
+        thumbnailUrl: safeEncodeUrl(qaImageItem?.src) ?? lastPlate ?? firstPlate,
+        tags: [
+          activeProject.telemetry.audioSpec,
+          `${activeProject.telemetry.linesOfCode} LOC`,
+          pipelineCopy.stages[4].phaseTag,
+        ],
+      },
+      {
+        // 06 Multi-Ratio Variants
+        mediaUrl: thirdPlate ?? lastPlate ?? firstPlate,
+        thumbnailUrl: thirdPlate ?? lastPlate ?? firstPlate,
+        tags: ['9:16', '1:1', '16:9'],
+      },
+      {
+        // 07 R2 & Landing Publish
+        mediaUrl: lastPlate ?? firstPlate,
+        thumbnailUrl: lastPlate ?? firstPlate,
+        tags: ['R2 CDN', 'PDF READY', pipelineCopy.stages[6].phaseTag],
+      },
     ];
-    const v2Windows: Array<[number, number]> = [
-      [2, 24],
-      [27, 49],
-      [52, 74],
-      [77, 98],
-    ];
-    const v2Clips: NleClipItem[] = v2Windows.map(([startPct, endPct], idx) => {
-      const sceneRef = blueprintScenes[Math.min(idx * 2, Math.max(0, blueprintScenes.length - 1))];
-      const label =
-        sceneRef?.sourceTag?.split('+')[0]?.trim() ||
-        v2Labels[idx % v2Labels.length];
+
+    const v1Clips: NleClipItem[] = pipelineCopy.stages.map((stage, idx) => {
+      const startPct = (idx / pipelineCopy.stages.length) * 100;
+      const endPct = ((idx + 1) / pipelineCopy.stages.length) * 100;
+      const assets = stageAssets[idx] ?? { tags: [stage.phaseTag] };
       return {
-        id: `${activeProject.id}-v2-beat-${idx}`,
+        id: `${activeProject.id}-v1-stage-${stage.stepNumber}`,
+        trackId: 'V1',
+        stepNumber: stage.stepNumber,
+        label: stage.label,
+        stepTitle: stage.stepTitle,
+        description: stage.description,
+        startPct,
+        endPct,
+        timecodeIn: pctToSmpte(startPct, totalFrames, fps),
+        timecodeOut: pctToSmpte(endPct, totalFrames, fps),
+        accentColor: activeProject.themeColor,
+        thumbnailUrl: assets.thumbnailUrl,
+        mediaUrl: assets.mediaUrl,
+        tags: assets.tags.slice(0, 3),
+      };
+    });
+
+    // V3: CODE & OVERLAYS
+    const v3Windows: Array<[number, number]> = [
+      [1, 14],
+      [16, 30],
+      [44, 58],
+      [72, 85],
+      [87, 99],
+    ];
+    const v3Clips: NleClipItem[] = pipelineCopy.subTracks.V3.map((copy, idx) => {
+      const [startPct, endPct] = v3Windows[idx];
+      return {
+        id: `${activeProject.id}-v3-eng-${idx}`,
+        trackId: 'V3',
+        stepNumber: pad2(idx + 1),
+        label: copy.label,
+        stepTitle: `${activeProject.architecture.codeTrack.tool} // ${copy.label}`,
+        description: `${copy.roleNote} ${activeProject.architecture.codeTrack.role[currentLang]}`,
+        startPct,
+        endPct,
+        timecodeIn: pctToSmpte(startPct, totalFrames, fps),
+        timecodeOut: pctToSmpte(endPct, totalFrames, fps),
+        accentColor: 'var(--accent-sec)',
+        tags: activeProject.architecture.guardrails.slice(0, 3),
+      };
+    });
+
+    // V2: VISUAL & FOUNDRY
+    const v2Windows: Array<[number, number]> = [
+      [2, 14],
+      [28, 41],
+      [42, 54],
+      [56, 70],
+      [73, 86],
+    ];
+    const v2Clips: NleClipItem[] = pipelineCopy.subTracks.V2.map((copy, idx) => {
+      const [startPct, endPct] = v2Windows[idx];
+      return {
+        id: `${activeProject.id}-v2-eng-${idx}`,
         trackId: 'V2',
         stepNumber: pad2(idx + 1),
-        label,
-        stepTitle: `${activeProject.architecture.visualTrack.tool} // ${label}`,
-        description:
-          sceneRef?.motionSpecs?.[currentLang] ??
-          activeProject.architecture.visualTrack.role[currentLang],
+        label: copy.label,
+        stepTitle: `${activeProject.architecture.visualTrack.tool} // ${copy.label}`,
+        description: `${copy.roleNote} ${activeProject.architecture.visualTrack.role[currentLang]}`,
         startPct,
         endPct,
         timecodeIn: pctToSmpte(startPct, totalFrames, fps),
         timecodeOut: pctToSmpte(endPct, totalFrames, fps),
         accentColor: '#38BDF8',
-        tags: [activeProject.architecture.visualTrack.tool, label],
+        tags: [
+          activeProject.architecture.visualTrack.tool,
+          copy.label,
+          activeProject.aspectRatio,
+        ],
       };
     });
 
-    // V3: Captions / HUD discrete overlay beats
-    const v3Beats = [
-      { label: 'HUD RETICLE', start: 4, end: 22 },
-      { label: 'KINETIC SUBTITLES', start: 25, end: 51 },
-      { label: 'GUARDRAILS', start: 54, end: 76 },
-      { label: 'OUTRO TRAILS', start: 79, end: 97 },
-    ];
-    const v3Clips: NleClipItem[] = v3Beats.map((beat, idx) => ({
-      id: `${activeProject.id}-v3-beat-${idx}`,
-      trackId: 'V3',
-      stepNumber: pad2(idx + 1),
-      label: beat.label,
-      stepTitle: `${activeProject.architecture.codeTrack.tool} // ${beat.label}`,
-      description: activeProject.architecture.codeTrack.role[currentLang],
-      startPct: beat.start,
-      endPct: beat.end,
-      timecodeIn: pctToSmpte(beat.start, totalFrames, fps),
-      timecodeOut: pctToSmpte(beat.end, totalFrames, fps),
-      accentColor: 'var(--accent-sec)',
-      tags: activeProject.architecture.guardrails.slice(0, 3),
-    }));
-
-    // A1: Voiceover discrete stems
+    // A1: VOICE & TIMING (zero story dialogue duplication)
     const a1Windows: Array<[number, number]> = [
-      [3, 25],
-      [28, 52],
-      [55, 76],
-      [79, 96],
+      [2, 22],
+      [25, 46],
+      [49, 71],
+      [74, 96],
     ];
-    const a1Clips: NleClipItem[] = a1Windows.map(([startPct, endPct], idx) => {
-      const sceneRef = blueprintScenes[Math.min(idx * 2, Math.max(0, blueprintScenes.length - 1))];
-      const voLine =
-        sceneRef?.voiceover?.[currentLang === 'vi' ? 'vn' : currentLang] ??
-        sceneRef?.voiceover?.en ??
-        sceneRef?.voiceover?.kr;
+    const a1Clips: NleClipItem[] = pipelineCopy.subTracks.A1.map((copy, idx) => {
+      const [startPct, endPct] = a1Windows[idx];
       return {
-        id: `${activeProject.id}-a1-stem-${idx}`,
+        id: `${activeProject.id}-a1-eng-${idx}`,
         trackId: 'A1',
         stepNumber: pad2(idx + 1),
-        label: `VO STEM 0${idx + 1}`,
-        stepTitle: `${activeProject.telemetry.audioSpec} // STEM 0${idx + 1}`,
-        description:
-          voLine ??
-          'Frame-accurate dialogue & voiceover stem locked to SMPTE timecode.',
+        label: copy.label,
+        stepTitle: `${activeProject.telemetry.audioSpec} // ${copy.label}`,
+        description: copy.roleNote,
         startPct,
         endPct,
         timecodeIn: pctToSmpte(startPct, totalFrames, fps),
         timecodeOut: pctToSmpte(endPct, totalFrames, fps),
         accentColor: '#10B981',
-        tags: [activeProject.telemetry.audioSpec, `STEM 0${idx + 1}`],
+        tags: [activeProject.telemetry.audioSpec, `${fps} FPS`, `${totalFrames}F`],
       };
     });
 
-    // A2: Music & SFX discrete cues
-    const a2Cues = [
-      { label: 'EBU R128', start: 0, end: 23 },
-      { label: 'FOLEY', start: 26, end: 48 },
-      { label: 'RISER', start: 51, end: 73 },
-      { label: 'IMPACT', start: 75, end: 99 },
+    // A2: QA & DEPLOY
+    const a2Windows: Array<[number, number]> = [
+      [1, 19],
+      [31, 51],
+      [57, 77],
+      [81, 99],
     ];
-    const a2Clips: NleClipItem[] = a2Cues.map((cue, idx) => {
-      const sceneRef = blueprintScenes[Math.min(idx * 2, Math.max(0, blueprintScenes.length - 1))];
+    const a2Clips: NleClipItem[] = pipelineCopy.subTracks.A2.map((copy, idx) => {
+      const [startPct, endPct] = a2Windows[idx];
       return {
-        id: `${activeProject.id}-a2-cue-${idx}`,
+        id: `${activeProject.id}-a2-eng-${idx}`,
         trackId: 'A2',
         stepNumber: pad2(idx + 1),
-        label: cue.label,
-        stepTitle: `SFX & MASTER // ${cue.label}`,
-        description:
-          sceneRef?.audioSfxCue?.[currentLang] ??
-          'Calibrated room tone, foley transients, and EBU R128 mastering bed.',
-        startPct: cue.start,
-        endPct: cue.end,
-        timecodeIn: pctToSmpte(cue.start, totalFrames, fps),
-        timecodeOut: pctToSmpte(cue.end, totalFrames, fps),
+        label: copy.label,
+        stepTitle: `${pipelineCopy.trackLabels.A2} // ${copy.label}`,
+        description: copy.roleNote,
+        startPct,
+        endPct,
+        timecodeIn: pctToSmpte(startPct, totalFrames, fps),
+        timecodeOut: pctToSmpte(endPct, totalFrames, fps),
         accentColor: '#F59E0B',
-        tags: ['EBU R128', cue.label],
+        tags: [
+          activeProject.telemetry.resolution,
+          activeProject.telemetry.renderTime,
+          'R2 CDN',
+        ],
       };
     });
 
@@ -632,7 +652,7 @@ export const ShowcaseLandingPage: React.FC = () => {
         : "Don't leave your seat yet — behind the seams & storyboard are rolling right below";
 
   return (
-    <div className="min-h-screen bg-[#070708] text-[#F4F2EE] relative selection:bg-[#5322FF] selection:text-[#F4F2EE] hud-sharp">
+    <div className="min-h-screen bg-[#070708] text-[#F4F2EE] relative selection:bg-[#5322FF] selection:text-[#F4F2EE]">
       <FilmGrainOverlay disabled={isReducedMotion} />
 
       {/* 1. COMPACT ESCAPE-HATCH NAVBAR */}
@@ -646,12 +666,12 @@ export const ShowcaseLandingPage: React.FC = () => {
         onScrollToLobby={scrollToLobby}
       />
 
-      {/* 2. ABOVE THE FOLD: CINEMA LOBBY (Pure CSS 3D Cylinder + GSAP Auto-Orbit) */}
+      {/* 2. ABOVE THE FOLD: CINEMA LOBBY (Pure CSS 3D Cylinder + GSAP Auto-Orbit + Client Logo Marquee) */}
       <section
         id="cinema-lobby"
-        className="min-h-screen flex flex-col justify-center pt-20 pb-16 relative z-10 isolate overflow-hidden"
+        className="min-h-screen flex flex-col justify-between pt-20 pb-6 sm:pb-8 relative z-10 isolate overflow-hidden"
       >
-        <div className="max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-10 mb-2 sm:mb-4">
+        <div className="layout-shell mb-2 sm:mb-3">
           <div className="inline-flex items-center gap-2 type-telemetry-tag text-[#F4F2EE]/80 px-3 py-1 bg-[#111114] border border-white/[0.12] mb-2">
             <span className="w-1.5 h-1.5 bg-[#5322FF] ac-rec-dot" />
             <span>CINEMA LOBBY // {lobbySpotlightId.toUpperCase()}</span>
@@ -672,6 +692,13 @@ export const ShowcaseLandingPage: React.FC = () => {
           onSelectItem={handleLobbyItemAction}
           onHoverItem={handleLobbyHoverItem}
         />
+
+        <ClientLogoMarquee
+          projects={orderedProjects}
+          activeProjectId={activeProject.id}
+          reducedMotion={isReducedMotion}
+          onSelectProject={handleMarqueeSelectProject}
+        />
       </section>
 
       {/* 3. SINGLE-TRACK 4-CHAPTER SCROLL RAIL */}
@@ -679,22 +706,23 @@ export const ShowcaseLandingPage: React.FC = () => {
         {/* CHAPTER 01: INTRO // MASTER SCREENING (PINNED) */}
         <section id="chapter-01-intro" className="scroll-mt-16 border-t border-white/[0.08]">
           <GsapScrollStage
-            mode="intro-pin"
+            mode="progress-only"
             pin={true}
             scrub={0.6}
-            end="+=115%"
+            end="+=145%"
             syncHashReset={true}
             resetKey={activeProject.id}
             reducedMotion={isReducedMotion}
+            onProgressChange={setIntroProgress}
             className="min-h-[88vh] flex items-center"
           >
-            <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-10 pt-20 pb-16 sm:py-16">
-              {/* Compact Top Emotional Hook */}
+            <div className="layout-shell pt-16 pb-8 sm:py-10">
+              {/* Compact Top Emotional Hook (Strict Monochrome) */}
               <div
                 data-gsap-stage="copy"
-                className="flex flex-wrap items-center justify-between gap-3 mb-4"
+                className="flex flex-wrap items-center justify-between gap-3 mb-3"
               >
-                <div className="inline-flex flex-wrap items-center gap-2.5 type-telemetry-tag text-[var(--accent-sec)]">
+                <div className="inline-flex flex-wrap items-center gap-2.5 type-telemetry-tag text-[var(--fg-2)]">
                   <Film size={14} />
                   <span>01 INTRO // MASTER SCREENING • {activeProject.id.toUpperCase()}</span>
                   <span className="hidden sm:inline text-[var(--fg-3)]">
@@ -705,14 +733,14 @@ export const ShowcaseLandingPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={scrollToLobby}
-                  className="pointer-events-auto relative z-20 inline-flex items-center gap-1.5 px-3 py-1 bg-[var(--surface-2)] border border-[var(--line-2)] hover:border-[var(--accent-sec)] type-telemetry-tag text-[var(--fg-2)] hover:text-[var(--accent-sec)] transition-colors cursor-pointer"
+                  className="pointer-events-auto relative z-20 inline-flex items-center gap-1.5 px-3 py-1 bg-[var(--surface-2)] border border-[var(--line)] hover:border-[var(--fg)] type-telemetry-tag text-[var(--fg-2)] hover:text-[var(--fg)] transition-colors cursor-pointer"
                 >
                   <ArrowUp size={12} />
                   <span>Back to Cinema Lobby</span>
                 </button>
               </div>
 
-              <div className="mb-4 sm:mb-5">
+              <div className="mb-3 sm:mb-4">
                 <EditorialMixText
                   as="h2"
                   text={`${activeProject.title} *screening*`}
@@ -721,7 +749,7 @@ export const ShowcaseLandingPage: React.FC = () => {
                 />
                 <p
                   data-gsap-stage="layer"
-                  className="mt-1.5 type-body-readable max-w-3xl line-clamp-2"
+                  className="mt-1 type-body-readable max-w-3xl line-clamp-1"
                 >
                   {activeProject.tagline[currentLang]}
                 </p>
@@ -736,6 +764,7 @@ export const ShowcaseLandingPage: React.FC = () => {
                   dict={dict.hero.player}
                   activeProject={activeProject}
                   currentLang={currentLang}
+                  progress={introProgress}
                 />
               </div>
             </div>
@@ -747,7 +776,7 @@ export const ShowcaseLandingPage: React.FC = () => {
           <GsapScrollStage
             mode="intro-pin"
             pin={true}
-            scrub={0.6}
+            scrub={0.35}
             end="+=140%"
             syncHashReset={true}
             resetKey={activeProject.id}
@@ -755,17 +784,17 @@ export const ShowcaseLandingPage: React.FC = () => {
             onProgressChange={setNleProgress}
             className="min-h-[90vh] flex items-center"
           >
-            <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
+            <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
               <div
                 data-gsap-stage="copy"
                 className="flex flex-wrap items-center justify-between gap-3 mb-5"
               >
                 <div className="inline-flex items-center gap-2 type-telemetry-tag text-[var(--accent-sec)]">
                   <Layers size={14} />
-                  <span>02 NLE PROCESS // FILM WORKSTATION</span>
+                  <span>{dict.nlePipeline.sectionKicker}</span>
                 </div>
                 <span className="type-telemetry-tag text-[var(--fg-2)]">
-                  SCROLL SCRUB PLAYHEAD: {Math.round(nleProgress * 100)}%
+                  {dict.nlePipeline.scrollScrubLabel}: {Math.round(nleProgress * 100)}%
                 </span>
               </div>
 
@@ -776,8 +805,9 @@ export const ShowcaseLandingPage: React.FC = () => {
                   onProgressChange={(next) => setNleProgress(next)}
                   totalDurationLabel={totalDurationLabel}
                   fps={activeProject.video.fps}
-                  timelineTabLabel="NLE TIMELINE"
-                  pillarsTabLabel="STRATEGIC PILLARS"
+                  timelineTabLabel={dict.nlePipeline.timelineTabLabel}
+                  pillarsTabLabel={dict.nlePipeline.pillarsTabLabel}
+                  trackLabels={dict.nlePipeline.trackLabels}
                   style={
                     {
                       '--cap-accent-primary': activeProject.themeColor,
@@ -870,26 +900,26 @@ export const ShowcaseLandingPage: React.FC = () => {
                     const isVertical = activeProject.aspectRatio === '9:16';
 
                     return (
-                      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 sm:p-6 relative overflow-hidden bg-[#0B0B0D]">
-                        {/* Subtle Radial Ambient Glow */}
-                        <div
-                          className="pointer-events-none absolute inset-0"
-                          aria-hidden="true"
-                          style={{
-                            background: `radial-gradient(65% 80% at 18% 25%, ${activeProject.themeColor}1F 0%, transparent 65%)`,
-                          }}
-                        />
-
+                      <div className="w-full lg:min-h-[330px] grid grid-cols-1 lg:grid-cols-12 gap-5 p-5 sm:p-8 relative overflow-hidden bg-[#0B0B0D]">
                         {/* Left (lg:col-span-8): Ibad Step Spec Card */}
-                        <div className="relative z-10 lg:col-span-8 flex flex-col justify-between gap-5 min-w-0">
-                          <div className="flex items-start gap-4 sm:gap-6">
+                        <div className="relative z-10 lg:col-span-8 glass-panel rounded-xl p-6 sm:p-8 border border-[var(--line)] overflow-hidden flex flex-col justify-between gap-6 min-w-0">
+                          {/* Subtle Radial Ambient Glow inside Spec Card */}
+                          <div
+                            className="pointer-events-none absolute inset-0"
+                            aria-hidden="true"
+                            style={{
+                              background: `radial-gradient(65% 80% at 18% 25%, ${activeProject.themeColor}1F 0%, transparent 65%)`,
+                            }}
+                          />
+
+                          <div className="relative z-10 flex items-start gap-4 sm:gap-6">
                             {/* Giant Hollow/Outlined Step Number */}
                             <div
                               className="font-display font-bold leading-none select-none shrink-0 tabular-nums"
                               style={{
                                 WebkitTextStroke: '1px rgba(244, 242, 238, 0.22)',
                                 color: 'transparent',
-                                fontSize: 'clamp(3.5rem, 6vw, 5.5rem)',
+                                fontSize: 'clamp(4.5rem, 7.5vw, 7rem)',
                               }}
                               aria-hidden="true"
                             >
@@ -922,7 +952,7 @@ export const ShowcaseLandingPage: React.FC = () => {
                           </div>
 
                           {/* Bottom Row: IN/OUT Mono Readout + Pill Tags */}
-                          <div className="pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+                          <div className="relative z-10 pt-3 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
                             <div className="inline-flex items-center gap-3 font-mono text-[11px] tabular-nums text-[#F4F2EE]/75">
                               <span>
                                 <span className="text-[#F4F2EE]/40 mr-1">IN</span>
@@ -949,7 +979,7 @@ export const ShowcaseLandingPage: React.FC = () => {
                         </div>
 
                         {/* Right (lg:col-span-4): ● PROGRAM Monitor */}
-                        <div className="relative z-10 lg:col-span-4 flex flex-col border border-[var(--line)] bg-[var(--bg)] rounded-md overflow-hidden">
+                        <div className="relative z-10 lg:col-span-4 lg:min-h-[310px] flex flex-col border border-[var(--line)] bg-[var(--bg)] rounded-md overflow-hidden">
                           <div className="flex items-center justify-between px-3 py-1.5 border-b border-[var(--line)] bg-[var(--surface-2)]">
                             <span className="inline-flex items-center gap-1.5 type-telemetry-tag font-semibold text-[var(--fg)]">
                               <span
@@ -966,21 +996,37 @@ export const ShowcaseLandingPage: React.FC = () => {
                             </span>
                           </div>
 
-                          <div className="relative flex-1 min-h-[172px] flex items-center justify-center bg-[var(--bg)] overflow-hidden p-2">
+                          <div className="relative flex-1 min-h-[250px] flex items-center justify-center bg-[var(--bg)] overflow-hidden p-3">
                             {monitorMediaUrl ? (
                               <div
                                 className={
                                   isVertical
-                                    ? 'relative h-[168px] aspect-[9/16] overflow-hidden bg-black'
-                                    : 'relative w-full aspect-video max-h-[188px] overflow-hidden bg-black'
+                                    ? 'relative h-[236px] aspect-[9/16] overflow-hidden bg-black'
+                                    : 'relative w-full aspect-video max-h-[250px] overflow-hidden bg-black'
                                 }
                               >
-                                <img
-                                  key={monitorMediaUrl}
-                                  src={monitorMediaUrl}
-                                  alt={activeV1Scene?.stepTitle ?? activeProject.title}
-                                  className="w-full h-full object-cover"
-                                />
+                                {isVideoMediaUrl(monitorMediaUrl) ? (
+                                  <video
+                                    key={monitorMediaUrl}
+                                    src={monitorMediaUrl}
+                                    muted
+                                    playsInline
+                                    autoPlay
+                                    loop
+                                    className="w-full h-full object-cover"
+                                  />
+                                ) : (
+                                  <img
+                                    key={monitorMediaUrl}
+                                    src={monitorMediaUrl}
+                                    alt={activeV1Scene?.stepTitle ?? activeProject.title}
+                                    className={
+                                      isSvgMediaUrl(monitorMediaUrl)
+                                        ? 'w-full h-full object-contain p-2'
+                                        : 'w-full h-full object-cover'
+                                    }
+                                  />
+                                )}
                               </div>
                             ) : (
                               <div className="font-mono text-[11px] text-[#F4F2EE]/40">
@@ -1019,7 +1065,7 @@ export const ShowcaseLandingPage: React.FC = () => {
         {/* CHAPTER 03: END-CREDITS // CAST ROLL & NODE CONSISTENCY */}
         <section id="chapter-03-credits" className="scroll-mt-16 border-t border-[var(--line)]">
           {/* Top-of-Chapter Kicker & Trilingual Post-Credits Teaser */}
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-16 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="layout-shell pt-16 pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="inline-flex items-center gap-2 type-telemetry-tag text-[var(--accent-sec)]">
               <Sparkles size={14} className="text-[var(--accent)]" />
               <span>03 END-CREDITS // CAST ROLL</span>
@@ -1072,7 +1118,7 @@ export const ShowcaseLandingPage: React.FC = () => {
 
         {/* CHAPTER 04: POST-CREDITS // SLOGAN BREATHER, HORIZONTAL FILMSTRIP, VERIFICATION CHART & CONTACT */}
         <section id="chapter-04-postcredits" className="scroll-mt-16 border-t border-[var(--line)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 pt-14 pb-4">
+          <div className="layout-shell pt-14 pb-4">
             <div className="type-telemetry-tag text-[var(--accent-sec)] mb-2">
               04 POST-CREDITS // MANIFESTO, ARCHIVE & VERIFICATION
             </div>
@@ -1174,7 +1220,7 @@ export const ShowcaseLandingPage: React.FC = () => {
           {/* 4.4 Compact Collapsible Pipeline Runbook Code Drawer */}
           <div
             id="tech-specs-drawer"
-            className="scroll-mt-20 border-t border-[var(--line)] py-8 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto"
+            className="scroll-mt-20 border-t border-[var(--line)] py-8 layout-shell"
           >
             <button
               type="button"

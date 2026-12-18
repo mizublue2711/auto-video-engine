@@ -32,6 +32,15 @@ function isDiagramRig(rig: CharacterCastRig): boolean {
   );
 }
 
+const HERO_SHEET_RE = /turn_?around|expression|pose/i;
+
+export function isSingleHeroThreeSheets(rigs: CharacterCastRig[]): boolean {
+  return (
+    rigs.length === 3 &&
+    rigs.every((rig) => HERO_SHEET_RE.test(`${rig.id} ${rig.fileName}`))
+  );
+}
+
 /**
  * Pure adapter mapping CharacterCastRig[] + Language into KeepsakeBannerSuiteConfig.
  */
@@ -42,6 +51,7 @@ export function buildCharacterKeepsakeConfig(
   lang: Language
 ): KeepsakeBannerSuiteConfig {
   const count = rigs.length;
+  const singleHeroSheets = isSingleHeroThreeSheets(rigs);
   const items: KeepsakeBannerItem[] = rigs.map((rig) => {
     const encodedUrl = encodeURI(rig.svgUrl);
     const spec = rig.specs[lang];
@@ -67,11 +77,15 @@ export function buildCharacterKeepsakeConfig(
 
   const keepsakeLocaleByLang: Record<Language, Record<string, string>> = {
     en: {
-      folder_title: `${count}-Entity Canonical Cast Archive`,
-      folder_hint_open: `[ CLICK TO EXPAND ${count} RIGS ]`,
+      folder_title: singleHeroSheets
+        ? '1 Hero · 3 Canonical Rig Sheets'
+        : `${count}-Entity Canonical Cast Archive`,
+      folder_hint_open: singleHeroSheets
+        ? '[ CLICK TO EXPAND 3 RIG SHEETS ]'
+        : `[ CLICK TO EXPAND ${count} RIGS ]`,
       folder_hint_close: '[ COLLAPSE ARCHIVE ]',
       flip_hint: 'HOVER OR TAP ANY CARD FOR RIGGING SPECS',
-      items_count_suffix: 'RIGS',
+      items_count_suffix: singleHeroSheets ? 'RIG SHEETS' : 'RIGS',
       footer_verified: 'RIG LOCKED',
       cover_footer_left: `${project.client.toUpperCase()} // CANONICAL CAST`,
       cover_footer_right: '100% VECTOR / PLATE READY',
@@ -83,11 +97,15 @@ export function buildCharacterKeepsakeConfig(
       label_ground_contact: 'GROUND CONTACT',
     },
     kr: {
-      folder_title: `${count}종 캐릭터 리그 아카이브`,
-      folder_hint_open: `[ 클릭하여 ${count}종 리그 펼치기 ]`,
+      folder_title: singleHeroSheets
+        ? '1인 캐릭터 · 3종 리그 시트'
+        : `${count}종 캐릭터 리그 아카이브`,
+      folder_hint_open: singleHeroSheets
+        ? '[ 클릭하여 3종 시트 펼치기 ]'
+        : `[ 클릭하여 ${count}종 리그 펼치기 ]`,
       folder_hint_close: '[ 아카이브 접기 ]',
       flip_hint: '카드에 마우스를 올리거나 탭하여 리그 규격 확인',
-      items_count_suffix: '종 리그',
+      items_count_suffix: singleHeroSheets ? '종 시트' : '종 리그',
       footer_verified: '규격 락 완료',
       cover_footer_left: `${project.client.toUpperCase()} // CANONICAL CAST`,
       cover_footer_right: '100% VECTOR / PLATE READY',
@@ -99,11 +117,15 @@ export function buildCharacterKeepsakeConfig(
       label_ground_contact: '지면 접지 피벗',
     },
     vi: {
-      folder_title: `Hồ Sơ ${count} Nhân Vật & Rigging`,
-      folder_hint_open: `[ NHẤN ĐỂ MỞ ${count} NHÂN VẬT ]`,
+      folder_title: singleHeroSheets
+        ? '1 Nhân Vật · 3 Bảng Rig Chuẩn'
+        : `Hồ Sơ ${count} Nhân Vật & Rigging`,
+      folder_hint_open: singleHeroSheets
+        ? '[ NHẤN ĐỂ MỞ 3 BẢNG RIG ]'
+        : `[ NHẤN ĐỂ MỞ ${count} NHÂN VẬT ]`,
       folder_hint_close: '[ THU GỌN HỒ SƠ ]',
       flip_hint: 'RÊ CHUỘT HOẶC CHẠM THẺ ĐỂ XEM THÔNG SỐ RIG',
-      items_count_suffix: 'NHÂN VẬT',
+      items_count_suffix: singleHeroSheets ? 'BẢNG RIG' : 'NHÂN VẬT',
       footer_verified: 'ĐÃ KHÓA RIG',
       cover_footer_left: `${project.client.toUpperCase()} // CANONICAL CAST`,
       cover_footer_right: '100% VECTOR / PLATE READY',
@@ -136,6 +158,8 @@ export const CharacterCastSection: React.FC<CharacterCastSectionProps> = ({
   const suiteRef = useRef<KeepsakeBannerSuite | null>(null);
   const manualOverrideRef = useRef<'open' | 'closed' | null>(null);
   const isAutoExpandedRef = useRef<boolean>(false);
+  const hasUserScrolledRef = useRef<boolean>(false);
+  const isCenterIntersectingRef = useRef<boolean>(false);
   const [castFilter, setCastFilter] = useState<CastFilter>('cast');
   const rigs = activeProject?.characterCastRigs ?? [];
 
@@ -205,57 +229,107 @@ export const CharacterCastSection: React.FC<CharacterCastSectionProps> = ({
     };
   }, [activeProject?.id, currentLang, visibleRigs]);
 
-  // Viewport-anchored unseal & refold based on folder box bottom position
+  // Center-viewport unseal & full-exit refold
   useEffect(() => {
     if (reducedMotion || visibleRigs.length === 0) {
       return;
     }
 
+    const container = folderContainerRef.current;
+    if (!container) return;
+
     let rafId: number | null = null;
 
-    const evaluateViewportAnchor = () => {
+    const tryAutoExpand = () => {
+      const suite = suiteRef.current;
+      if (
+        !suite ||
+        !hasUserScrolledRef.current ||
+        manualOverrideRef.current !== null ||
+        isAutoExpandedRef.current
+      ) {
+        return;
+      }
+      suite.expand();
+      isAutoExpandedRef.current = true;
+    };
+
+    const evaluateViewportState = () => {
       rafId = null;
-      const container = folderContainerRef.current;
       const suite = suiteRef.current;
       if (!container || !suite) return;
 
       const rect = container.getBoundingClientRect();
       const vh = window.innerHeight;
 
-      // Reset manual cover-click lock only when folder leaves viewport completely
+      // Reset manual cover-click lock & refold only when folder leaves viewport completely
       if (rect.top > vh || rect.bottom < 0) {
         manualOverrideRef.current = null;
+        if (isAutoExpandedRef.current) {
+          suite.collapse();
+          isAutoExpandedRef.current = false;
+        }
+        return;
       }
 
-      if (manualOverrideRef.current === null) {
-        if (!isAutoExpandedRef.current) {
-          if ((rect.top <= vh * 0.35 || rect.bottom <= vh * 0.84) && rect.top >= -40) {
-            suite.expand();
-            isAutoExpandedRef.current = true;
-          }
-        } else {
-          const coverEl = container.querySelector('.keepsake-folder-cover');
-          const coverBottom = coverEl ? coverEl.getBoundingClientRect().bottom : rect.top + 410;
-          if (coverBottom > vh * 0.90) {
-            suite.collapse();
-            isAutoExpandedRef.current = false;
-          }
+      if (typeof IntersectionObserver === 'undefined') {
+        if (rect.top <= vh * 0.42 && rect.bottom >= vh * 0.35) {
+          tryAutoExpand();
         }
+      } else if (isCenterIntersectingRef.current) {
+        tryAutoExpand();
       }
     };
 
     const scheduleCheck = () => {
       if (rafId === null) {
-        rafId = window.requestAnimationFrame(evaluateViewportAnchor);
+        rafId = window.requestAnimationFrame(evaluateViewportState);
       }
     };
 
-    evaluateViewportAnchor();
-    window.addEventListener('scroll', scheduleCheck, { passive: true });
+    const handleUserGestureScroll = () => {
+      hasUserScrolledRef.current = true;
+      scheduleCheck();
+    };
+
+    const handleWindowScroll = () => {
+      if (window.scrollY > 0) {
+        hasUserScrolledRef.current = true;
+      }
+      scheduleCheck();
+    };
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          isCenterIntersectingRef.current = entry.isIntersecting;
+          if (entry.isIntersecting) {
+            tryAutoExpand();
+          }
+        },
+        {
+          root: null,
+          rootMargin: '-18% 0px -18% 0px',
+          threshold: 0.65,
+        }
+      );
+      observer.observe(container);
+    }
+
+    window.addEventListener('scroll', handleWindowScroll, { passive: true });
+    window.addEventListener('wheel', handleUserGestureScroll, { passive: true });
+    window.addEventListener('touchmove', handleUserGestureScroll, { passive: true });
     window.addEventListener('resize', scheduleCheck, { passive: true });
 
     return () => {
-      window.removeEventListener('scroll', scheduleCheck);
+      observer?.disconnect();
+      isCenterIntersectingRef.current = false;
+      window.removeEventListener('scroll', handleWindowScroll);
+      window.removeEventListener('wheel', handleUserGestureScroll);
+      window.removeEventListener('touchmove', handleUserGestureScroll);
       window.removeEventListener('resize', scheduleCheck);
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
@@ -307,6 +381,8 @@ export const CharacterCastSection: React.FC<CharacterCastSectionProps> = ({
     return null;
   }
 
+  const singleHeroSheets = isSingleHeroThreeSheets(rigs);
+
   const themeVars = {
     '--cap-folder-bg': 'var(--bg)',
     '--cap-card-bg': 'var(--surface-2)',
@@ -319,7 +395,7 @@ export const CharacterCastSection: React.FC<CharacterCastSectionProps> = ({
     <section
       id="character-cast"
       style={themeVars}
-      className="py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto border-t border-[var(--line)]"
+      className="py-24 layout-shell border-t border-[var(--line)]"
     >
       {/* SECTION HEADER */}
       <div className="mb-12 text-center md:text-left border-b border-[var(--line)] pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -332,7 +408,13 @@ export const CharacterCastSection: React.FC<CharacterCastSectionProps> = ({
             <EditorialMixText
               lang={currentLang === 'kr' ? 'ko' : currentLang}
               text={
-                currentLang === 'kr'
+                singleHeroSheets
+                  ? currentLang === 'kr'
+                    ? '1인 캐릭터 · 3종 *리그 시트*'
+                    : currentLang === 'en'
+                    ? '1 HERO · 3 *rig sheets*'
+                    : '1 NHÂN VẬT · 3 *bảng rig*'
+                  : currentLang === 'kr'
                   ? `${rigs.length}종 메인 *캐릭터 리그* & 비율 명세`
                   : currentLang === 'en'
                   ? `${rigs.length}-ENTITY canonical *cast & rigging*`
@@ -345,7 +427,9 @@ export const CharacterCastSection: React.FC<CharacterCastSectionProps> = ({
           </p>
         </div>
         <div className="type-telemetry-tag text-[var(--fg-3)]">
-          [ {rigs.length} CANONICAL RIGS LOCKED ]
+          {singleHeroSheets
+            ? '[ 1 HERO · 3 RIG SHEETS LOCKED ]'
+            : `[ ${rigs.length} CANONICAL RIGS LOCKED ]`}
         </div>
       </div>
 

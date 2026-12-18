@@ -1,5 +1,18 @@
 export type Language = 'en' | 'kr' | 'vi';
 
+export interface NlePipelineStageCopy {
+  stepNumber: string;
+  label: string;
+  stepTitle: string;
+  description: string;
+  phaseTag: string;
+}
+
+export interface NleSubTrackClipCopy {
+  label: string;
+  roleNote: string;
+}
+
 export interface ShowcaseDictionary {
   nav: {
     brandSubtitle: string;
@@ -173,6 +186,56 @@ export interface ShowcaseDictionary {
     copyright: string;
     techStack: string;
   };
+  nlePipeline: {
+    sectionKicker: string;
+    scrollScrubLabel: string;
+    timelineTabLabel: string;
+    pillarsTabLabel: string;
+    trackLabels: {
+      V3: string;
+      V2: string;
+      V1: string;
+      A1: string;
+      A2: string;
+    };
+    stages: [
+      NlePipelineStageCopy,
+      NlePipelineStageCopy,
+      NlePipelineStageCopy,
+      NlePipelineStageCopy,
+      NlePipelineStageCopy,
+      NlePipelineStageCopy,
+      NlePipelineStageCopy,
+    ];
+    subTracks: {
+      V3: [
+        NleSubTrackClipCopy,
+        NleSubTrackClipCopy,
+        NleSubTrackClipCopy,
+        NleSubTrackClipCopy,
+        NleSubTrackClipCopy,
+      ];
+      V2: [
+        NleSubTrackClipCopy,
+        NleSubTrackClipCopy,
+        NleSubTrackClipCopy,
+        NleSubTrackClipCopy,
+        NleSubTrackClipCopy,
+      ];
+      A1: [
+        NleSubTrackClipCopy,
+        NleSubTrackClipCopy,
+        NleSubTrackClipCopy,
+        NleSubTrackClipCopy,
+      ];
+      A2: [
+        NleSubTrackClipCopy,
+        NleSubTrackClipCopy,
+        NleSubTrackClipCopy,
+        NleSubTrackClipCopy,
+      ];
+    };
+  };
 }
 
 export const showcaseDict: Record<Language, ShowcaseDictionary> = {
@@ -191,7 +254,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     hero: {
       categoryBadge: '00 // AUTONOMOUS VIDEO-AS-CODE SPEC',
-      headline: 'CRABIT KOREA: THE *future* OF **video-as-code**',
+      headline: 'CRABIT KOREA: THE *future* OF *video-as-code*',
       subheadline:
         'From a 4-line raw text brief to a commercial, enterprise-grade programmatic video ecosystem running deterministically at 60FPS.',
       badges: {
@@ -221,7 +284,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     pillars: {
       sectionTag: '01 // ARCHITECTURAL INNOVATION',
-      sectionTitle: 'THREE *strategic* **pillars**',
+      sectionTitle: 'THREE *strategic* *pillars*',
       sectionDesc:
         'Enterprise value additions engineered to transform fragmented visual sketches into a coherent K-Fintech brand narrative.',
       pillar1: {
@@ -260,7 +323,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     pipeline: {
       sectionTag: '02 // WORKFLOW REVOLUTION',
-      sectionTitle: 'DUAL-TRACK *video-as-code* **pipeline**',
+      sectionTitle: 'DUAL-TRACK *video-as-code* *pipeline*',
       sectionDesc:
         'Decoupling cinematic AI imagery from deterministic mathematical motion for instant iteration and infinite scalability.',
       vsTitle: 'LEGACY AFTER EFFECTS VS. VIDEO-AS-CODE',
@@ -299,7 +362,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     telemetrySection: {
       sectionTag: '03 // MATHEMATICAL RIGOR',
-      sectionTitle: 'TELEMETRY & **motion physics**',
+      sectionTitle: 'TELEMETRY & *motion physics*',
       sectionDesc:
         'Every pixel motion is an analytical equation clamped within strict boundary intervals. Zero arbitrary manual keyframing.',
       curvesTitle: 'Mathematical Easing Curves',
@@ -319,7 +382,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     deliverables: {
       sectionTag: '04 // PRODUCTION ASSETS',
-      sectionTitle: 'DELIVERABLES & *resource* **hub**',
+      sectionTitle: 'DELIVERABLES & *resource hub*',
       sectionDesc:
         'Transparent, production-grade deliverables: inspect the live Remotion storyboard, vector legos, and master commercial video.',
       storyboard: {
@@ -476,6 +539,159 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
       copyright: 'CRABIT KOREA // VIDEO-AS-CODE AUTOMATION ENGINE',
       techStack: 'POWERED BY REMOTION 4.0 • REACT 18 • THREE.JS • GOOGLE FLOW AI • CYBERNETIC SWISS BRUTALISM',
     },
+    nlePipeline: {
+      sectionKicker: '02 PRODUCTION WORKFLOW // VIDEO-AS-CODE PIPELINE',
+      scrollScrubLabel: 'SCROLL SCRUB PLAYHEAD',
+      timelineTabLabel: '7-STAGE PIPELINE',
+      pillarsTabLabel: 'STRATEGIC PILLARS',
+      trackLabels: {
+        V3: 'CODE & OVERLAYS',
+        V2: 'VISUAL & FOUNDRY',
+        V1: 'PIPELINE',
+        A1: 'VOICE & TIMING',
+        A2: 'QA & DEPLOY',
+      },
+      stages: [
+        {
+          stepNumber: '01',
+          label: '01 BRIEF & ZOD',
+          stepTitle: 'BRIEF & ZOD CONTRACT',
+          description:
+            'Lock client brief, brand palette, typography, aspect ratio (9:16 / 16:9 / 1:1), and runtime parameters inside site-configs/<project>/config.json via Zod Schema.',
+          phaseTag: 'ZOD SCHEMA',
+        },
+        {
+          stepNumber: '02',
+          label: '02 SCRIPT & TIMING',
+          stepTitle: 'SCRIPT & AUDIO TIMING',
+          description:
+            'Author scene script, generate voiceover/SFX, and measure exact audio durations (durationInFrames = Math.ceil(sec * fps)) to lock <Series> timing with zero A/V drift.',
+          phaseTag: 'ZERO DRIFT',
+        },
+        {
+          stepNumber: '03',
+          label: '03 FOUNDRY & BOARD',
+          stepTitle: 'FOUNDRY & STORYBOARD',
+          description:
+            'Cast canonical character rigs (Turnaround, Expressions, Pose) and layered environments with unified lighting, then compose them into locked Start Frame storyboard plates.',
+          phaseTag: 'START FRAMES',
+        },
+        {
+          stepNumber: '04',
+          label: '04 2-STEP RENDER',
+          stepTitle: '2-STEP RENDER → REMOTION',
+          description:
+            'Step 4A: Render discrete raw motion clips via Google Flow / HyperFrames / Three.js. Step 4B: Assemble automatically in Remotion 4.0 <Series> with kinetic captions, EBU R128 audio, and clamped spring physics.',
+          phaseTag: 'REMOTION 4.0',
+        },
+        {
+          stepNumber: '05',
+          label: '05 QA GATEKEEPER',
+          stepTitle: 'QA GATEKEEPER & FIX',
+          description:
+            'Run automated verification scripts (verify_audio_gatekeeper.sh, tsc / Zod checks, Mirror Test & QA sheets) to catch clipping, framing drift, or rig errors before export.',
+          phaseTag: 'QA GATEKEEPER',
+        },
+        {
+          stepNumber: '06',
+          label: '06 MULTI-RATIO',
+          stepTitle: 'MULTI-RATIO VARIANTS',
+          description:
+            'Reuse the same Remotion codebase and Safe-Zone rules to render adaptive aspect-ratio variants (9:16 Reels/TikTok, 1:1 Feed, 16:9 Widescreen) without UI overlap or subject cropping.',
+          phaseTag: 'SAFE-ZONE',
+        },
+        {
+          stepNumber: '07',
+          label: '07 R2 & PUBLISH',
+          stepTitle: 'R2 CDN & LANDING PUBLISH',
+          description:
+            'Run onboard-project.ts to upload Master MP4 & BTS clips to Cloudflare R2, auto-generate the Storyboard PDF, populate showcase.json, and publish the standalone project URL.',
+          phaseTag: 'R2 + PDF',
+        },
+      ],
+      subTracks: {
+        V3: [
+          {
+            label: 'ZOD SCHEMA',
+            roleNote: 'Validates config.json palette, typography, and ratio tokens at compile time.',
+          },
+          {
+            label: 'TIMECODE LOCK',
+            roleNote: 'Computes exact frame budgets from measured audio stems for <Series> sequences.',
+          },
+          {
+            label: 'KINETIC SUBTITLES',
+            roleNote: 'Renders clamped spring typography and real-time caption overlays at locked FPS.',
+          },
+          {
+            label: 'SAFE-ZONE HUD',
+            roleNote: 'Enforces platform UI margins across 9:16, 1:1, and 16:9 composition viewports.',
+          },
+          {
+            label: 'LANDING PUBLISH',
+            roleNote: 'Populates showcase.json metadata and binds the standalone project showcase route.',
+          },
+        ],
+        V2: [
+          {
+            label: 'BRAND TOKENS',
+            roleNote: 'Locks CSS & design tokens, accent hex, and typography scale from client brief.',
+          },
+          {
+            label: 'CHAR & ENV FOUNDRY',
+            roleNote: 'Generates canonical Turnaround, Expression, and Pose character rigs plus base sets.',
+          },
+          {
+            label: 'START FRAMES',
+            roleNote: 'Composites locked camera framing and lighting continuity plates before motion render.',
+          },
+          {
+            label: 'FLOW / HYPERFRAMES',
+            roleNote: 'Synthesizes discrete AI motion plates and Three.js / HyperFrames 3D hardware beats.',
+          },
+          {
+            label: 'MULTI-RATIO CROP',
+            roleNote: 'Adapts focal framing and background extension cleanly across vertical, square, and wide.',
+          },
+        ],
+        A1: [
+          {
+            label: 'BRIEF VO DRAFT',
+            roleNote: 'Translates approved script beats into localized voiceover prompts and cadence targets.',
+          },
+          {
+            label: 'AUDIO DURATION CALC',
+            roleNote: 'Measures exact stem milliseconds and converts to Math.ceil(sec * fps) frame counts.',
+          },
+          {
+            label: 'VO STEMS SYNC',
+            roleNote: 'Aligns discrete voiceover and foley stems to Remotion <Sequence> frame boundaries.',
+          },
+          {
+            label: 'EBU R128 LOUDNORM',
+            roleNote: 'Normalizes integrated loudness (-14 LUFS) and true peak ceilings with zero clipping.',
+          },
+        ],
+        A2: [
+          {
+            label: 'ZOD VALIDATE',
+            roleNote: 'Executes schema validation and TypeScript checks before any heavy render begins.',
+          },
+          {
+            label: 'REMOTION STILL',
+            roleNote: 'Renders keyframe verification stills across acts to audit rig & layout integrity.',
+          },
+          {
+            label: 'AUDIO GATEKEEPER',
+            roleNote: 'Runs verify_audio_gatekeeper.sh to guarantee A/V sync, headroom, and zero dropouts.',
+          },
+          {
+            label: 'R2 + PDF BUILD',
+            roleNote: 'Uploads master MP4 & BTS assets to Cloudflare R2 and compiles the Storyboard PDF.',
+          },
+        ],
+      },
+    },
   },
 
   kr: {
@@ -493,7 +709,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     hero: {
       categoryBadge: '00 // 비디오 애즈 코드 자동화 스펙',
-      headline: 'CRABIT KOREA: **비디오 애즈 코드**의 *미래*',
+      headline: 'CRABIT KOREA: *비디오 애즈 코드*의 *미래*',
       subheadline:
         '단 4줄의 텍스트 기획에서 출발하여 60FPS로 결정론적 렌더링되는 엔터프라이즈 비디오 애즈 코드 생태계.',
       badges: {
@@ -523,7 +739,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     pillars: {
       sectionTag: '01 // 전략적 아키텍처 혁신',
-      sectionTitle: '세 가지 핵심 **전략적 기여**',
+      sectionTitle: '세 가지 핵심 *전략적 기여*',
       sectionDesc:
         '단편적인 아이디어를 토스(Toss)와 카카오뱅크 수준의 완성도 높은 K-핀테크 브랜드 경험으로 격상시킨 3대 기둥.',
       pillar1: {
@@ -562,7 +778,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     pipeline: {
       sectionTag: '02 // 제작 파이프라인 혁신',
-      sectionTitle: '듀얼 트랙 **비디오 애즈 코드** 파이프라인',
+      sectionTitle: '듀얼 트랙 *비디오 애즈 코드* 파이프라인',
       sectionDesc:
         '시네마틱 AI 비주얼과 수학적으로 완벽한 모션 코드를 분리 결합하여 무한 수정과 즉각적인 렌더링 지원.',
       vsTitle: '전통적 애프터 이펙트 VS. 비디오 애즈 코드',
@@ -601,7 +817,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     telemetrySection: {
       sectionTag: '03 // 수학적 정밀성',
-      sectionTitle: '텔레메트리 & **모션 피직스**',
+      sectionTitle: '텔레메트리 & *모션 피직스*',
       sectionDesc:
         '모든 픽셀의 이동은 수학 공식으로 제어되며 명시적인 경계값으로 클램핑됩니다. 감에 의존하는 수동 키프레임 배제.',
       curvesTitle: '수학적 이징 곡선 (Mathematical Curves)',
@@ -621,7 +837,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     deliverables: {
       sectionTag: '04 // 프로젝트 산출물',
-      sectionTitle: '산출물 및 **리소스 허브**',
+      sectionTitle: '산출물 및 *리소스 허브*',
       sectionDesc:
         '프로덕션 레벨의 투명한 결과물: 프로젝트 실제 시퀀스를 담은 스토리보드 뷰어, 벡터 레고 킷 및 마스터 영상을 확인하세요.',
       storyboard: {
@@ -778,6 +994,159 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
       copyright: 'CRABIT KOREA // 비디오 애즈 코드 자동화 엔진',
       techStack: 'POWERED BY REMOTION 4.0 • REACT 18 • THREE.JS • GOOGLE FLOW AI • 사이버네틱 스위스 브루탈리즘',
     },
+    nlePipeline: {
+      sectionKicker: '02 프로덕션 워크플로우 // VIDEO-AS-CODE 파이프라인',
+      scrollScrubLabel: '스크롤 스크럽 플레이헤드',
+      timelineTabLabel: '7단계 파이프라인',
+      pillarsTabLabel: '전략적 핵심 축',
+      trackLabels: {
+        V3: '코드 & 오버레이',
+        V2: '비주얼 & 파운드리',
+        V1: '파이프라인',
+        A1: '보이스 & 타이밍',
+        A2: 'QA & 배포',
+      },
+      stages: [
+        {
+          stepNumber: '01',
+          label: '01 브리프 & ZOD',
+          stepTitle: 'BRIEF & ZOD CONTRACT',
+          description:
+            '클라이언트 브리프, 브랜드 컬러, 타이포그래피, 화면비(9:16 / 16:9 / 1:1) 및 런타임 파라미터를 Zod 스키마로 site-configs/<project>/config.json에 고정합니다.',
+          phaseTag: 'ZOD SCHEMA',
+        },
+        {
+          stepNumber: '02',
+          label: '02 스크립트 & 타이밍',
+          stepTitle: 'SCRIPT & AUDIO TIMING',
+          description:
+            '씬 스크립트를 작성하고 보이스오버/SFX를 생성한 뒤 정확한 오디오 길이(durationInFrames = Math.ceil(sec * fps))를 측정해 A/V 오차 없이 <Series> 타이밍을 잠급니다.',
+          phaseTag: 'ZERO DRIFT',
+        },
+        {
+          stepNumber: '03',
+          label: '03 파운드리 & 보드',
+          stepTitle: 'FOUNDRY & STORYBOARD',
+          description:
+            '표준 캐릭터 리그(Turnaround, Expressions, Pose)와 통일된 조명의 레이어드 배경을 구축하고, 이를 고정된 Start Frame 스토리보드 플레이트로 합성합니다.',
+          phaseTag: 'START FRAMES',
+        },
+        {
+          stepNumber: '04',
+          label: '04 2단계 렌더',
+          stepTitle: '2-STEP RENDER → REMOTION',
+          description:
+            'Step 4A: Google Flow / HyperFrames / Three.js로 개별 모션 클립을 생성합니다. Step 4B: Remotion 4.0 <Series>에서 키네틱 자막, EBU R128 오디오, 클램프 스프링 물리 모션으로 자동 조립합니다.',
+          phaseTag: 'REMOTION 4.0',
+        },
+        {
+          stepNumber: '05',
+          label: '05 QA 게이트키퍼',
+          stepTitle: 'QA GATEKEEPER & FIX',
+          description:
+            '최종 출력 전 verify_audio_gatekeeper.sh, tsc / Zod 검사, 미러 테스트 및 QA 시트 등 자동 검증 스크립트를 실행해 클리핑, 프레이밍 이탈, 리그 오류를 사전 차단합니다.',
+          phaseTag: 'QA GATEKEEPER',
+        },
+        {
+          stepNumber: '06',
+          label: '06 멀티 비율',
+          stepTitle: 'MULTI-RATIO VARIANTS',
+          description:
+            '동일한 Remotion 코드베이스와 Safe-Zone 규칙을 재사용해 UI 겹침이나 피사체 잘림 없이 9:16 릴스/틱톡, 1:1 피드, 16:9 와이드스크린 버전을 렌더링합니다.',
+          phaseTag: 'SAFE-ZONE',
+        },
+        {
+          stepNumber: '07',
+          label: '07 R2 & 퍼블리시',
+          stepTitle: 'R2 CDN & LANDING PUBLISH',
+          description:
+            'onboard-project.ts를 실행해 마스터 MP4와 BTS 클립을 Cloudflare R2에 업로드하고, 스토리보드 PDF 자동 생성 및 showcase.json 반영 후 독립 프로젝트 URL을 배포합니다.',
+          phaseTag: 'R2 + PDF',
+        },
+      ],
+      subTracks: {
+        V3: [
+          {
+            label: 'ZOD SCHEMA',
+            roleNote: '컴파일 타임에 config.json의 컬러, 타이포그래피, 화면비 토큰을 검증합니다.',
+          },
+          {
+            label: 'TIMECODE LOCK',
+            roleNote: '실측된 오디오 스템 길이로 <Series> 시퀀스의 정확한 프레임 예산을 계산합니다.',
+          },
+          {
+            label: 'KINETIC SUBTITLES',
+            roleNote: '고정 FPS 환경에서 클램프 스프링 타이포그래피와 실시간 자막 오버레이를 렌더링합니다.',
+          },
+          {
+            label: 'SAFE-ZONE HUD',
+            roleNote: '9:16, 1:1, 16:9 뷰포트 전반에서 플랫폼 UI 세이프존 여백을 강제합니다.',
+          },
+          {
+            label: 'LANDING PUBLISH',
+            roleNote: 'showcase.json 메타데이터를 채우고 독립 프로젝트 쇼케이스 라우트를 연결합니다.',
+          },
+        ],
+        V2: [
+          {
+            label: 'BRAND TOKENS',
+            roleNote: '클라이언트 브리프에서 디자인 토큰, 포인트 컬러, 타이포 스케일을 추출·고정합니다.',
+          },
+          {
+            label: 'CHAR & ENV FOUNDRY',
+            roleNote: '표준 턴어라운드·표정·포즈 캐릭터 리그와 통일된 배경 세트를 생성합니다.',
+          },
+          {
+            label: 'START FRAMES',
+            roleNote: '모션 렌더링 전 카메라 구도와 조명 연속성이 고정된 Start Frame 플레이트를 합성합니다.',
+          },
+          {
+            label: 'FLOW / HYPERFRAMES',
+            roleNote: '개별 AI 모션 플레이트와 Three.js / HyperFrames 3D 하드웨어 비트를 합성합니다.',
+          },
+          {
+            label: 'MULTI-RATIO CROP',
+            roleNote: '세로형·정사각형·와이드 화면비에 맞춰 포커스 프레이밍과 배경 확장을 자동 조정합니다.',
+          },
+        ],
+        A1: [
+          {
+            label: 'BRIEF VO DRAFT',
+            roleNote: '승인된 스크립트 비트를 현지화 보이스오버 프롬프트와 템포 타깃으로 변환합니다.',
+          },
+          {
+            label: 'AUDIO DURATION CALC',
+            roleNote: '밀리초 단위 오디오 길이를 측정해 Math.ceil(sec * fps) 프레임 수로 변환합니다.',
+          },
+          {
+            label: 'VO STEMS SYNC',
+            roleNote: '개별 보이스오버와 폴리 스템을 Remotion <Sequence> 프레임 경계에 정밀 정렬합니다.',
+          },
+          {
+            label: 'EBU R128 LOUDNORM',
+            roleNote: '클리핑 없이 통합 음량(-14 LUFS)과 트루 피크 상한을 자동 정규화합니다.',
+          },
+        ],
+        A2: [
+          {
+            label: 'ZOD VALIDATE',
+            roleNote: '고비용 렌더링 시작 전 스키마 검증과 TypeScript 타입 체크를 선행합니다.',
+          },
+          {
+            label: 'REMOTION STILL',
+            roleNote: '액트별 키프레임 스틸을 렌더링해 리그와 레이아웃 무결성을 사전 점검합니다.',
+          },
+          {
+            label: 'AUDIO GATEKEEPER',
+            roleNote: 'verify_audio_gatekeeper.sh로 A/V 싱크, 헤드룸, 드롭아웃 0건을 검증합니다.',
+          },
+          {
+            label: 'R2 + PDF BUILD',
+            roleNote: '마스터 MP4와 BTS 에셋을 Cloudflare R2에 업로드하고 스토리보드 PDF를 빌드합니다.',
+          },
+        ],
+      },
+    },
   },
 
   vi: {
@@ -795,7 +1164,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     hero: {
       categoryBadge: '00 // THÔNG SỐ VIDEO-AS-CODE TỰ ĐỘNG HÓA',
-      headline: 'CRABIT KOREA: THE *future* OF **video-as-code**',
+      headline: 'CRABIT KOREA: THE *future* OF *video-as-code*',
       subheadline:
         'Từ 4 dòng kịch bản sơ sài đến hệ sinh thái Video-as-Code thương mại hoàn chỉnh vận hành chuẩn xác 60FPS.',
       badges: {
@@ -825,7 +1194,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     pillars: {
       sectionTag: '01 // ĐỘT PHÁ CHIẾN LƯỢC',
-      sectionTitle: 'BA TRỤ CỘT **giá trị cốt lõi**',
+      sectionTitle: 'BA TRỤ CỘT *giá trị cốt lõi*',
       sectionDesc:
         'Những bổ sung chiến lược giúp chuyển hóa ý tưởng sơ sài thành trải nghiệm thương hiệu chuẩn mực K-Fintech Toss / KakaoBank.',
       pillar1: {
@@ -864,7 +1233,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     pipeline: {
       sectionTag: '02 // QUY TRÌNH ĐỘT PHÁ',
-      sectionTitle: 'QUY TRÌNH KÉP: *dual-track* **architecture**',
+      sectionTitle: 'QUY TRÌNH KÉP: *dual-track* *architecture*',
       sectionDesc:
         'Tách bạch giữa khung cảnh điện ảnh từ AI và chuyển động toán học từ Code, cho phép cập nhật kịch bản tức thì không giới hạn.',
       vsTitle: 'AFTER EFFECTS TRUYỀN THỐNG VS. VIDEO-AS-CODE',
@@ -903,7 +1272,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     telemetrySection: {
       sectionTag: '03 // ĐỘ CHÍNH XÁC TOÁN HỌC',
-      sectionTitle: 'TELEMETRY & **motion physics**',
+      sectionTitle: 'TELEMETRY & *motion physics*',
       sectionDesc:
         'Mọi chuyển động của pixel đều là phương trình giải tích có giới hạn kẹp (clamped bounds). Không sử dụng keyframe thủ công ước lượng.',
       curvesTitle: 'Đường cong Easing Toán học',
@@ -923,7 +1292,7 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     },
     deliverables: {
       sectionTag: '04 // TÀI NGUYÊN SẢN XUẤT',
-      sectionTitle: 'TRUNG TÂM **bàn giao tài nguyên**',
+      sectionTitle: 'TRUNG TÂM *bàn giao tài nguyên*',
       sectionDesc:
         'Toàn bộ sản phẩm bàn giao minh bạch, chuẩn mực sản xuất: mở Storyboard trực quan từ dự án, tải trọn bộ SVG và video master hoàn chỉnh.',
       storyboard: {
@@ -1079,6 +1448,159 @@ export const showcaseDict: Record<Language, ShowcaseDictionary> = {
     footer: {
       copyright: 'CRABIT KOREA // HỆ THỐNG VIDEO-AS-CODE TỰ ĐỘNG HÓA',
       techStack: 'POWERED BY REMOTION 4.0 • REACT 18 • THREE.JS • GOOGLE FLOW AI • CYBERNETIC SWISS BRUTALISM',
+    },
+    nlePipeline: {
+      sectionKicker: '02 QUY TRÌNH SẢN XUẤT // PIPELINE VIDEO-AS-CODE',
+      scrollScrubLabel: 'CUỘN ĐỂ TUA PLAYHEAD',
+      timelineTabLabel: 'PIPELINE 7 BƯỚC',
+      pillarsTabLabel: 'TRỤ CỘT CHIẾN LƯỢC',
+      trackLabels: {
+        V3: 'MÃ & OVERLAY',
+        V2: 'HÌNH ẢNH & FOUNDRY',
+        V1: 'PIPELINE',
+        A1: 'GIỌNG & NHỊP',
+        A2: 'QA & TRIỂN KHAI',
+      },
+      stages: [
+        {
+          stepNumber: '01',
+          label: '01 BRIEF & ZOD',
+          stepTitle: 'BRIEF & ZOD CONTRACT',
+          description:
+            'Khóa brief khách hàng, bảng màu thương hiệu, typography, tỷ lệ khung hình (9:16 / 16:9 / 1:1) và tham số runtime trong site-configs/<project>/config.json bằng Zod Schema.',
+          phaseTag: 'ZOD SCHEMA',
+        },
+        {
+          stepNumber: '02',
+          label: '02 KỊCH BẢN & NHỊP',
+          stepTitle: 'SCRIPT & AUDIO TIMING',
+          description:
+            'Soạn kịch bản phân cảnh, tạo voiceover/SFX và đo chính xác thời lượng audio (durationInFrames = Math.ceil(sec * fps)) để khóa nhịp <Series> không lệch hình-tiếng.',
+          phaseTag: 'ZERO DRIFT',
+        },
+        {
+          stepNumber: '03',
+          label: '03 FOUNDRY & BOARD',
+          stepTitle: 'FOUNDRY & STORYBOARD',
+          description:
+            'Đúc bộ rig nhân vật chuẩn (Turnaround, Expressions, Pose) và bối cảnh đa lớp đồng nhất ánh sáng, sau đó ghép thành các khung Start Frame storyboard cố định.',
+          phaseTag: 'START FRAMES',
+        },
+        {
+          stepNumber: '04',
+          label: '04 RENDER 2 BƯỚC',
+          stepTitle: '2-STEP RENDER → REMOTION',
+          description:
+            'Bước 4A: Render các clip chuyển động rời qua Google Flow / HyperFrames / Three.js. Bước 4B: Lắp ráp tự động trong Remotion 4.0 <Series> cùng phụ đề động, âm thanh EBU R128 và vật lý lò xo.',
+          phaseTag: 'REMOTION 4.0',
+        },
+        {
+          stepNumber: '05',
+          label: '05 QA GATEKEEPER',
+          stepTitle: 'QA GATEKEEPER & FIX',
+          description:
+            'Chạy script kiểm định tự động (verify_audio_gatekeeper.sh, kiểm tra tsc / Zod, Mirror Test & bảng QA) để bắt lỗi méo tiếng, lệch khung hình hoặc sai rig trước khi xuất bản.',
+          phaseTag: 'QA GATEKEEPER',
+        },
+        {
+          stepNumber: '06',
+          label: '06 ĐA TỶ LỆ',
+          stepTitle: 'MULTI-RATIO VARIANTS',
+          description:
+            'Tái sử dụng cùng codebase Remotion và quy tắc Safe-Zone để xuất các biến thể tỷ lệ (9:16 Reels/TikTok, 1:1 Feed, 16:9 Widescreen) không đè UI hay cắt chủ thể.',
+          phaseTag: 'SAFE-ZONE',
+        },
+        {
+          stepNumber: '07',
+          label: '07 R2 & XUẤT BẢN',
+          stepTitle: 'R2 CDN & LANDING PUBLISH',
+          description:
+            'Chạy onboard-project.ts để đẩy Master MP4 & clip hậu trường lên Cloudflare R2, tự động tạo Storyboard PDF, điền showcase.json và xuất bản URL dự án độc lập.',
+          phaseTag: 'R2 + PDF',
+        },
+      ],
+      subTracks: {
+        V3: [
+          {
+            label: 'ZOD SCHEMA',
+            roleNote: 'Kiểm tra bảng màu, typography và token tỷ lệ trong config.json ngay lúc biên dịch.',
+          },
+          {
+            label: 'TIMECODE LOCK',
+            roleNote: 'Tính toán chính xác ngân sách frame từ độ dài stem audio cho chuỗi <Series>.',
+          },
+          {
+            label: 'KINETIC SUBTITLES',
+            roleNote: 'Render chữ chuyển động theo lò xo giới hạn biên và lớp phụ đề tại FPS cố định.',
+          },
+          {
+            label: 'SAFE-ZONE HUD',
+            roleNote: 'Áp vùng an toàn UI nền tảng trên cả 3 tỷ lệ khung hình 9:16, 1:1 và 16:9.',
+          },
+          {
+            label: 'LANDING PUBLISH',
+            roleNote: 'Cập nhật metadata vào showcase.json và kích hoạt đường dẫn showcase riêng.',
+          },
+        ],
+        V2: [
+          {
+            label: 'BRAND TOKENS',
+            roleNote: 'Khóa design token, mã màu nhấn và thang typography từ brief khách hàng.',
+          },
+          {
+            label: 'CHAR & ENV FOUNDRY',
+            roleNote: 'Tạo rig nhân vật chuẩn Turnaround, Expression, Pose cùng bối cảnh nền đồng bộ.',
+          },
+          {
+            label: 'START FRAMES',
+            roleNote: 'Ghép bố cục camera và ánh sáng liên kết thành các plate Start Frame trước khi render.',
+          },
+          {
+            label: 'FLOW / HYPERFRAMES',
+            roleNote: 'Tổng hợp các clip AI rời và phân cảnh 3D Three.js / HyperFrames.',
+          },
+          {
+            label: 'MULTI-RATIO CROP',
+            roleNote: 'Tự động căn chỉnh điểm nhìn và mở rộng nền cho khung dọc, vuông và ngang.',
+          },
+        ],
+        A1: [
+          {
+            label: 'BRIEF VO DRAFT',
+            roleNote: 'Chuyển các nhịp kịch bản đã duyệt thành prompt đọc thoại và mục tiêu tiết tấu.',
+          },
+          {
+            label: 'AUDIO DURATION CALC',
+            roleNote: 'Đo thời lượng từng file audio (ms) và quy đổi sang số frame Math.ceil(sec * fps).',
+          },
+          {
+            label: 'VO STEMS SYNC',
+            roleNote: 'Khớp từng stem voiceover và foley vào đúng ranh giới frame của <Sequence>.',
+          },
+          {
+            label: 'EBU R128 LOUDNORM',
+            roleNote: 'Chuẩn hóa độ lớn tổng thể (-14 LUFS) và ngưỡng peak an toàn không méo tiếng.',
+          },
+        ],
+        A2: [
+          {
+            label: 'ZOD VALIDATE',
+            roleNote: 'Chạy kiểm tra Zod schema và TypeScript trước khi khởi động bước render nặng.',
+          },
+          {
+            label: 'REMOTION STILL',
+            roleNote: 'Xuất ảnh still kiểm tra keyframe từng hồi để rà soát rig và bố cục.',
+          },
+          {
+            label: 'AUDIO GATEKEEPER',
+            roleNote: 'Chạy verify_audio_gatekeeper.sh bảo đảm đồng bộ A/V, headroom và không mất tiếng.',
+          },
+          {
+            label: 'R2 + PDF BUILD',
+            roleNote: 'Đẩy Master MP4 & BTS lên Cloudflare R2 và biên dịch tài liệu Storyboard PDF.',
+          },
+        ],
+      },
     },
   },
 };

@@ -5,6 +5,34 @@ export const CRABIT_PROJECT_DATA: ProjectComprehensive = {
   // ─── 01. ĐỊNH DANH HERO (IDENTITY) ───
   id: 'crabit-korea',
   createdAt: '2026-11-11',
+  brandLogo: {
+    src: '/characters/Crabit/mascot_crabit_carat_crystal.svg',
+    alt: 'CRABIT KOREA',
+    wordmark: 'CRABIT',
+  },
+  lobbyClips: [
+    {
+      id: 'crabit-shot02',
+      title: 'Crabit Korea — Handover',
+      tag: '01 // CRABIT • SHOT 02',
+      videoUrl: '/flow_plates/ready/flow_shot02_handover.mp4',
+      posterUrl: '/storyboard/Crabit/2.svg',
+    },
+    {
+      id: 'crabit-shot04',
+      title: 'Crabit Korea — Active Study',
+      tag: '02 // CRABIT • SHOT 04',
+      videoUrl: '/flow_plates/ready/flow_shot04_active_study.mp4',
+      posterUrl: '/storyboard/Crabit/4.svg',
+    },
+    {
+      id: 'crabit-shot05',
+      title: 'Crabit Korea — Gate Takeoff',
+      tag: '03 // CRABIT • SHOT 05',
+      videoUrl: '/flow_plates/ready/flow_shot05_gate_takeoff.mp4',
+      posterUrl: '/storyboard/Crabit/5.svg',
+    },
+  ],
   title: 'Crabit Korea Commercial',
   client: 'Crabit Korea',
   categoryBadge: 'K-FINTECH 3D',

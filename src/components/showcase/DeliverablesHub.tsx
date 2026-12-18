@@ -45,7 +45,7 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
   };
 
   return (
-    <div id="deliverables" className="py-12 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto text-center brutalist-strict">
+    <div id="deliverables" className="py-12 layout-shell text-center">
       {/* SECTION HEADER */}
       <div className="mb-10 text-center max-w-3xl mx-auto border-b border-[var(--line)] pb-6">
         <div className="inline-flex items-center gap-2 type-telemetry-tag text-[var(--fg-2)] px-2.5 py-1 bg-[var(--surface-2)] border border-[var(--line)] mb-3">
@@ -66,7 +66,7 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
       {/* GRID NÚT BÀN GIAO (90% MONOCHROME 1PX HAIRLINES) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-left">
         {/* Nút 1: Storyboard Showcase */}
-        <div className="p-6 bg-[var(--surface-2)]/80 border border-[var(--line)] hover:border-[var(--accent-sec)] transition-colors flex flex-col justify-between group relative">
+        <div className="p-6 glass-panel hover:border-[var(--accent-sec)] transition-colors flex flex-col justify-between group relative">
           <div>
             <div className="flex items-center justify-between mb-4">
               <span className="type-telemetry-tag text-[var(--fg-3)]">[ 01 // SPEC ]</span>
@@ -109,7 +109,7 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
           <a
             href={activeProject.downloads.assetsZip}
             download
-            className="p-6 bg-[var(--surface-2)]/80 border border-[var(--line)] hover:border-[var(--accent-sec)] transition-colors flex flex-col justify-between group relative"
+            className="p-6 glass-panel hover:border-[var(--accent-sec)] transition-colors flex flex-col justify-between group relative"
           >
             <div>
               <div className="flex items-center justify-between mb-4">
@@ -141,12 +141,12 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
           </a>
         )}
 
-        {/* Nút 3: MP4 Master Commercial (Primary Focal Card with Subtle Project Ambient Shadow) */}
+        {/* Nút 3: MP4 Master Commercial (Primary Focal Card with Subtle Accent Lip & Project Ambient Shadow) */}
         <div
           style={{
-            boxShadow: `0 20px 54px -20px color-mix(in srgb, ${activeProject.themeColor} 14%, transparent)`,
+            boxShadow: `inset 0 1px 0 color-mix(in srgb, var(--accent) 55%, rgba(255, 255, 255, 0.25)), inset 1px 0 0 rgba(255, 255, 255, 0.06), 0 24px 64px -20px rgba(0, 0, 0, 0.84), 0 20px 54px -20px color-mix(in srgb, ${activeProject.themeColor} 16%, transparent)`,
           }}
-          className="p-6 bg-[var(--surface-2)] border border-[var(--accent)] transition-colors flex flex-col justify-between group relative"
+          className="p-6 glass-panel border-[var(--accent)] transition-colors flex flex-col justify-between group relative"
         >
           <div>
             <div className="flex items-center justify-between mb-4">
@@ -198,7 +198,7 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
         <button
           type="button"
           onClick={() => setShowManualModal(true)}
-          className="p-6 bg-[var(--surface-2)]/80 border border-[var(--line)] hover:border-[var(--accent)] transition-colors flex flex-col justify-between group cursor-pointer text-left relative"
+          className="p-6 glass-panel hover:border-[var(--accent)] transition-colors flex flex-col justify-between group cursor-pointer text-left relative"
         >
           <div>
             <div className="flex items-center justify-between mb-4">
@@ -224,7 +224,7 @@ export const DeliverablesHub: React.FC<DeliverablesHubProps> = ({
 
       {/* POPUP MODAL: "THE MANUAL TRAP" (CÚ TWIST CHIẾN LƯỢC) */}
       {showManualModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 brutalist-strict">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4">
           <div className="bg-[var(--surface)] border-2 border-[var(--accent-sec)] p-6 sm:p-10 max-w-lg w-full text-center relative shadow-cyan-glow animate-in fade-in zoom-in duration-150">
             {/* Close Button */}
             <button

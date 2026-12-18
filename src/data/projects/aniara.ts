@@ -8,6 +8,35 @@ export const ANIARA_PROJECT_DATA: ProjectComprehensive = {
   // ─── BLOCK 1: HERO IDENTITY ───
   id: 'aniara',
   createdAt: '2026-12-13',
+  brandLogo: {
+    src: '/characters/Aniara/grit_clay_mantis.png',
+    alt: 'ANIARA',
+    wordmark: 'ANIARA',
+    roundedIcon: true,
+  },
+  lobbyClips: [
+    {
+      id: 'aniara-s01',
+      title: 'ANIARA — S01 Clay Mantis',
+      tag: '01 // ANIARA • S01',
+      videoUrl: 'https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/aniara/behind_the_seams/weave_media/s01_clay_mantis.mp4',
+      posterUrl: '/storyboard/aniara/s01_greenhouse_mantis.png',
+    },
+    {
+      id: 'aniara-s04a2',
+      title: 'ANIARA — S04A2 Dandelion',
+      tag: '02 // ANIARA • S04A2',
+      videoUrl: 'https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/aniara/behind_the_seams/weave_media/s04a2_loam_dandelion.mp4',
+      posterUrl: '/storyboard/aniara/s04a_dandelion_pickup.png',
+    },
+    {
+      id: 'aniara-s05a',
+      title: 'ANIARA — S05A Wire Cyber',
+      tag: '03 // ANIARA • S05A',
+      videoUrl: 'https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/aniara/behind_the_seams/weave_media/s05a_wire_cyber.mp4',
+      posterUrl: '/storyboard/aniara/s05a_cera_wire_composite.png',
+    },
+  ],
   title: 'ANIARA — 90s Claymation & 3D Orbital Short',
   client: 'ANIARA // AI FILM & 3D ORBITAL',
   categoryBadge: '90S CLAYMATION & 3D ORBITAL SHORT',

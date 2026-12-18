@@ -88,8 +88,9 @@ export function parseEditorialText(input: string): EditorialSegment[] {
     }
 
     if (ch === '*') {
+      const isDouble = index + 1 < input.length && input[index + 1] === '*';
       let closingIndex = -1;
-      let cursor = index + 1;
+      let cursor = index + (isDouble ? 2 : 1);
       let editorialContent = '';
 
       while (cursor < input.length) {
@@ -102,7 +103,16 @@ export function parseEditorialText(input: string): EditorialSegment[] {
           cursor += 2;
           continue;
         }
-        if (input[cursor] === '*') {
+        if (isDouble) {
+          if (
+            input[cursor] === '*' &&
+            cursor + 1 < input.length &&
+            input[cursor + 1] === '*'
+          ) {
+            closingIndex = cursor;
+            break;
+          }
+        } else if (input[cursor] === '*') {
           closingIndex = cursor;
           break;
         }
@@ -113,7 +123,7 @@ export function parseEditorialText(input: string): EditorialSegment[] {
       if (closingIndex !== -1 && editorialContent.length > 0) {
         flushPlain();
         segments.push({ text: editorialContent, editorial: true });
-        index = closingIndex + 1;
+        index = closingIndex + (isDouble ? 2 : 1);
         continue;
       }
     }

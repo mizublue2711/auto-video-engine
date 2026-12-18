@@ -93,7 +93,7 @@ export const StrategicPillars: React.FC<StrategicPillarsProps> = ({
   }
 
   return (
-    <section id="brand-assets" className="py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto brutalist-strict">
+    <section id="brand-assets" className="py-24 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto">
       {/* SECTION HEADER */}
       <div className="mb-14 text-center md:text-left border-b border-[var(--line)] pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>

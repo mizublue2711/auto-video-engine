@@ -99,17 +99,15 @@ body {
 }
 
 /* ==========================================================================
-   STRICT 0PX GEOMETRY INVARIANT (ISOLATED FROM KEEPSAKE 16PX FOLDER)
+   SHARED LAYOUT SHELL (1600PX IBAD VIEWPORT PROPORTIONS)
    ========================================================================== */
-.hud-sharp,
-.hud-sharp :not(.keepsake-container):not(.keepsake-container *):not(.cylinder-card):not(.cylinder-card *):not(.cylinder-reflection):not(.cylinder-reflection *):not(.slogan-video-pill):not(.slogan-video-pill *),
-.hud-sharp :not(.keepsake-container):not(.keepsake-container *):not(.cylinder-card):not(.cylinder-card *):not(.cylinder-reflection):not(.cylinder-reflection *):not(.slogan-video-pill):not(.slogan-video-pill *)::before,
-.hud-sharp :not(.keepsake-container):not(.keepsake-container *):not(.cylinder-card):not(.cylinder-card *):not(.cylinder-reflection):not(.cylinder-reflection *):not(.slogan-video-pill):not(.slogan-video-pill *)::after,
-.brutalist-strict,
-.brutalist-strict :not(.keepsake-container):not(.keepsake-container *):not(.slogan-video-pill):not(.slogan-video-pill *),
-.brutalist-strict :not(.keepsake-container):not(.keepsake-container *):not(.slogan-video-pill):not(.slogan-video-pill *)::before,
-.brutalist-strict :not(.keepsake-container):not(.keepsake-container *):not(.slogan-video-pill):not(.slogan-video-pill *)::after {
-  border-radius: 0px !important;
+.layout-shell {
+  width: 100%;
+  max-width: var(--max, 1600px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 2.8vw, 40px);
+  padding-right: clamp(16px, 2.8vw, 40px);
 }
 
 .slogan-video-pill {
@@ -236,13 +234,19 @@ body {
    OBSIDIAN FROSTED GLASS & TECHNICAL CORNER BRACKETS (HUD)
    ========================================================================== */
 .glass-panel {
-  background: rgba(17, 17, 20, 0.56);
-  backdrop-filter: blur(18px) saturate(155%);
-  -webkit-backdrop-filter: blur(18px) saturate(155%);
-  border: 1px solid var(--line);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(17, 17, 20, 0.64) 45%,
+    rgba(7, 7, 8, 0.82) 100%
+  );
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 22px 60px -24px rgba(0, 0, 0, 0.78);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 24px 64px -20px rgba(0, 0, 0, 0.84);
 }
 
 .hud-brackets {
@@ -420,4 +424,36 @@ html.is-reduced .slogan-marquee-track-right {
 .slogan-marquee-hollow {
   color: transparent;
   -webkit-text-stroke: 1px var(--fg-3);
+}
+
+/* ==========================================================================
+   CLIENT LOGO MARQUEE (#cinema-lobby)
+   ========================================================================== */
+@keyframes client-logo-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.client-logo-marquee-track {
+  animation: client-logo-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.client-logo-marquee-track:hover,
+.client-logo-marquee-track:focus-within {
+  animation-play-state: paused;
+}
+
+html.is-reduced .client-logo-marquee-track {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-logo-marquee-track {
+    animation: none !important;
+  }
 }

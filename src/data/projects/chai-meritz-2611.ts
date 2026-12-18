@@ -5,6 +5,33 @@ export const CHAI_PROJECT_DATA: ProjectComprehensive = {
   // ─── 01. ĐỊNH DANH HERO (IDENTITY) ───
   id: 'chai-meritz-2611',
   createdAt: '2026-11-10',
+  brandLogo: {
+    src: '/assets/chai/logo/logo_wh.png',
+    alt: 'MERITZ PARTNERS × CHAI',
+  },
+  lobbyClips: [
+    {
+      id: 'chai-cut01',
+      title: 'Chai × Meritz — Cut 01',
+      tag: '01 // CHAI • CUT 01',
+      videoUrl: '/assets/chai/video/cut_01.mp4',
+      posterUrl: '/assets/chai/storyboard/plate_01.png',
+    },
+    {
+      id: 'chai-cut02',
+      title: 'Chai × Meritz — Cut 02',
+      tag: '02 // CHAI • CUT 02',
+      videoUrl: '/assets/chai/video/cut_02.mp4',
+      posterUrl: '/assets/chai/storyboard/plate_02.png',
+    },
+    {
+      id: 'chai-cut05',
+      title: 'Chai × Meritz — Cut 05',
+      tag: '03 // CHAI • CUT 05',
+      videoUrl: '/assets/chai/video/cut_05.mp4',
+      posterUrl: '/assets/chai/storyboard/plate_05.png',
+    },
+  ],
   title: 'Chai Communication × Meritz Partners: Joseon Short Drama Ad',
   client: 'Chai Communication (Agency of the Year 2026) / Meritz Partners',
   categoryBadge: 'K-DRAMA PERFORMANCE AD (AI VIDEO-AS-CODE)',

@@ -307,8 +307,8 @@ const SCOPED_STYLES = `
   border-radius: var(--_radius-lg);
   overflow: hidden;
   box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.62),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 28px 70px -18px rgba(0, 0, 0, 0.85);
 }
 
 .cap-nle-root *,
@@ -318,9 +318,17 @@ const SCOPED_STYLES = `
 }
 
 .cap-nle-glass-shell {
-  background: linear-gradient(180deg, rgba(11, 11, 13, 0.88) 0%, rgba(17, 17, 20, 0.94) 100%);
-  backdrop-filter: blur(var(--_blur));
-  -webkit-backdrop-filter: blur(var(--_blur));
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(14, 14, 18, 0.78) 50%,
+    rgba(7, 7, 8, 0.92) 100%
+  );
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 28px 70px -18px rgba(0, 0, 0, 0.85);
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -677,6 +685,9 @@ const SCOPED_STYLES = `
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--_text-muted);
+  box-shadow:
+    12px 0 28px rgba(0, 0, 0, 0.78),
+    2px 0 8px rgba(0, 0, 0, 0.45);
 }
 
 .cap-nle-ruler-interactive {
@@ -739,15 +750,22 @@ const SCOPED_STYLES = `
   background: rgba(12, 12, 16, 0.94);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    12px 0 28px rgba(0, 0, 0, 0.78),
+    2px 0 8px rgba(0, 0, 0, 0.45);
 }
 
 .cap-nle-track-header {
-  height: 48px;
+  height: 54px;
   padding: 0 12px;
   display: flex;
   align-items: center;
   gap: 8px;
   border-bottom: 1px solid var(--_border);
+}
+
+.cap-nle-track-header-audio {
+  height: 60px;
 }
 
 .cap-nle-track-header:last-child {
@@ -814,7 +832,7 @@ const SCOPED_STYLES = `
 
 .cap-nle-lane {
   position: relative;
-  height: 48px;
+  height: 54px;
   border-bottom: 1px solid var(--_border);
   background-image: linear-gradient(
     to right,
@@ -830,6 +848,7 @@ const SCOPED_STYLES = `
 }
 
 .cap-nle-lane-audio {
+  height: 60px;
   background-color: rgba(7, 7, 10, 0.35);
 }
 
@@ -940,16 +959,46 @@ const SCOPED_STYLES = `
 
 .cap-nle-waveform {
   position: absolute;
-  inset: 4px 6px;
+  top: 22px;
+  bottom: 4px;
+  left: 6px;
+  right: 6px;
   width: calc(100% - 12px);
-  height: calc(100% - 8px);
-  opacity: 1;
+  height: calc(100% - 26px);
+  opacity: 0.42;
   pointer-events: none;
   z-index: 1;
 }
 
 .cap-nle-clip-active .cap-nle-waveform {
-  opacity: 1;
+  opacity: 0.72;
+}
+
+.cap-nle-lane-audio .cap-nle-clip {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-top: 5px;
+}
+
+.cap-nle-lane-audio .cap-nle-clip .cap-nle-clip-body {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 0 2px;
+}
+
+.cap-nle-lane-audio .cap-nle-clip .cap-nle-clip-label {
+  font-size: 10px;
+  line-height: 1.2;
+  flex-shrink: 0;
+}
+
+.cap-nle-lane-audio .cap-nle-clip .cap-nle-clip-tc {
+  font-size: 9px;
+  line-height: 1.2;
+  margin-top: 0;
+  opacity: 0.75;
 }
 
 /* Scrub Playhead */
@@ -1707,7 +1756,11 @@ export const NleProcessSimulator: React.FC<NleProcessSimulatorProps> = ({
                       return (
                         <div
                           key={track.id}
-                          className="cap-nle-track-header"
+                          className={
+                            track.kind === 'audio'
+                              ? 'cap-nle-track-header cap-nle-track-header-audio'
+                              : 'cap-nle-track-header'
+                          }
                           title={`${track.id} — ${label}`}
                         >
                           <span className="cap-nle-track-badge">
@@ -1771,6 +1824,7 @@ export const NleProcessSimulator: React.FC<NleProcessSimulatorProps> = ({
                               <button
                                 key={clip.id}
                                 type="button"
+                                data-track={track.id}
                                 className={[
                                   'cap-nle-clip',
                                   isActive ? 'cap-nle-clip-active' : '',

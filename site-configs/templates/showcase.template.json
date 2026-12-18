@@ -1,0 +1,146 @@
+{
+  "id": "my-project-id",
+  "title": "PROJECT TITLE — 60s AI Video-as-Code Commercial",
+  "client": "CLIENT NAME // CAMPAIGN",
+  "categoryBadge": "AI VIDEO-AS-CODE (REMOTION + GENIE 4)",
+  "themeColor": "#00E5FF",
+  "aspectRatio": "16:9",
+  "tagline": {
+    "vi": "Mô tả ngắn gọn chiến dịch (Tiếng Việt)",
+    "en": "Short campaign tagline (English)",
+    "kr": "캠페인 한 줄 요약 (한국어)"
+  },
+  "heroSummary": {
+    "vi": "Tóm tắt kiến trúc sản xuất 2 luồng.",
+    "en": "Summary of the dual-track production architecture.",
+    "kr": "듀얼 트랙 프로덕션 아키텍처 요약."
+  },
+  "lobbyClips": [
+    {
+      "id": "my-project-clip-01",
+      "title": "PROJECT — Clip 01",
+      "tag": "01 // PROJECT • SHOT 01",
+      "videoUrl": "behind_the_seams/clip_01.mp4",
+      "posterUrl": "storyboard/plate_01.png"
+    },
+    {
+      "id": "my-project-clip-02",
+      "title": "PROJECT — Clip 02",
+      "tag": "02 // PROJECT • SHOT 02",
+      "videoUrl": "behind_the_seams/clip_02.mp4",
+      "posterUrl": "storyboard/plate_02.png"
+    },
+    {
+      "id": "my-project-clip-03",
+      "title": "PROJECT — Clip 03",
+      "tag": "03 // PROJECT • SHOT 03",
+      "videoUrl": "behind_the_seams/clip_03.mp4",
+      "posterUrl": "storyboard/plate_03.png"
+    }
+  ],
+  "video": {
+    "type": "mp4-direct",
+    "mp4Url": "master.mp4",
+    "durationInFrames": 1440,
+    "fps": 24
+  },
+  "telemetry": {
+    "fps": 24,
+    "totalFrames": 1440,
+    "renderTime": "42s",
+    "resolution": "1920x1080",
+    "audioSpec": "48kHz / -14 LUFS",
+    "linesOfCode": 1200
+  },
+  "characterCastRigs": [
+    {
+      "id": "lead-character",
+      "name": { "vi": "Nhân vật chính", "en": "Lead Character", "kr": "메인 캐릭터" },
+      "roleTag": { "vi": "PROTAGONIST", "en": "PROTAGONIST", "kr": "주인공" },
+      "fileName": "lead.svg",
+      "fileSize": "48 KB",
+      "ratio": "1:1",
+      "svgUrl": "characters/lead.svg",
+      "specs": {
+        "vi": { "structure": "Vector Rig", "metrics": "1024x1024", "ratioBreakdown": "Head 1:4", "groundContact": "Y=0" },
+        "en": { "structure": "Vector Rig", "metrics": "1024x1024", "ratioBreakdown": "Head 1:4", "groundContact": "Y=0" },
+        "kr": { "structure": "벡터 리그", "metrics": "1024x1024", "ratioBreakdown": "두신비 1:4", "groundContact": "Y=0" }
+      }
+    }
+  ],
+  "architecture": {
+    "visualTrack": {
+      "tool": "Google Flow / Genie 4",
+      "role": { "vi": "Tạo sinh bối cảnh & clean plates", "en": "Clean plate & motion generation", "kr": "클린 플레이트 및 모션 생성" }
+    },
+    "codeTrack": {
+      "tool": "Remotion 4 + Three.js",
+      "role": { "vi": "Điều phối timeline tất định", "en": "Deterministic timeline orchestration", "kr": "결정론적 타임라인 오케스트레이션" }
+    },
+    "guardrails": ["EBU R128 -14 LUFS", "Clamped Remotion interpolations"]
+  },
+  "sceneMatrix": [
+    {
+      "cutNumber": "CUT 01",
+      "frameRange": "Frame 0 - 120 (0.0s – 5.0s)",
+      "title": { "vi": "Mở đầu", "en": "Opening", "kr": "오프닝" },
+      "visualPrompt": "Cinematic establishing shot",
+      "koreanDialogue": "",
+      "translation": { "vi": "...", "en": "...", "kr": "..." },
+      "remotionPhysics": "spring({ damping: 14, stiffness: 120 })"
+    }
+  ],
+  "behindTheSeams": [
+    {
+      "folder": "weave_media",
+      "title": { "vi": "Cảnh hậu trường", "en": "Behind the Seams", "kr": "비하인드 씬" },
+      "items": [
+        { "src": "behind_the_seams/clip_01.mp4", "label": "Clip 01", "type": "video" }
+      ]
+    }
+  ],
+  "productionBlueprint": {
+    "sectionTitle": { "vi": "Bản vẽ sản xuất", "en": "Production Blueprint", "kr": "프로덕션 블루프린트" },
+    "subtitle": { "vi": "Chi tiết từng phân cảnh", "en": "Scene-by-scene breakdown", "kr": "장면별 상세 스펙" },
+    "pdfLabel": { "vi": "Tải Storyboard PDF", "en": "Download Storyboard PDF", "kr": "스토리보드 PDF 다운로드" },
+    "scenes": [
+      {
+        "id": "01",
+        "tabLabel": "CUT 01",
+        "phaseTag": { "vi": "PHA 01", "en": "ACT 01", "kr": "액트 01" },
+        "title": { "vi": "Mở đầu", "en": "Opening", "kr": "오프닝" },
+        "timecode": "000 – 120 (5.0s @ 24fps)",
+        "plateImageUrl": "storyboard/plate_01.png",
+        "voiceover": { "vn": "...", "en": "...", "kr": "..." },
+        "visualActing": { "vi": "...", "en": "...", "kr": "..." },
+        "motionSpecs": { "vi": "...", "en": "...", "kr": "..." },
+        "audioSfxCue": { "vi": "...", "en": "...", "kr": "..." }
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "MasterCompositeScene.tsx",
+      "category": "3D Mesh",
+      "role": { "vi": "Điều phối cảnh chính", "en": "Master scene orchestrator", "kr": "마스터 씬 오케스트레이터" },
+      "techStack": "Remotion + React"
+    }
+  ],
+  "comparison": [
+    {
+      "criteria": { "vi": "Thời gian render", "en": "Render turnaround", "kr": "렌더 소요 시간" },
+      "traditionalAe": "3–5 days manual",
+      "videoAsCode": "42s deterministic"
+    }
+  ],
+  "downloads": {
+    "storyboardPdf": "downloads/storyboard.pdf",
+    "mp4Master": "master.mp4",
+    "aeTrapConfig": {
+      "title": { "vi": "Cảnh báo dựng thủ công", "en": "Manual AE Rebuild Warning", "kr": "수동 AE 재구성 경고" },
+      "bodyText": { "vi": "...", "en": "...", "kr": "..." },
+      "hireUrl": "mailto:hello@autovideoengine.dev"
+    }
+  },
+  "cliCommand": "npm run onboard:project -- <source-dir> my-project-id"
+}

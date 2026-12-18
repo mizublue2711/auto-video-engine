@@ -84,7 +84,7 @@ const rotY = interpolate(frame, [0, 48], [0, 360], {
   const editorialLang = currentLang === 'kr' ? 'ko' : currentLang;
 
   return (
-    <div id="pipeline" className="py-8 sm:py-10 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto brutalist-strict">
+    <div id="pipeline" className="py-8 sm:py-10 layout-shell">
       {!compactRunbook && (
         <>
           {/* SECTION HEADER */}

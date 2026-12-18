@@ -2,6 +2,8 @@
 
 export type SupportedLang = 'vi' | 'kr' | 'en';
 
+export type ProjectMode = 'performance_ad' | 'narrative_film';
+
 export interface SceneCutDetail {
   cutNumber: string;        // "CUT 01"
   frameRange: string;       // "Frame 0 - 120 (0.0s – 5.0s)"
@@ -10,6 +12,9 @@ export interface SceneCutDetail {
   koreanDialogue: string;   // Lời thoại tiếng Hàn
   translation: Record<SupportedLang, string>;
   remotionPhysics: string;  // Motion tokens / Spring / Shaders
+  stageRole?: Record<SupportedLang, string>;
+  viewerJourney?: Record<SupportedLang, { stage: string; note: string }>;
+  clipUrl?: string;
 }
 
 export interface ProductionBlueprintScene {
@@ -32,6 +37,9 @@ export interface ProductionBlueprintScene {
   motionSpecs: Record<SupportedLang, string>;
   audioSfxCue: Record<SupportedLang, string>;
   depthPerspective?: Record<SupportedLang, string>;
+  stageRole?: Record<SupportedLang, string>;
+  viewerJourney?: Record<SupportedLang, { stage: string; note: string }>;
+  clipUrl?: string;
 }
 
 export interface LegoComponentItem {
@@ -94,13 +102,31 @@ export interface PipelineCodeSnippet {
   code: string;
 }
 
+export interface LobbyClipItem {
+  id: string;
+  title: string;
+  tag: string;
+  videoUrl: string;
+  posterUrl: string;
+}
+
+export interface ProjectBrandLogo {
+  src: string;
+  alt: string;
+  wordmark?: string;
+  roundedIcon?: boolean;
+}
+
 export interface ProjectComprehensive {
   // ─── KHỐI 1: ĐỊNH DANH & HERO IDENTITY ───
   id: string;               // 'chai-meritz-2611' | 'crabit-korea'
   createdAt?: string;       // ISO date (YYYY-MM-DD) or full ISO timestamp for newest-first sorting
+  brandLogo?: ProjectBrandLogo;
+  lobbyClips?: LobbyClipItem[];
   title: string;
   client: string;
   categoryBadge: string;    // 'K-DRAMA PERFORMANCE AD (AI VIDEO-AS-CODE)' | 'K-FINTECH 3D'
+  projectMode?: ProjectMode;
   themeColor: string;       // '#FF6B00' | '#00E5FF'
   aspectRatio: '16:9' | '9:16' | '1:1';
   tagline: Record<SupportedLang, string>;

@@ -1,14 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "projectRegistry": "auto-video-engine",
-  "currentActiveProject": "puffy",
+  "currentActiveProject": "wemade-anipang3",
   "currentPhase": "INTERACTIVE_PIPELINE_RUNBOOK_DYNAMIC",
   "status": "COMPLETED",
   "activeWorker": "An",
-  "lastCompletedAction": "Made INTERACTIVE PIPELINE RUNBOOK code snippets dynamic for aniara, puffy, and chai-meritz-2611 with MasterCompositeScene.tsx fallback for crabit-korea",
+  "lastCompletedAction": "Onboarded, audio-verified, and pushed to R2 for wemade-anipang3",
   "verifiedR2Urls": {
-    "aniara": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/aniara/aniara_film_90s.mp4"
+    "aniara": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/aniara/aniara_film_90s.mp4",
+    "wemade-anipang3": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/wemade-anipang3/anipang3_water_ad_30s.mp4"
   },
   "pendingApprovals": [],
-  "lastModified": "2026-12-15T02:14:00.000Z"
+  "lastModified": "2026-12-18T07:04:28.118Z"
 }

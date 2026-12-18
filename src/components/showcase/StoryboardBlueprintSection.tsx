@@ -1,8 +1,24 @@
-import React, { useState, useEffect } from 'react';
-import { Download, ChevronLeft, ChevronRight, Maximize2, ImageOff } from 'lucide-react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
+import {
+  Download,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  ImageOff,
+  Play,
+  Square,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 import { ShowcaseDictionary } from '../../i18n/showcaseDict';
 import { ProjectComprehensive, SupportedLang } from '../../data/types';
 import { EditorialMixText } from '../../sub_assemblies/motion/EditorialMixText';
+import {
+  formatTimecodeSec,
+  getModeLabels,
+  parseTimeRange,
+  resolveProjectMode,
+} from './screeningStageUtils';
 
 interface StoryboardBlueprintSectionProps {
   dict: ShowcaseDictionary['storyboardViewer'];
@@ -64,14 +80,25 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
 }) => {
   const [activeIdx, setActiveIdx] = useState(0);
   const [imgError, setImgError] = useState(false);
+  const [previewCut, setPreviewCut] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+  const cutVideoRef = useRef<HTMLVideoElement>(null);
 
   const blueprint = activeProject.productionBlueprint;
   const scenes = blueprint?.scenes ?? [];
+  const fps = Math.max(1, activeProject.video.fps || activeProject.telemetry.fps || 24);
+  const totalDurationSec = Math.max(1, activeProject.video.durationInFrames / fps);
+  const modeLabels = useMemo(
+    () => getModeLabels(resolveProjectMode(activeProject), currentLang),
+    [activeProject, currentLang]
+  );
 
-  // Reset active scene index & image error state when switching projects
+  // Reset active scene index, image error & preview state when switching projects
   useEffect(() => {
     setActiveIdx(0);
     setImgError(false);
+    setPreviewCut(false);
+    setIsMuted(true);
   }, [activeProject.id]);
 
   // Reset image error state when switching scenes
@@ -79,12 +106,45 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
     setImgError(false);
   }, [activeIdx]);
 
+  const safeIdx = activeIdx < scenes.length ? activeIdx : 0;
+  const activeScene = scenes[safeIdx];
+
+  const cutRange = useMemo(
+    () =>
+      parseTimeRange(
+        activeScene?.timecode,
+        fps,
+        totalDurationSec,
+        safeIdx,
+        Math.max(1, scenes.length)
+      ),
+    [activeScene?.timecode, fps, totalDurationSec, safeIdx, scenes.length]
+  );
+
+  const canPreviewCut =
+    Boolean(activeScene?.clipUrl || activeProject.video.mp4Url) &&
+    (Boolean(activeScene?.clipUrl) || cutRange.hasExplicitRange);
+
+  useEffect(() => {
+    if (!canPreviewCut && previewCut) {
+      setPreviewCut(false);
+    }
+  }, [canPreviewCut, previewCut]);
+
+  useEffect(() => {
+    if (!previewCut) return;
+    const vid = cutVideoRef.current;
+    if (!vid) return;
+    if (!activeScene?.clipUrl) {
+      vid.currentTime = cutRange.startSec;
+    }
+    void vid.play().catch(() => {});
+  }, [previewCut, safeIdx, activeScene?.clipUrl, cutRange.startSec]);
+
   if (scenes.length === 0) {
     return null;
   }
 
-  const safeIdx = activeIdx < scenes.length ? activeIdx : 0;
-  const activeScene = scenes[safeIdx];
   const labels = CARD_LABELS[currentLang];
   const pdfUrl = activeProject.downloads.storyboardPdf;
   const pdfFileName = pdfUrl ? pdfUrl.split('/').pop() || 'Storyboard_Blueprint.pdf' : undefined;
@@ -105,7 +165,7 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
   const editorialLang = currentLang === 'kr' ? 'ko' : currentLang;
 
   return (
-    <div id="storyboard" className="py-12 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto brutalist-strict">
+    <div id="storyboard" className="py-12 layout-shell">
       {/* SECTION HEADER */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 border-b border-[var(--line)] pb-6">
         <div>
@@ -186,7 +246,7 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
       </div>
 
       {/* MAIN INTERACTIVE FRAME: 2-COLUMN CAD VIEWER */}
-      <div className="bg-[var(--surface)] border border-[var(--line)] p-4 sm:p-8 relative">
+      <div className="glass-panel p-4 sm:p-8 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* LEFT COLUMN: VISUAL PLATE MONITOR */}
           <div className="lg:col-span-7 flex flex-col space-y-3">
@@ -194,15 +254,46 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
               {/* Top CAD Plate Header */}
               <div className="absolute top-2 left-2 z-10 flex items-center gap-2 text-[10px] font-mono text-[var(--accent-sec)] bg-[var(--bg)]/90 px-2.5 py-1 border border-[var(--accent-sec)]/30">
                 <span className="w-1.5 h-1.5 bg-[var(--accent-sec)] animate-pulse" />
-                <span>RAW SKETCH PLATE // {activeScene.id}</span>
+                <span>
+                  {previewCut
+                    ? `LIVE CUT LOOP // ${activeScene.id} (${formatTimecodeSec(cutRange.startSec)}–${formatTimecodeSec(cutRange.endSec)})`
+                    : `RAW SKETCH PLATE // ${activeScene.id}`}
+                </span>
               </div>
 
               <div className="absolute top-2 right-2 z-10 text-[10px] font-mono text-[var(--fg-3)] bg-[var(--bg)]/90 px-2 py-1 border border-[var(--line)]">
                 {activeScene.timecode}
               </div>
 
-              {/* Storyboard Visual Plate Image */}
-              {imgError ? (
+              {/* Storyboard Visual Plate Image or Live Cut Preview Video */}
+              {previewCut && canPreviewCut ? (
+                <video
+                  ref={cutVideoRef}
+                  key={activeScene.clipUrl || activeProject.video.mp4Url}
+                  src={activeScene.clipUrl || activeProject.video.mp4Url}
+                  autoPlay
+                  playsInline
+                  muted={isMuted}
+                  loop={Boolean(activeScene.clipUrl)}
+                  onLoadedMetadata={(e) => {
+                    if (!activeScene.clipUrl) {
+                      e.currentTarget.currentTime = cutRange.startSec;
+                      void e.currentTarget.play().catch(() => {});
+                    }
+                  }}
+                  onTimeUpdate={(e) => {
+                    if (activeScene.clipUrl) return;
+                    const vid = e.currentTarget;
+                    if (
+                      vid.currentTime >= cutRange.endSec ||
+                      vid.currentTime < cutRange.startSec - 0.25
+                    ) {
+                      vid.currentTime = cutRange.startSec;
+                    }
+                  }}
+                  className="w-full h-full object-contain bg-black"
+                />
+              ) : imgError ? (
                 <div className="flex flex-col items-center justify-center text-[var(--fg-3)] gap-2 p-6 text-center">
                   <ImageOff size={32} className="opacity-60" />
                   <span className="font-mono text-xs">
@@ -228,8 +319,8 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
               </div>
             </div>
 
-            {/* Navigation Switchers Below Plate */}
-            <div className="flex items-center justify-between text-xs font-mono text-[var(--fg-3)] pt-1">
+            {/* Navigation Switchers & Live Cut Preview Below Plate */}
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[var(--fg-3)] pt-1">
               <button
                 type="button"
                 onClick={handlePrev}
@@ -239,9 +330,42 @@ export const StoryboardBlueprintSection: React.FC<StoryboardBlueprintSectionProp
                 <span>{labels.prev}</span>
               </button>
 
-              <span className="text-[11px] text-[var(--fg-2)]">
-                {labels.plateOf(safeIdx + 1, scenes.length)}
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] text-[var(--fg-2)]">
+                  {labels.plateOf(safeIdx + 1, scenes.length)}
+                </span>
+
+                {canPreviewCut && (
+                  <button
+                    type="button"
+                    onClick={() => setPreviewCut((prev) => !prev)}
+                    style={
+                      previewCut
+                        ? { borderColor: themeColor, backgroundColor: `${themeColor}22`, color: themeColor }
+                        : undefined
+                    }
+                    className={`px-2.5 py-1.5 border type-telemetry-tag flex items-center gap-1.5 transition-all cursor-pointer ${
+                      previewCut
+                        ? 'font-bold'
+                        : 'bg-[var(--bg)] border-[var(--line)] text-[var(--fg-2)] hover:border-[var(--accent-sec)] hover:text-[var(--accent-sec)]'
+                    }`}
+                  >
+                    {previewCut ? <Square size={11} /> : <Play size={11} />}
+                    <span>{previewCut ? modeLabels.stopPreview : modeLabels.previewCut}</span>
+                  </button>
+                )}
+
+                {previewCut && canPreviewCut && (
+                  <button
+                    type="button"
+                    onClick={() => setIsMuted((prev) => !prev)}
+                    className="p-1.5 bg-[var(--bg)] border border-[var(--line)] hover:border-[var(--accent-sec)] text-[var(--fg-2)] hover:text-[var(--fg)] transition-colors cursor-pointer"
+                    title={isMuted ? 'Unmute Cut Preview' : 'Mute Cut Preview'}
+                  >
+                    {isMuted ? <VolumeX size={13} /> : <Volume2 size={13} />}
+                  </button>
+                )}
+              </div>
 
               <button
                 type="button"

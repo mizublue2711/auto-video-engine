@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#061428" />
+      <stop offset="100%" stop-color="#0C2446" />
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F315E" />
+      <stop offset="100%" stop-color="#081C38" />
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFE600" />
+      <stop offset="100%" stop-color="#FF9900" />
+    </linearGradient>
+    <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#00091A" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="540" rx="24" fill="url(#bgGrad)" />
+  <text x="60" y="64" fill="#38BDF8" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="3">
+    WEMADE PLAY // ANIPANG 3 • 9:16 DUAL-TRACK PRODUCTION ARCHITECTURE
+  </text>
+  <text x="60" y="100" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800">
+    Asset Extraction → AI Weather Motion → Remotion 9:16 Safe-Zone &amp; R2 Showcase
+  </text>
+
+  <!-- Node 1: Source Vault -->
+  <g filter="url(#softGlow)" transform="translate(60, 145)">
+    <rect width="240" height="290" rx="18" fill="url(#cardBlue)" stroke="#38BDF8" stroke-width="2" />
+    <rect x="16" y="16" width="208" height="32" rx="8" fill="rgba(56,189,248,0.18)" />
+    <text x="120" y="37" text-anchor="middle" fill="#7DD3FC" font-family="monospace" font-size="13" font-weight="700">01 · SOURCE VAULT</text>
+    <text x="20" y="84" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Ani 3D &amp; BI Locks</text>
+    <text x="20" y="114" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• Ani Turnaround &amp; Poses</text>
+    <text x="20" y="138" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• 7 Animal Blocks (.png)</text>
+    <text x="20" y="162" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• 12s Gameplay Capture</text>
+    <text x="20" y="186" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• ONE Mobile POP + SundayTozB</text>
+    <rect x="20" y="218" width="200" height="50" rx="10" fill="rgba(14,165,233,0.14)" stroke="#0284C7" stroke-width="1" />
+    <text x="120" y="248" text-anchor="middle" fill="#38BDF8" font-family="monospace" font-size="12">ZERO CHARACTER DRIFT</text>
+  </g>
+
+  <!-- Arrow 1->2 -->
+  <path d="M 308 290 L 352 290" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" />
+  <polygon points="352,283 366,290 352,297" fill="#38BDF8" />
+
+  <!-- Node 2: AI Motion -->
+  <g filter="url(#softGlow)" transform="translate(366, 145)">
+    <rect width="240" height="290" rx="18" fill="url(#cardBlue)" stroke="#818CF8" stroke-width="2" />
+    <rect x="16" y="16" width="208" height="32" rx="8" fill="rgba(129,140,248,0.18)" />
+    <text x="120" y="37" text-anchor="middle" fill="#C7D2FE" font-family="monospace" font-size="13" font-weight="700">02 · AI VIDEO PLATES</text>
+    <text x="20" y="84" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="700">4 Motion Clips (1080×1920)</text>
+    <text x="20" y="114" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• S01 Sunny Sea (4.0s)</text>
+    <text x="20" y="138" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• S02 Weather→Whirlpool (5.0s)</text>
+    <text x="20" y="162" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• S03 Underwater Loop (12.0s)</text>
+    <text x="20" y="186" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• S05 Crying EndCard (5.85s)</text>
+    <rect x="20" y="218" width="200" height="50" rx="10" fill="rgba(99,102,241,0.16)" stroke="#6366F1" stroke-width="1" />
+    <text x="120" y="248" text-anchor="middle" fill="#A5B4FC" font-family="monospace" font-size="12">H.264 30FPS + AAC FASTSTART</text>
+  </g>
+
+  <!-- Arrow 2->3 -->
+  <path d="M 614 290 L 658 290" stroke="#A78BFA" stroke-width="3" stroke-linecap="round" />
+  <polygon points="658,283 672,290 658,297" fill="#A78BFA" />
+
+  <!-- Node 3: Remotion Engine -->
+  <g filter="url(#softGlow)" transform="translate(672, 145)">
+    <rect width="240" height="290" rx="18" fill="url(#cardBlue)" stroke="#FBBF24" stroke-width="2" />
+    <rect x="16" y="16" width="208" height="32" rx="8" fill="rgba(251,191,36,0.18)" />
+    <text x="120" y="37" text-anchor="middle" fill="#FDE68A" font-family="monospace" font-size="13" font-weight="700">03 · REMOTION 900F</text>
+    <text x="20" y="84" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="700">Anipang3WaterAd.tsx</text>
+    <text x="20" y="114" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• Cold Open Match-Cut + Flip</text>
+    <text x="20" y="138" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• Vortex Orbit 도/와/줘</text>
+    <text x="20" y="162" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• O₂ Heartbeat + Falling Blocks</text>
+    <text x="20" y="186" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• 2.5D Ocean CTA (도와주기)</text>
+    <rect x="20" y="218" width="200" height="50" rx="10" fill="rgba(245,158,11,0.16)" stroke="#D97706" stroke-width="1" />
+    <text x="120" y="248" text-anchor="middle" fill="#FCD34D" font-family="monospace" font-size="12">9:16 SAFE-ZONE CLAMPED</text>
+  </g>
+
+  <!-- Arrow 3->4 -->
+  <path d="M 920 290 L 964 290" stroke="#34D399" stroke-width="3" stroke-linecap="round" />
+  <polygon points="964,283 978,290 964,297" fill="#34D399" />
+
+  <!-- Node 4: QA & Handover -->
+  <g filter="url(#softGlow)" transform="translate(978, 145)">
+    <rect width="162" height="290" rx="18" fill="url(#cardBlue)" stroke="#34D399" stroke-width="2" />
+    <rect x="14" y="16" width="134" height="32" rx="8" fill="rgba(52,211,153,0.18)" />
+    <text x="81" y="37" text-anchor="middle" fill="#6EE7B7" font-family="monospace" font-size="12" font-weight="700">04 · QA &amp; R2</text>
+    <text x="18" y="84" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="700">0 Violations</text>
+    <text x="18" y="116" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• DOM Layout QA</text>
+    <text x="18" y="140" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• Audio Gatekeeper</text>
+    <text x="18" y="164" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• Master 30s MP4</text>
+    <text x="18" y="188" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="13">• Cloudflare R2</text>
+    <rect x="16" y="218" width="130" height="50" rx="10" fill="url(#goldAccent)" />
+    <text x="81" y="248" text-anchor="middle" fill="#3B1B00" font-family="monospace" font-size="12" font-weight="800">READY TO SHIP</text>
+  </g>
+
+  <text x="60" y="492" fill="#94A3B8" font-family="monospace" font-size="13">
+    OUTPUT: 1080×1920 • 30FPS • 900 FRAMES • AAC 48KHZ • SAFE ZONE [80, 140, 960, 1580]
+  </text>
+</svg>

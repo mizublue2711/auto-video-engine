@@ -1,0 +1,46 @@
+{
+  "tenantId": "wemade-anipang3",
+  "tenantName": "WEMADE PLAY // ANIPANG 3",
+  "palette": {
+    "primary": "#0EA5E9",
+    "secondary": "#FFD000",
+    "accent": "#FF2E4C",
+    "background": "#051428",
+    "text": "#FFFFFF"
+  },
+  "runtime": {
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "scenes": {
+    "scene1": {
+      "title": "도와줘! Ani Cold Open & Sunny Sea",
+      "subtitle": "0.0s–5.0s · Flip-Synced Rewind Match-Cut & Enlarged ANIPANG 3 Logo",
+      "directorDialogue": "200 OK · Cold Open Flip & 7f Crossfade Verified",
+      "studentEmotion": "neutral",
+      "durationInFrames": 150
+    },
+    "scene2": {
+      "headline": "Weather Transition → Whirlpool",
+      "subheadline": "5.0s–10.0s · Storm Clouds, Lightning Eruption & 도/와/줘 Orbit",
+      "appScreenTitle": "ANIPANG 3 Rescue Hook",
+      "durationInFrames": 150
+    },
+    "scene3": {
+      "headline": "Underwater Puzzle & O₂ Pressure",
+      "subheadline": "10.0s–22.0s · 780×780 Gameplay Board & 3s Heartbeat Alarm",
+      "studyMetricLabel": "Oxygen Countdown · Safe-Zone 9:16",
+      "studyMetricValue": "12s → 0s",
+      "durationInFrames": 360
+    },
+    "scene4": {
+      "headline": "FAIL Slam & 2.5D Ocean CTA (도와주기)",
+      "subheadline": "22.0s–30.0s · Falling Blocks + Metallic Gold Ocean CTA",
+      "cardHolderName": "ANIPANG 3 SEASON 4",
+      "caratBalance": 900,
+      "rechargeAmountKRW": 30,
+      "durationInFrames": 240
+    }
+  }
+}

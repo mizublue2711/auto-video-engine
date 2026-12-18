@@ -8,6 +8,34 @@ export const PUFFY_PROJECT_DATA: ProjectComprehensive = {
   // ─── BLOCK 1: HERO IDENTITY ───
   id: 'puffy',
   createdAt: '2026-12-14',
+  brandLogo: {
+    src: '/characters/Puffy/puffy_cloud_crest.svg',
+    alt: 'PUFFY®',
+    wordmark: 'PUFFY®',
+  },
+  lobbyClips: [
+    {
+      id: 'puffy-act01',
+      title: 'PUFFY® — Act 01 Pipeline',
+      tag: '01 // PUFFY • ACT 01',
+      videoUrl: 'https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/puffy/behind_the_seams/weave_media/act01_pipeline.mp4',
+      posterUrl: '/storyboard/puffy/plate_02_act01_pipeline_flow.png',
+    },
+    {
+      id: 'puffy-act03',
+      title: 'PUFFY® — Core Explosion',
+      tag: '02 // PUFFY • ACT 03',
+      videoUrl: 'https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/puffy/behind_the_seams/weave_media/act03_clip01_core_explosion_bloom.mp4',
+      posterUrl: '/storyboard/puffy/plate_06_act03_mattress_anatomy.png',
+    },
+    {
+      id: 'puffy-act02',
+      title: 'PUFFY® — Japandi Royal',
+      tag: '03 // PUFFY • ACT 02',
+      videoUrl: 'https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/puffy/behind_the_seams/weave_media/act02_shot08_hero_classic_japandi_royal.mp4',
+      posterUrl: '/storyboard/puffy/plate_05_act02_bedroom_sanctuary.png',
+    },
+  ],
   title: 'PUFFY® — 63s Dual-Engine 3D Mattress Commercial',
   client: 'PUFFY® // AI CREATIVE ENGINE',
   categoryBadge: 'DUAL-ENGINE 3D COMMERCIAL (HYPERFRAMES + REMOTION)',

@@ -93,7 +93,7 @@ export const ContactTransmission: React.FC<ContactTransmissionProps> = ({
   ];
 
   return (
-    <div id="contact" className="py-12 px-4 sm:px-6 lg:px-12 max-w-7xl mx-auto brutalist-strict">
+    <div id="contact" className="py-12 layout-shell">
       {/* SECTION HEADER */}
       <div className="mb-10 text-center md:text-left border-b border-[var(--line)] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
@@ -130,12 +130,13 @@ export const ContactTransmission: React.FC<ContactTransmissionProps> = ({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* LEFT: MONOCHROME CONTACT NODE (ZERO HEAVY NEON GLOW) */}
+        {/* LEFT: MONOCHROME CONTACT NODE (LAYERED FROSTED GLASS) */}
         <div
           style={{
-            boxShadow: '0 20px 54px -20px var(--project-ambient)',
+            boxShadow:
+              'inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 1px 0 0 rgba(255, 255, 255, 0.05), 0 24px 64px -20px rgba(0, 0, 0, 0.84), 0 20px 54px -20px var(--project-ambient)',
           }}
-          className="lg:col-span-7 bg-[var(--surface-2)] border border-[var(--line)] p-6 sm:p-8 relative"
+          className="lg:col-span-7 glass-panel p-6 sm:p-8 relative"
         >
           <div className="flex items-center justify-between border-b border-[var(--line)] pb-4 mb-6 type-telemetry-tag">
             <span className="text-[var(--fg)] font-semibold">NODE: THUY VU // MIZU2711</span>

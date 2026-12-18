@@ -17,7 +17,12 @@ function findJsonFiles(dir: string): string[] {
     if (entry.isDirectory()) {
       if (entry.name === 'assets') continue;
       results.push(...findJsonFiles(fullPath));
-    } else if (entry.isFile() && entry.name.endsWith('.json') && !entry.name.includes('manifest')) {
+    } else if (
+      entry.isFile() &&
+      entry.name.endsWith('.json') &&
+      !entry.name.includes('manifest') &&
+      !entry.name.endsWith('.template.json')
+    ) {
       results.push(fullPath);
     }
   }

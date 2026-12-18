@@ -140,8 +140,8 @@ export const EditorialSloganBreather: React.FC<EditorialSloganBreatherProps> = (
       id="editorial-slogan-breather"
       className="py-12 sm:py-16 border-b border-[var(--line)] overflow-x-clip"
     >
-      {/* Top Metadata Strip (aligned to max-w-7xl) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+      {/* Top Metadata Strip (aligned to layout-shell) */}
+      <div className="layout-shell">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8 sm:mb-10">
           <span className="type-telemetry-tag text-[var(--fg-3)]">
             PRODUCTION MANIFESTO // {activeProject.id.toUpperCase()}

@@ -2,12 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Play } from 'lucide-react';
 
-export type LobbyProjectId =
-  | 'aniara'
-  | 'puffy'
-  | 'crabit-korea'
-  | 'chai-meritz-2611'
-  | 'external';
+export type LobbyProjectId = string;
 
 export interface CylinderLobbyItem {
   id: string;
@@ -143,7 +138,7 @@ export const CinemaCylinderLobby: React.FC<CinemaCylinderLobbyProps> = ({
   };
 
   return (
-    <div className="relative w-full flex items-center justify-center overflow-x-clip overflow-y-visible pt-8 pb-28 sm:pt-12 sm:pb-36">
+    <div className="relative w-full flex items-center justify-center overflow-x-clip overflow-y-visible pt-6 pb-20 sm:pt-8 sm:pb-24">
       {/* 10vw Left & Right Edge Vignettes melting outer cards into #070708 */}
       <div
         aria-hidden="true"
